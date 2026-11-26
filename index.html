@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf6fa" id="themeMeta">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Фіалка">
+<meta name="format-detection" content="telephone=no">
+<title>Фіалка — мій цикл</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<style>
+:root{
+  --bg:#fbf6fa;--card:#ffffff;--card2:#f5eef6;--ink:#2b1f33;--ink2:#5d4c68;--mute:#9a8aa4;--line:#eee4f0;
+  --rose:#e2557d;--rose2:#f4a3bb;--roseS:#fde7ee;--vio:#7457d3;--vio2:#bcabf3;--vioS:#efeafd;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --r:22px;--sh:0 1px 2px rgba(70,30,90,.05),0 10px 28px rgba(70,30,90,.07);
+  --safeB:env(safe-area-inset-bottom,0px);--safeT:env(safe-area-inset-top,0px);
+}
+[data-theme=dark]{
+  --bg:#120c17;--card:#1d1524;--card2:#271d30;--ink:#f6eef8;--ink2:#cdbbd6;--mute:#9888a3;--line:#2f2538;
+  --rose:#ff7397;--rose2:#a9476a;--roseS:#3a1c2b;--vio:#a991f5;--vio2:#5d49a6;--vioS:#2a2246;
+  --sh:0 1px 2px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;text-align:inherit}
+input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.fill{fill:currentColor;stroke:none}
+#app{max-width:520px;margin:0 auto;padding:calc(var(--safeT) + 18px) 18px calc(104px + var(--safeB))}
+.eyebrow{margin:0;font-size:13px;color:var(--mute);letter-spacing:.01em}
+.hi{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.05;margin:2px 0 0;letter-spacing:-.01em}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hd img{width:46px;height:46px;flex:none}
+h2.t{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.05;margin:2px 0 14px}
+
+/* ---------- кільце циклу ---------- */
+.ringwrap{position:relative;width:min(310px,84vw);margin:14px auto 4px}
+.ringwrap::before{content:"";display:block;padding-top:100%}
+.ring{position:absolute;top:0;left:0;width:100%;height:100%}
+.seg{fill:none;stroke-width:17;stroke:var(--line)}
+.seg.past{stroke:var(--card2)}
+.seg.p{stroke:var(--rose)}.seg.pp{stroke:var(--rose2)}.seg.s{stroke:var(--rose2)}
+.seg.f{stroke:var(--vio2)}.seg.o{stroke:var(--vio)}
+.mk{fill:var(--card);stroke:var(--ink);stroke-width:3.5}
+.mk-glow{fill:var(--ink);opacity:.08}
+.ring-in{fill:var(--card)}
+.ring-c{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 18%}
+.ring-c .lbl{font-size:14px;color:var(--ink2);font-weight:500}
+.ring-c .big{font-family:var(--serif);font-weight:500;font-size:92px;line-height:.86;letter-spacing:-.03em;margin:4px 0 2px}
+.ring-c .big.sm{font-size:40px;line-height:1.05;margin:6px 0}
+.ring-c .cd{font-size:12px;color:var(--mute);margin-top:6px}
+.phase{display:flex;justify-content:center;margin:6px 0 18px}
+.phase span{font-size:13px;font-weight:700;padding:8px 15px;border-radius:999px;background:var(--vioS);color:var(--vio)}
+.phase.period span,.phase.late span,.phase.pms span{background:var(--roseS);color:var(--rose)}
+
+/* ---------- кнопки, картки ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px 18px;border-radius:18px;font-weight:700;font-size:16px;transition:transform .12s ease}
+.btn:active{transform:scale(.98)}
+.btn.rose{background:var(--rose);color:#fff;box-shadow:0 10px 22px -12px var(--rose)}
+.btn.vio{background:var(--vio);color:#fff}
+.btn.ghost{background:var(--card);box-shadow:var(--sh)}
+.btn.small{padding:11px 14px;font-size:14px;border-radius:14px;width:auto}
+.link{color:var(--vio);font-weight:600;font-size:14px;padding:8px 2px}
+.link.danger{color:var(--rose)}
+.row2{display:flex;gap:10px}.row2>*{flex:1;min-width:0}
+.card{background:var(--card);border-radius:var(--r);padding:18px;margin:12px 0;box-shadow:var(--sh)}
+.card h3{margin:0 0 10px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card p{margin:0}
+.muted{color:var(--mute);font-size:13px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.mini{background:var(--card);border-radius:18px;padding:14px 12px 13px;box-shadow:var(--sh);min-width:0}
+.mini .k{font-size:12px;color:var(--mute);margin:0 0 6px;display:flex;align-items:center;gap:5px}
+.mini .k i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.mini .v{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1}
+.mini .s{font-size:12px;color:var(--ink2);margin-top:5px}
+.love{background:var(--roseS);box-shadow:none}
+.love p{font-family:var(--serif);font-size:22px;line-height:1.28;font-weight:500}
+.love .sig{font-size:13px;color:var(--ink2);margin-top:10px;font-family:var(--sans)}
+.love .ic{color:var(--rose)}
+.banner{display:flex;gap:12px;align-items:flex-start;background:var(--vioS);color:var(--ink);border-radius:18px;padding:14px 16px;margin:12px 0;font-size:14px}
+.banner .ic{color:var(--vio);margin-top:1px}
+.banner.rose{background:var(--roseS)}.banner.rose .ic{color:var(--rose)}
+.chance{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bars3{display:flex;gap:4px}.bars3 i{width:22px;height:7px;border-radius:4px;background:var(--line)}
+.bars3 i.on{background:var(--vio)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13px;padding:6px 11px;border-radius:999px;background:var(--card2)}
+.tips{margin:0;padding-left:18px}.tips li{margin:6px 0;font-size:14px;color:var(--ink2)}
+.water{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.glass{width:30px;height:36px;border-radius:6px 6px 10px 10px;border:2px solid var(--vio2);position:relative;overflow:hidden}
+.glass.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72%;background:var(--vio2)}
+.qflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+
+/* ---------- календар ---------- */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.cal-head h2{font-family:var(--serif);font-weight:500;font-size:32px;margin:0}
+.cal-head h2 span{color:var(--mute);font-size:22px}
+.navb{width:42px;height:42px;border-radius:50%;background:var(--card);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center}
+.wd,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wd span{text-align:center;font-size:12px;color:var(--mute);font-weight:600;padding:6px 0}
+.wd span:nth-child(n+6){color:var(--rose2)}
+.cd{position:relative;height:50px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600}
+.cd .n{position:relative;z-index:2;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cd::before{content:"";position:absolute;top:6px;bottom:6px;left:3px;right:3px;border-radius:19px;z-index:0}
+.cd.f::before,.cd.o::before{background:var(--vioS)}
+.cd.p::before{background:var(--rose)}
+.cd.p .n{color:#fff}
+.cd.jl::before{left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.cd.jr::before{right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.cd.pp .n{border:2px dashed var(--rose);color:var(--rose)}
+.cd.s .n{box-shadow:inset 0 0 0 2px var(--rose2)}
+.cd.o .n{border:2px solid var(--vio);color:var(--vio)}
+.cd.f .n{color:var(--vio)}
+.cd.t .n{background:var(--ink);color:var(--bg)}
+.cd.p.t .n{background:#fff;color:var(--rose)}
+.cd.fut{opacity:.92}
+.cd .dot{position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--vio);z-index:2}
+.cd.p .dot{background:var(--ink)}
+.cd.empty{pointer-events:none}
+.edit .cd .n::after{content:"";position:absolute;bottom:-9px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--rose2);background:var(--bg)}
+.edit .cd.p .n::after{background:var(--rose);border-color:#fff}
+.edit .cd.fut .n::after{display:none}
+.edit .cd{height:58px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:14px 2px 4px;font-size:12px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.lg-p{background:var(--rose)}.lg-pp{border:2px dashed var(--rose)}.lg-f{background:var(--vioS);border:1px solid var(--vio2)}.lg-o{border:2px solid var(--vio)}.lg-d{width:6px!important;height:6px!important;background:var(--vio)}
+
+/* ---------- статистика ---------- */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--sh);min-width:0}
+.kpi .v{font-family:var(--serif);font-size:40px;font-weight:600;line-height:.95}
+.kpi .v small{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink2);margin-left:4px}
+.kpi .k{font-size:12px;color:var(--mute);margin-bottom:6px}
+.kpi .s{font-size:12px;color:var(--ink2);margin-top:6px}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+.ch-bar{fill:var(--vio2)}.ch-bar.hi{fill:var(--vio)}
+.ch-pbar{fill:var(--rose2)}
+.ch-avg{stroke:var(--rose);stroke-width:1.5;stroke-dasharray:4 4}
+.ch-t{font-size:10px;fill:var(--mute);font-family:var(--sans)}
+.ch-v{font-size:11px;fill:var(--ink);font-weight:700;font-family:var(--sans)}
+.ch-line{fill:none;stroke:var(--vio);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.ch-pt{fill:var(--card);stroke:var(--vio);stroke-width:2}
+.ch-grid{stroke:var(--line);stroke-width:1}
+.hb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 30px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.hb .tr{height:10px;border-radius:5px;background:var(--card2);overflow:hidden}
+.hb .tr i{display:block;height:100%;border-radius:5px;background:var(--vio2)}
+.hb b{text-align:right;font-size:13px;color:var(--ink2)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hist li:last-child{border-bottom:0}
+.hist b{font-weight:700}
+
+/* ---------- налаштування ---------- */
+.sec{font-size:13px;font-weight:700;color:var(--mute);margin:22px 4px 8px;letter-spacing:.02em}
+.set{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);min-height:56px}
+.row:last-child{border-bottom:0}
+.row>div:first-child{min-width:0}
+.row .t{font-size:15px;font-weight:500}.row .h{font-size:12px;color:var(--mute);margin-top:2px}
+.row.act{width:100%;color:var(--ink)}
+.row.act.danger .t{color:var(--rose)}
+.step{display:flex;align-items:center;gap:10px;flex:none}
+.step button{width:34px;height:34px;border-radius:50%;background:var(--card2);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
+.step b{min-width:26px;text-align:center;font-size:16px}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw.on{background:var(--vio)}.sw.on::after{transform:translateX(20px)}
+.seg3{display:flex;background:var(--card2);border-radius:12px;padding:3px;flex:none}
+.seg3 button{padding:7px 11px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink2)}
+.seg3 .on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.inp{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:9px 12px;width:150px;text-align:right;outline:none}
+.inp:focus{border-color:var(--vio)}
+.inp.time{width:110px}
+.about{font-size:13px;color:var(--mute);line-height:1.55;margin:18px 6px}
+
+/* ---------- нижня панель ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + var(--safeB))}
+.tabs .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:520px;margin:0 auto;align-items:end}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute);padding:5px 0 2px}
+.tab.on{color:var(--rose)}
+.tab .ic{width:25px;height:25px}
+.fab{width:58px;height:58px;border-radius:50%;background:var(--rose);color:#fff;margin:-30px auto 4px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 24px -10px var(--rose),0 0 0 6px var(--bg)}
+.fab .ic{width:28px;height:28px;stroke-width:2.2}
+
+/* ---------- аркуш дня ---------- */
+#scrim{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(25,10,35,.38);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+#scrim.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;background:var(--bg);border-radius:26px 26px 0 0;max-height:91vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translateY(110%);transition:transform .33s cubic-bezier(.2,.8,.2,1);padding:10px 18px calc(26px + var(--safeB))}
+#sheet.on{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
+.sh-head h3{font-family:var(--serif);font-weight:500;font-size:30px;margin:2px 0 0;line-height:1.05}
+.x{width:38px;height:38px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;flex:none}
+#sheet h4{font-size:14px;font-weight:700;margin:20px 0 10px;color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.fl{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;border-radius:16px;background:var(--card);box-shadow:var(--sh);font-size:12px;font-weight:600;color:var(--ink2)}
+.fl .drops{display:flex;gap:1px;height:20px;align-items:center;color:var(--rose)}
+.fl .drops .ic{width:15px;height:15px}
+.fl.on{background:var(--rose);color:#fff}.fl.on .drops{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:999px;background:var(--card);box-shadow:var(--sh);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
+.chip .em{font-size:17px;line-height:1}
+.chip.on{background:var(--vio);color:#fff}
+.chip.r.on{background:var(--rose)}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.met{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--sh);min-width:0}
+.met label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.met input{width:100%;border:0;background:transparent;font-size:20px;font-weight:600;outline:none;padding:0}
+.met .step{justify-content:space-between}
+textarea.note{width:100%;min-height:90px;border-radius:16px;border:0;background:var(--card);box-shadow:var(--sh);padding:14px;outline:none;resize:vertical}
+
+/* ---------- онбординг, замок, тост ---------- */
+.ovl{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:var(--bg);display:none;overflow-y:auto}
+.ovl.on{display:block}
+.onb{max-width:480px;margin:0 auto;padding:calc(var(--safeT) + 40px) 24px calc(30px + var(--safeB));min-height:100%;display:flex;flex-direction:column}
+.onb img{width:150px;height:150px;margin:0 auto 10px;display:block}
+.onb h1{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1.05;margin:10px 0 12px;text-align:center}
+.onb p.lead{font-size:16px;color:var(--ink2);text-align:center;margin:0 0 20px}
+.onb .q{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1.1;margin:14px 0 18px}
+.onb .grow{flex:1}
+.dots{display:flex;justify-content:center;gap:6px;margin:16px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--rose);width:20px;border-radius:4px}
+.bigstep{display:flex;align-items:center;justify-content:center;gap:24px;margin:20px 0}
+.bigstep button{width:56px;height:56px;border-radius:50%;background:var(--card);box-shadow:var(--sh);font-size:28px}
+.bigstep b{font-family:var(--serif);font-size:72px;font-weight:500;min-width:110px;text-align:center;line-height:1}
+.bigstep small{display:block;font-family:var(--sans);font-size:14px;color:var(--mute);font-weight:500}
+.dateinp{width:100%;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:18px;font-weight:600;text-align:center;-webkit-appearance:none;appearance:none;min-height:56px}
+.lock{max-width:360px;margin:0 auto;padding:calc(var(--safeT) + 70px) 24px 40px;text-align:center}
+.lock img{width:84px;height:84px}
+.lock h2{font-family:var(--serif);font-weight:500;font-size:30px;margin:12px 0 4px}
+.pdots{display:flex;justify-content:center;gap:16px;margin:26px 0 30px}
+.pdots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--vio)}
+.pdots i.on{background:var(--vio)}
+.pdots.err{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}50%{transform:translateX(10px)}75%{transform:translateX(-6px)}}
+.keys{display:grid;grid-template-columns:repeat(3,76px);gap:16px 26px;justify-content:center}
+.keys button{width:76px;height:76px;border-radius:50%;background:var(--card);box-shadow:var(--sh);font-size:28px;font-weight:500}
+.keys button.nb{background:none;box-shadow:none;font-size:15px;color:var(--ink2)}
+.guide{position:fixed;top:0;left:0;right:0;bottom:0;z-index:70;background:rgba(25,10,35,.55);display:none}
+.guide.on{display:block}
+.guide .gbox{position:absolute;left:14px;right:14px;max-width:460px;margin:0 auto;background:var(--bg);border-radius:26px;padding:22px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.guide.ios .gbox{bottom:calc(92px + var(--safeB))}
+.guide.and .gbox{top:calc(76px + var(--safeT))}
+.guide h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.1;margin:0 0 14px}
+.gstep{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gstep:last-of-type{border-bottom:0}
+.gstep .n{width:28px;height:28px;border-radius:50%;background:var(--roseS);color:var(--rose);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.gstep .gi{width:34px;height:34px;border-radius:9px;background:var(--card);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;flex:none;color:#2f7cf6}
+.gstep .gi .ic{width:20px;height:20px}
+.gwarn{background:var(--roseS);border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 12px}
+.garrow{position:absolute;width:44px;height:44px;color:#fff;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.guide.ios .garrow{left:50%;margin-left:-22px;bottom:calc(36px + var(--safeB));animation:bobD 1s ease-in-out infinite}
+.guide.and .garrow{right:14px;top:calc(14px + var(--safeT));animation:bobU 1s ease-in-out infinite}
+.garrow .ic{width:44px;height:44px;stroke-width:2.6}
+@keyframes bobD{50%{transform:translateY(10px)}}
+@keyframes bobU{50%{transform:translateY(-10px)}}
+.inst-note{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 0}
+/* ---------- фази циклу ---------- */
+:root{--ph-period:#e2557d;--ph-follicular:#d9cffa;--ph-ovulation:#7457d3;--ph-luteal:#a995e6;--ph-pms:#f4a3bb}
+[data-theme=dark]{--ph-period:#ff7397;--ph-follicular:#4b3f7d;--ph-ovulation:#a991f5;--ph-luteal:#6d5bb8;--ph-pms:#a9476a}
+.phc-period{background:var(--ph-period);stroke:var(--ph-period)}
+.phc-follicular{background:var(--ph-follicular);stroke:var(--ph-follicular)}
+.phc-ovulation{background:var(--ph-ovulation);stroke:var(--ph-ovulation)}
+.phc-luteal{background:var(--ph-luteal);stroke:var(--ph-luteal)}
+.phc-pms{background:var(--ph-pms);stroke:var(--ph-pms)}
+.phs{fill:none;stroke-width:5}
+.phwrap{position:relative;margin-top:10px}
+.phbar{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden}
+.phbar i{display:block;height:100%;min-width:3px}
+.phnow{position:absolute;top:-6px;width:4px;height:26px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
+.phax{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:7px}
+.ph-list{margin-top:8px}
+details.ph{border-top:1px solid var(--line)}
+details.ph summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 0;cursor:pointer;-webkit-user-select:none;user-select:none}
+details.ph summary::-webkit-details-marker{display:none}
+.ph .sw2{width:12px;height:12px;border-radius:4px;flex:none;display:inline-block}
+.ph .nm{font-weight:600;font-size:14px;flex:1;min-width:0}
+.ph .nm small{font-weight:500;color:var(--mute);font-size:12px}
+.ph .dt{font-size:13px;color:var(--ink2);white-space:nowrap}
+.ph .st{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--card2);color:var(--ink2);white-space:nowrap}
+.ph.now .st{background:var(--ink);color:var(--bg)}
+.ph p{font-size:14px;color:var(--ink2);margin:0 0 12px 22px;line-height:1.5}
+/* ---------- дати місячних ---------- */
+.lastp{text-align:center;font-size:13px;color:var(--ink2);margin:8px 0 0}
+.lastp .link{padding:4px 2px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;font-size:14px;color:var(--ink)}
+.prow .ic{width:16px;height:16px;color:var(--mute);vertical-align:-3px}
+.hist li>div{min-width:0}
+.pform{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+.pform .met{display:block;cursor:pointer}
+.pform .met span{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.dinp{display:block;width:100%;border:0;background:transparent;font-size:18px;font-weight:600;color:var(--ink);outline:none;padding:2px 0;min-height:30px;-webkit-appearance:none;appearance:none;text-align:left}
+/* ---------- графік гормонів ---------- */
+:root{--h-e:#f0cf6a;--h-p:#bba6f0;--h-lh:#b9777d;--h-fsh:#f07a2a}
+[data-theme=dark]{--h-e:#e6c25a;--h-p:#a68ff0;--h-lh:#dc939a;--h-fsh:#ff8a3d}
+.horm .hh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.hday{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1}
+.hday span{font-variant-numeric:lining-nums}
+.hdate{font-size:13px;color:var(--mute);margin-top:4px}
+.hpill{font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;color:#fff;white-space:nowrap;background:var(--ph-period)}
+.hp-period{background:var(--ph-period)}.hp-follicular{background:var(--ph-follicular);color:var(--ink)}.hp-ovulation{background:var(--ph-ovulation)}.hp-luteal{background:var(--ph-luteal)}.hp-pms{background:var(--ph-pms);color:#5a1630}
+[data-theme=dark] .hp-pms{color:#fff}
+.hwrap{margin:0 -4px}
+.hsvg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none;outline:none}
+.hsvg:focus-visible{outline:2px solid var(--vio);outline-offset:4px;border-radius:12px}
+.hbarbg{fill:var(--card2)}
+.hseg{opacity:.75}
+.hf{stroke:none}
+.hf-e{fill:var(--h-e);fill-opacity:.34}.hf-p{fill:var(--h-p);fill-opacity:.3}.hf-lh{fill:var(--h-lh);fill-opacity:.32}.hf-fsh{fill:var(--h-fsh);fill-opacity:.28}
+.hl{fill:none;stroke-width:1.6;stroke-linejoin:round}
+.hl-e{stroke:var(--h-e)}.hl-p{stroke:var(--h-p)}.hl-lh{stroke:var(--h-lh)}.hl-fsh{stroke:var(--h-fsh)}
+.hbase{stroke:var(--ink2);stroke-width:1.2;opacity:.6}
+.htoday{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+.hmline{stroke:var(--ink2);stroke-width:1.6;opacity:.85}
+.hknob{fill:var(--card);stroke:var(--line);stroke-width:1.5;filter:drop-shadow(0 1px 2px rgba(60,20,60,.3))}
+.hleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 2px 2px;font-size:14px;color:var(--ink2)}
+.hleg span{display:inline-flex;align-items:center;gap:7px}
+.hleg b{font-weight:700;color:var(--ink);min-width:10px}
+.hdot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.hd-e{background:var(--h-e)}.hd-p{background:var(--h-p)}.hd-lh{background:var(--h-lh)}.hd-fsh{background:var(--h-fsh)}
+.htxt{font-size:15.5px;line-height:1.55;color:var(--ink2);margin:12px 2px 0!important;min-height:4.6em}
+.hhint{text-align:center;font-size:13px;font-weight:700;color:var(--ink2);margin:12px 0 0!important}
+.hhint .link{padding:4px 2px;font-size:13px}
+.hnote{text-align:center;font-size:11.5px;margin-top:6px!important}
+/* ---------- спільний доступ ---------- */
+.livebar{display:flex;align-items:center;gap:8px;margin:10px auto 0;padding:8px 15px;border-radius:999px;background:var(--card);box-shadow:var(--edge),var(--sh);font-size:13px;font-weight:600;color:var(--ink2);width:max-content;max-width:100%;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.livebar span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ldot{width:9px;height:9px;border-radius:50%;background:var(--mute);flex:none}
+.ldot.on{background:#33c46f;animation:ldot 2s infinite}
+@keyframes ldot{0%{box-shadow:0 0 0 0 rgba(51,196,111,.55)}70%{box-shadow:0 0 0 9px rgba(51,196,111,0)}100%{box-shadow:0 0 0 0 rgba(51,196,111,0)}}
+.partner .fab{visibility:hidden;pointer-events:none}
+.codebox{padding:16px 16px 18px;border-bottom:1px solid var(--line);text-align:center}
+.codebox .t{font-size:13px;font-weight:600;color:var(--mute)}
+.codebox b{display:block;font-family:var(--sans);font-size:27px;font-weight:700;letter-spacing:.1em;margin:8px 0 6px;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-user-select:all;user-select:all}
+.codebox .h{font-size:12px;color:var(--mute)}
+.codebox .row2{justify-content:center}
+.codeinp{font-size:24px!important;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(98px + var(--safeB));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.fade{animation:fd .35s ease-out}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* =====================================================================
+   ДИЗАЙН «ФІАЛКА · ULTRA»: аврора, скло, м'які тіні, плавні переходи
+   ===================================================================== */
+:root{
+  --bg:#fbf5fa;--card:rgba(255,255,255,.82);--card-solid:#ffffff;--card2:#f6eff8;--ink:#2a1d33;--ink2:#5f4e6b;--mute:#9d8ca8;--line:rgba(120,80,140,.12);
+  --rose:#e2557d;--rose2:#f4a7be;--roseS:#fde8ef;--vio:#7457d3;--vio2:#c3b4f6;--vioS:#f0ebfe;
+  --gRose:linear-gradient(135deg,#f27ea2 0%,#e2557d 55%,#cf4470 100%);
+  --gVio:linear-gradient(135deg,#9b84f2 0%,#7457d3 100%);
+  --gLove:linear-gradient(135deg,#fde4ec 0%,#efe6fd 100%);
+  --edge:inset 0 1px 0 rgba(255,255,255,.85);
+  --sh:0 1px 1px rgba(80,30,90,.03),0 4px 10px rgba(80,30,90,.04),0 18px 40px -18px rgba(90,40,110,.18);
+  --shHi:0 2px 4px rgba(80,30,90,.05),0 16px 40px -12px rgba(90,40,110,.28);
+  --r:26px;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --a1:#f9cadb;--a2:#dccffd;--a3:#fde2d2;--a4:#cfe3ff;
+}
+[data-theme=dark]{
+  --bg:#0e0912;--card:rgba(32,22,40,.78);--card-solid:#1c1424;--card2:rgba(255,255,255,.06);--ink:#f7eff9;--ink2:#cdbad8;--mute:#9a88a6;--line:rgba(255,255,255,.08);
+  --rose:#ff7398;--rose2:#b24c71;--roseS:rgba(255,115,152,.14);--vio:#ab94f7;--vio2:#5f4aa8;--vioS:rgba(171,148,247,.14);
+  --gRose:linear-gradient(135deg,#ff8fb0 0%,#f0587f 60%,#d8436c 100%);
+  --gVio:linear-gradient(135deg,#b8a3fb 0%,#8a6fe6 100%);
+  --gLove:linear-gradient(135deg,rgba(255,115,152,.16) 0%,rgba(171,148,247,.16) 100%);
+  --edge:inset 0 1px 0 rgba(255,255,255,.06);
+  --sh:0 1px 1px rgba(0,0,0,.2),0 12px 30px -14px rgba(0,0,0,.55);
+  --shHi:0 18px 44px -14px rgba(0,0,0,.7);
+  --a1:#4a1a37;--a2:#2c2163;--a3:#3a1a2a;--a4:#162a4e;
+}
+html{background:var(--bg)}
+body{background:transparent;letter-spacing:-.005em}
+body.boot{opacity:0;animation:unboot 0s 1.6s forwards}
+@keyframes unboot{to{opacity:1}}
+body{transition:opacity .6s var(--ease)}
+
+/* ---------- небо: аврора і фіалки, що повільно пливуть ---------- */
+#sky{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+#sky .au{position:absolute;width:90vmax;height:90vmax;border-radius:50%;opacity:.75;will-change:transform}
+#sky .a1{background:radial-gradient(closest-side,var(--a1),transparent 70%);top:-38vmax;left:-30vmax;animation:au1 26s ease-in-out infinite alternate}
+#sky .a2{background:radial-gradient(closest-side,var(--a2),transparent 70%);top:-20vmax;right:-42vmax;animation:au2 32s ease-in-out infinite alternate}
+#sky .a3{background:radial-gradient(closest-side,var(--a3),transparent 70%);bottom:-46vmax;left:-24vmax;animation:au3 29s ease-in-out infinite alternate}
+#sky .a4{background:radial-gradient(closest-side,var(--a4),transparent 70%);bottom:-40vmax;right:-40vmax;opacity:.45;animation:au2 36s ease-in-out infinite alternate-reverse}
+@keyframes au1{to{transform:translate(14vmax,10vmax) scale(1.12)}}
+@keyframes au2{to{transform:translate(-12vmax,14vmax) scale(.92)}}
+@keyframes au3{to{transform:translate(12vmax,-10vmax) scale(1.1)}}
+#sky .pt{position:absolute;bottom:-60px;background-size:contain;background-repeat:no-repeat;opacity:0;will-change:transform,opacity;animation:ptUp linear infinite}
+@keyframes ptUp{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}8%{opacity:var(--o)}50%{transform:translate3d(var(--sw),-55vh,0) rotate(160deg)}92%{opacity:var(--o)}100%{transform:translate3d(0,-115vh,0) rotate(320deg);opacity:0}}
+#sky .grain{position:absolute;top:0;left:0;right:0;bottom:0;opacity:.035;mix-blend-mode:multiply;background-image:radial-gradient(rgba(0,0,0,.6) .6px,transparent .7px);background-size:3px 3px}
+[data-theme=dark] #sky .grain{mix-blend-mode:screen;opacity:.05;background-image:radial-gradient(rgba(255,255,255,.7) .6px,transparent .7px)}
+#app{position:relative;z-index:1;padding:calc(var(--safeT) + 22px) 18px calc(124px + var(--safeB))}
+
+/* ---------- шапка ---------- */
+.hd img{width:54px;height:54px;filter:drop-shadow(0 6px 12px rgba(116,87,211,.28));animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(4deg)}}
+.eyebrow{font-weight:600;letter-spacing:.02em;color:var(--mute)}
+.hi{font-size:clamp(32px,9vw,40px);font-weight:500}
+h2.t{font-size:clamp(34px,9.4vw,42px)}
+
+/* ---------- кільце ---------- */
+.ringwrap{width:min(330px,86vw);margin:18px auto 6px}
+.ringwrap::after{content:"";position:absolute;left:12%;right:12%;top:12%;bottom:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(226,85,125,.16),transparent 75%);z-index:-1;filter:blur(8px)}
+.ring-in{fill:var(--card-solid)}
+.ring .halo{fill:none;stroke:var(--line);stroke-width:1}
+.seg{stroke-width:18;transition:stroke .3s}
+.seg.p{stroke:url(#rgP)}.seg.o{stroke:url(#rgO)}.seg.pp{stroke:url(#rgPP)}
+.mk{fill:var(--card-solid);stroke:var(--ink);stroke-width:3.5}
+.mk-glow{fill:var(--rose);opacity:.18;transform-box:fill-box;transform-origin:center;animation:pulse 2.6s var(--ease) infinite}
+@keyframes pulse{0%{transform:scale(.7);opacity:.35}70%{transform:scale(1.9);opacity:0}100%{opacity:0}}
+.ring-c .big{font-size:clamp(84px,25vw,104px);font-weight:500;font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+.ring-c .lbl{font-weight:600}
+.phase span{padding:9px 18px;font-size:13.5px;box-shadow:var(--edge),0 6px 16px -10px rgba(116,87,211,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+/* ---------- картки ---------- */
+.card,.mini,.kpi,.set,.navb,.btn.ghost{
+  background:var(--card);box-shadow:var(--edge),var(--sh);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.met,textarea.note,.fl,.chip,.keys button,.bigstep button,.dateinp{background:var(--card-solid);box-shadow:var(--edge),var(--sh)}
+.card{border-radius:var(--r);padding:20px;margin:14px 0}
+.card h3{font-size:15.5px;letter-spacing:-.01em}
+.mini{border-radius:22px;padding:15px 13px 14px}
+.mini .v{font-size:27px}
+.trio{gap:10px;margin:16px 0}
+.love{background:var(--gLove);box-shadow:var(--edge),var(--sh);position:relative;overflow:hidden}
+.love::after{content:"";position:absolute;right:-26px;bottom:-30px;width:130px;height:130px;background:var(--flw) center/contain no-repeat;opacity:.16;transform:rotate(-18deg)}
+.love p{font-size:23px;position:relative;z-index:1}
+.banner{border-radius:22px;box-shadow:var(--edge);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tag{background:var(--card2);padding:7px 12px}
+
+/* ---------- кнопки ---------- */
+.btn{border-radius:20px;padding:17px 18px;letter-spacing:-.005em;transition:transform .45s var(--spring),box-shadow .3s var(--ease),filter .2s}
+.btn:active{transform:scale(.965);transition-duration:.12s}
+.btn.rose{background:var(--gRose);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -12px rgba(226,85,125,.75)}
+.btn.vio{background:var(--gVio);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 26px -12px rgba(116,87,211,.7)}
+.btn.ghost{color:var(--ink)}
+.link{transition:opacity .2s}.link:active{opacity:.55}
+button:not(.btn):not(.tab):active{transition:transform .12s}
+.chip,.fl,.navb,.glass,.step button,.keys button,.bigstep button,.x{transition:transform .4s var(--spring),background .25s var(--ease),color .25s,box-shadow .25s}
+.chip:active,.fl:active,.navb:active,.glass:active,.step button:active,.keys button:active,.bigstep button:active,.x:active{transform:scale(.9);transition-duration:.1s}
+.chip.on{background:var(--gVio);color:#fff;box-shadow:0 8px 18px -10px rgba(116,87,211,.8)}
+.chip.r.on,.fl.on{background:var(--gRose);color:#fff;box-shadow:0 10px 20px -10px rgba(226,85,125,.8)}
+.just{animation:just .5s var(--spring)}
+@keyframes just{0%{transform:scale(.86)}100%{transform:scale(1)}}
+.glass{border-radius:7px 7px 12px 12px;border-color:var(--vio2)}
+.glass.on::after{background:linear-gradient(180deg,#b8a8f6,#8b72e6)}
+.glass.just::after{animation:fill .6s var(--ease)}
+@keyframes fill{from{height:0}}
+.sw{transition:background .3s var(--ease)}
+.sw::after{transition:transform .45s var(--spring)}
+.sw.on{background:var(--gVio)}
+
+/* ---------- нижня панель: плаваюче скло ---------- */
+.tabs{left:12px;right:12px;bottom:calc(10px + var(--safeB));padding:6px 6px;border:0;border-radius:30px;background:rgba(255,255,255,.72);
+  backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px -16px rgba(80,30,100,.35),0 0 0 1px rgba(120,80,140,.08);max-width:520px;margin:0 auto}
+[data-theme=dark] .tabs{background:rgba(30,20,38,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+.tabs .in{position:relative;align-items:center}
+.tabs .ind{position:absolute;top:0;bottom:0;left:0;width:60px;border-radius:24px;background:var(--roseS);transition:transform .55s var(--spring),width .55s var(--spring),opacity .3s;opacity:0;pointer-events:none}
+.tab{position:relative;z-index:1;padding:8px 0 6px;transition:color .3s}
+.tab .ic{transition:transform .5s var(--spring)}
+.tab.on .ic{transform:translateY(-1px) scale(1.08)}
+.fab{position:relative;width:60px;height:60px;margin:-34px auto 0;background:var(--gRose);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 28px -10px rgba(226,85,125,.85),0 0 0 6px var(--bg);transition:transform .45s var(--spring)}
+.fab:active{transform:scale(.9) rotate(90deg);transition-duration:.15s}
+.fab::before{content:"";position:absolute;width:60px;height:60px;border-radius:50%;background:var(--rose);opacity:.35;z-index:-1;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.22);opacity:0}}
+
+/* ---------- переходи між екранами ---------- */
+.fade{animation:none}
+#view.enter>div>*{animation:rise .7s var(--ease) both}
+#view.enter.dl>div>*{animation-name:riseL}
+#view.enter.dr>div>*{animation-name:riseR}
+#view.enter>div>*:nth-child(1){animation-delay:0s}
+#view.enter>div>*:nth-child(2){animation-delay:.04s}
+#view.enter>div>*:nth-child(3){animation-delay:.08s}
+#view.enter>div>*:nth-child(4){animation-delay:.12s}
+#view.enter>div>*:nth-child(5){animation-delay:.16s}
+#view.enter>div>*:nth-child(6){animation-delay:.2s}
+#view.enter>div>*:nth-child(7){animation-delay:.24s}
+#view.enter>div>*:nth-child(n+8){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes riseL{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes riseR{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+#view.enter .ring .seg{animation:segIn .7s var(--ease) both;animation-delay:calc(var(--i) * 16ms + .1s)}
+#view.enter .ring .phs{animation:segFade .6s var(--ease) both;animation-delay:calc(var(--i) * 16ms + .3s)}
+#view.enter .ring .mk,#view.enter .ring .mk-glow{animation:mkIn .6s var(--spring) both .75s}
+@keyframes segIn{from{opacity:0;stroke-width:2}to{opacity:1;stroke-width:18}}
+@keyframes segFade{from{opacity:0}to{opacity:1}}
+@keyframes mkIn{from{opacity:0;transform:scale(0)}to{opacity:1}}
+.ring .mk{transform-box:fill-box;transform-origin:center}
+
+/* ---------- календар ---------- */
+.cal-head h2{font-size:clamp(30px,8.6vw,38px)}
+.navb{width:44px;height:44px}
+.grid.sl{animation:gl .45s var(--ease)}
+.grid.sr{animation:gr .45s var(--ease)}
+@keyframes gl{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes gr{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.cd{transition:transform .35s var(--spring)}
+.cd:active{transform:scale(.88)}
+.cd.p::before{background:var(--gRose)}
+.cd.f::before,.cd.o::before{background:var(--vioS)}
+.cd.t .n{box-shadow:0 6px 14px -6px rgba(42,29,51,.6)}
+.cd.t:not(.p) .n::before{content:"";position:absolute;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);opacity:.25;animation:pulse 2.6s var(--ease) infinite}
+
+/* ---------- аркуш ---------- */
+#scrim{background:rgba(30,12,40,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .4s var(--ease)}
+#sheet{background:var(--bg);border-radius:32px 32px 0 0;transition:transform .55s var(--ease);box-shadow:0 -20px 60px -20px rgba(60,20,80,.35)}
+#sheet.drag{transition:none}
+.grab{width:46px;height:5px;background:var(--mute);opacity:.35;margin:2px auto 14px}
+.sh-head h3{font-size:32px}
+.x{background:var(--card2)}
+.fl{border-radius:18px}
+.chip{border-radius:999px}
+.met{border-radius:18px}
+textarea.note{border-radius:18px}
+
+/* ---------- онбординг і замок ---------- */
+.ovl{background:transparent}
+.ovl::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(70vmax 70vmax at 0% 0%,var(--a1),transparent 60%),radial-gradient(70vmax 70vmax at 100% 30%,var(--a2),transparent 60%),radial-gradient(70vmax 70vmax at 30% 100%,var(--a3),transparent 60%),var(--bg);z-index:-1}
+.ovl.on .onb>*,.ovl.on .lock>*{animation:rise .8s var(--ease) both}
+.ovl.on .onb>*:nth-child(2){animation-delay:.06s}.ovl.on .onb>*:nth-child(3){animation-delay:.12s}.ovl.on .onb>*:nth-child(4){animation-delay:.18s}.ovl.on .onb>*:nth-child(n+5){animation-delay:.24s}
+.onb img{width:170px;height:170px;filter:drop-shadow(0 18px 30px rgba(116,87,211,.35));animation:bob 6s ease-in-out infinite,rise .9s var(--ease) both}
+.onb h1{font-size:clamp(40px,11vw,48px)}
+.bigstep b{font-size:80px}
+.dots i{transition:width .45s var(--spring),background .3s}
+.keys button{transition:transform .35s var(--spring),background .2s}
+.keys button:active{background:var(--roseS)}
+.pdots i{transition:background .2s,transform .35s var(--spring)}
+.pdots i.on{transform:scale(1.15);background:var(--gVio);border-color:transparent}
+.guide{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.guide .gbox{animation:rise .5s var(--ease)}
+
+/* ---------- графіки та інше ---------- */
+.ch-bar{fill:url(#cbV)}.ch-bar.hi{fill:var(--vio)}
+.hb .tr i{background:var(--gVio);transition:width .8s var(--ease)}
+.phbar{height:16px;border-radius:8px}
+.hpill{box-shadow:0 8px 18px -10px rgba(0,0,0,.35)}
+.phnow{transition:left .3s var(--ease)}
+details.ph p{animation:rise .35s var(--ease)}
+#toast{border-radius:18px;padding:13px 20px;background:rgba(42,29,51,.88);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 30px -12px rgba(0,0,0,.5);transition:opacity .35s var(--ease),transform .5s var(--spring);bottom:calc(112px + var(--safeB))}
+[data-theme=dark] #toast{background:rgba(247,239,249,.92);color:#2a1d33}
+#burst{position:fixed;top:0;left:0;width:0;height:0;z-index:90;pointer-events:none}
+#burst i{position:fixed;width:26px;height:26px;margin:-13px 0 0 -13px;background-size:contain;background-repeat:no-repeat;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){#sky .au,#sky .pt,.hd img,.onb img,.fab::before,.mk-glow{animation:none!important}}
+</style>
+</head>
+<body class="boot">
+<noscript><div style="padding:24px;font:16px sans-serif">Відкрий, будь ласка, «Фіалку» в Safari або Chrome — тут застосунок не може запуститися.</div></noscript>
+<div id="sky" aria-hidden="true"><i class="au a1"></i><i class="au a2"></i><i class="au a3"></i><i class="au a4"></i><span class="grain"></span></div>
+<div id="app"><main id="view"></main></div>
+<div id="burst" aria-hidden="true"></div>
+
+<nav class="tabs" aria-label="Розділи">
+  <div class="in">
+    <button class="tab on" data-tab="today"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M5.8 18.2l1.5-1.5M16.7 7.3l1.5-1.5"/></svg>Сьогодні</button>
+    <button class="tab" data-tab="cal"><svg class="ic" viewBox="0 0 24 24"><rect x="3.2" y="4.6" width="17.6" height="16" rx="3.4"/><path d="M3.2 9.6h17.6M8 2.8v3.6M16 2.8v3.6"/></svg>Календар</button>
+    <button class="fab" data-act="logtoday" aria-label="Відмітити сьогодні"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="tab" data-tab="stats"><svg class="ic" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Аналіз</button>
+    <button class="tab" data-tab="set"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>Більше</button>
+  </div>
+</nav>
+
+<div id="scrim"></div>
+<div id="sheet" role="dialog" aria-modal="true"></div>
+<div id="onb" class="ovl"></div>
+<div id="lock" class="ovl"></div>
+<div id="toast" role="status"></div>
+<input type="file" id="fileIn" accept="application/json,.json,text/plain" style="display:none">
+
+<script>
+// будь-яка необроблена помилка в промісах (наприклад, у вбудованому перегляді без доступу до сховища) не ламає застосунок
+window.addEventListener('unhandledrejection',e=>{ try{ e.preventDefault(); }catch(_){} });
+(function(){
+'use strict';
+const FLOWER='data:image/webp;base64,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';
+
+/* ===================== ДАНІ ===================== */
+const KEY='fialka_v1';
+const DEF={v:1,settings:{name:'Віточка',call:'Віточка',partner:'Віктор',cycleLen:28,periodLen:5,luteal:14,remind:2,pill:false,pillTime:'21:00',theme:'auto',love:true,waterGoal:8,showFertile:true,showPhases:true,showHorm:true,pmsLen:5,pin:null,onboarded:false},days:{}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function load(){
+  try{ const raw=localStorage.getItem(KEY); if(raw){ const d=JSON.parse(raw); if(d&&d.v){ d.settings=Object.assign({},DEF.settings,d.settings||{}); if(d.settings.call==='Віточко') d.settings.call='Віточка'; d.days=d.days||{}; return d; } } }catch(e){}
+  return clone(DEF);
+}
+let DB=load();
+var PARTNER=false, PST=null, MYDB=null;
+function rawSave(){ if(PARTNER){ savePST(); return; } try{ localStorage.setItem(KEY,JSON.stringify(DB)); }catch(e){ toast('Не вдалося зберегти'); } }
+function save(){ rawSave(); if(!PARTNER && DB.settings.share && DB.settings.share.on) schedulePublish(); }
+
+/* ===================== ДАТИ ===================== */
+const MS=86400000;
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
+const parse=k=>{ const a=k.split('-').map(Number); return new Date(Date.UTC(a[0],a[1]-1,a[2])); };
+const todayD=()=>{ const n=new Date(); return new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())); };
+const addD=(d,n)=>new Date(d.getTime()+n*MS);
+const diff=(a,b)=>Math.round((b-a)/MS);
+const MON=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const MONN=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+const MONS=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+const WD=['Неділя','Понеділок','Вівторок','Середа','Четвер','П’ятниця','Субота'];
+const WDS=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
+const fmt=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()];
+const fmtS=d=>d.getUTCDate()+' '+MONS[d.getUTCMonth()];
+const fmtW=d=>WD[d.getUTCDay()]+', '+fmt(d);
+const sameM=(a,b)=>a.getUTCMonth()===b.getUTCMonth()&&a.getUTCFullYear()===b.getUTCFullYear();
+const fmtR=(a,b)=> +a===+b ? fmt(a) : sameM(a,b) ? a.getUTCDate()+'–'+fmt(b) : fmt(a)+' – '+fmt(b);
+const fmtRS=(a,b)=> +a===+b ? fmtS(a) : sameM(a,b) ? a.getUTCDate()+'–'+fmtS(b) : fmtS(a)+' – '+fmtS(b);
+function plural(n,f){ const a=Math.abs(n)%100,b=a%10; if(a>10&&a<20) return f[2]; if(b>1&&b<5) return f[1]; if(b===1) return f[0]; return f[2]; }
+const DN=['день','дні','днів'];
+const dn=n=>n+' '+plural(n,DN);
+
+/* ===================== ДОВІДНИКИ ===================== */
+const FLOW=[[0,'Немає'],[1,'Мажучі'],[2,'Слабкі'],[3,'Помірні'],[4,'Сильні']];
+const MOOD=[['happy','😊','Щаслива'],['calm','😌','Спокійна'],['energy','✨','Енергійна'],['love','🥰','Закохана'],['sens','🥺','Чутлива'],['sad','😢','Сумна'],['irrit','😤','Дратівлива'],['anx','😟','Тривожна'],['sleepy','😴','Сонна']];
+const SYM=[['cramps','Спазми'],['head','Головний біль'],['bloat','Здуття'],['acne','Висипання'],['breast','Чутливі груди'],['back','Біль у спині'],['tired','Втома'],['nausea','Нудота'],['sweet','Тяга до солодкого'],['appetite','Сильний апетит'],['insom','Безсоння'],['dizzy','Запаморочення'],['gut','Травлення'],['chills','Озноб'],['ok','Все добре']];
+const DIS=[['dry','Сухо'],['sticky','Липкі'],['creamy','Кремові'],['watery','Водянисті'],['egg','Як яєчний білок'],['unusual','Незвичні']];
+const SEX=[['none','Не було'],['prot','Захищений'],['unprot','Незахищений']];
+const lbl=(arr,v)=>{ const x=arr.find(a=>a[0]===v); return x?x[x.length-1]:v; };
+const PHASE={none:'Цикл ще не відмічено',period:'Менструація',late:'Затримка',ovulation:'Овуляція (орієнтовно)',fertile:'Фертильне вікно',pms:'ПМС',follicular:'Фолікулярна фаза',luteal:'Лютеїнова фаза'};
+const PH_NAME={period:'Менструація',follicular:'Фолікулярна фаза',ovulation:'Овуляція',luteal:'Лютеїнова фаза',pms:'ПМС'};
+const PH_LOW={period:'менструація',follicular:'фолікулярна фаза',ovulation:'овуляція (орієнтовно)',luteal:'лютеїнова фаза',pms:'ПМС',late:'затримка'};
+const PH_INFO={
+  period:'Перший день кровотечі — це перший день циклу. Гормони на найнижчому рівні, слизова матки оновлюється. Може бути втома і спазми, хочеться тепла, спокою і смачненького.',
+  follicular:'Дні після місячних і до овуляції. Росте естроген, у яєчнику дозріває яйцеклітина. Зазвичай більше енергії, кращий настрій і шкіра — гарний час для активних справ.',
+  ovulation:'Яйцеклітина виходить з яєчника, зазвичай за 12–16 днів до наступних місячних. Дата орієнтовна: точніше її покажуть тести на овуляцію або базальна температура. Можуть бути прозорі тягучі виділення і легкий біль з одного боку.',
+  luteal:'Після овуляції виробляється прогестерон, базальна температура трохи підвищується. Енергія поступово спадає, може хотітися солодкого і більше відпочинку.',
+  pms:'Останні дні перед місячними, коли рівень гормонів різко падає. Можуть бути перепади настрою, чутливі груди, здуття, тяга до солодкого. Це тимчасово — будь до себе ніжною.'
+};
+const PH_ORDER=['period','follicular','ovulation','luteal','pms'];
+const TIPS={
+  period:['Тепло на живіт або поперек добре знімає спазми','Пий більше води і теплих напоїв','Легка прогулянка чи розтяжка можуть зменшити біль','Їжа із залізом: гречка, шпинат, бобові, червоне м’ясо','Якщо біль дуже сильний або кровотеча дуже рясна — порадься з лікарем'],
+  follicular:['Енергії стає більше — гарний час для тренувань і нових справ','Шкіра зазвичай виглядає краще','Додавай білок, свіжі овочі та фрукти','Чудовий час планувати щось цікаве'],
+  fertile:['У ці дні ймовірність завагітніти найвища','Може зростати енергія і лібідо','Прозорі тягучі виділення — природна ознака овуляції','Прогноз орієнтовний і не замінює контрацепцію'],
+  ovulation:['Сьогодні за прогнозом овуляція — найвища ймовірність завагітніти','Можлива легка тягнуча біль з одного боку — це нормально','Прогноз орієнтовний і не замінює контрацепцію'],
+  luteal:['Може хотітися солодкого — це нормально','Магній (горіхи, банани, темний шоколад) може зменшити напругу','Менше кофеїну і солі — менше здуття','Більше сну і спокійних вечорів'],
+  pms:['Будь до себе ніжною — це тимчасово','Тепла ванна і спокійна прогулянка допомагають','Поклади засоби гігієни в сумочку','Достатньо сну і води зменшують симптоми'],
+  late:['Затримка на кілька днів часто буває через стрес, сон, хворобу чи зміну режиму','Якщо затримка понад 7 днів і був незахищений секс — можна зробити тест','Якщо цикл часто збивається — порадься з гінекологом'],
+  none:['Познач перші місячні — і Фіалка почне робити прогнози']
+};
+const NOTES={
+  period:['Кошенятко, я поруч)) Грілка, чай і обійми — все для тебе ❤️','Ти в мене найсильніша)) Відпочивай, сонечко, я про все подбаю','Сьогодні можна все: ковдра, серіал і шоколадка 🥰','Моя принцеса заслуговує на найніжніший день)) Я з тобою','Якщо болить — напиши мені, я примчу з шоколадкою))'],
+  pms:['Якщо сьогодні все дратує — я все одно кохаю тебе найбільше))','Сонечко, будь до себе ніжною)) А я принесу щось смачненьке 🥰','Ти можеш сумувати, злитися і бути будь-якою — ти все одно моя кохана ❤️'],
+  fertile:['Ти сьогодні просто сяєш, моя красуне 🥰','Найгарніша дівчина на світі — це ти))','Моя фіалочко, ти сьогодні неймовірна ❤️'],
+  ovulation:['Ти сьогодні сяєш яскравіше за всі зірки)) 🥰','Моя красуня, я думаю про тебе ❤️'],
+  follicular:['Новий цикл — нові сили, моя принцесо))','Сонечко, сьогодні гарний день для чогось нового 😊','Пишаюся тобою кожного дня ❤️','Ти — моє найбільше щастя))'],
+  luteal:['Кошенятко, не забувай відпочивати)) Я тебе кохаю','Обіймаю тебе міцно-міцно 🥰','Ти моя найрідніша людина ❤️','Солоденьке сьогодні можна)) Кохаю тебе'],
+  late:['Що б не було — я поруч, кошенятко ❤️','Не хвилюйся, сонечко)) Ми все разом'],
+  none:['Я зробив це для тебе, щоб тобі було трішки легше ❤️']
+};
+
+/* ===================== ПРОГНОЗИ ===================== */
+const isPer=k=>{ const x=DB.days[k]; return !!(x && x.flow>=2); };
+function hasLog(x){ return !!x && ((x.sym&&x.sym.length)||(x.mood&&x.mood.length)||x.dis||x.sex||x.temp||x.weight||x.sleep||x.note||x.water>0||x.pill); }
+function periods(){
+  const ks=Object.keys(DB.days).filter(isPer).sort(); const g=[]; let cur=null;
+  for(const k of ks){ const d=parse(k); if(cur && diff(cur.end,d)<=2){ cur.end=d; } else { cur={start:d,end:d}; g.push(cur); } }
+  g.forEach(p=>{ p.len=diff(p.start,p.end)+1; });
+  return g;
+}
+function compute(){
+  const S=DB.settings, t=todayD(), tk=key(t), P=periods();
+  const cyc=[];
+  for(let i=1;i<P.length;i++){ const L=diff(P[i-1].start,P[i].start); if(L>=15&&L<=60) cyc.push({start:P[i-1].start,end:addD(P[i].start,-1),len:L,plen:P[i-1].len}); }
+  // середній цикл: останні 6 циклів, без випадкових "викидів" (далі ніж ±7 днів від медіани)
+  let rc=cyc.slice(-6);
+  if(rc.length>=3){ const srt=rc.map(c=>c.len).sort((a,b)=>a-b), med=srt.length%2?srt[(srt.length-1)/2]:(srt[srt.length/2-1]+srt[srt.length/2])/2; const f=rc.filter(c=>Math.abs(c.len-med)<=7); if(f.length>=2) rc=f; }
+  let avgC=S.cycleLen;
+  if(rc.length){ const sum=rc.reduce((a,c)=>a+c.len,0); avgC= rc.length>=3 ? Math.round(sum/rc.length) : Math.round((sum+S.cycleLen*(3-rc.length))/3); }
+  const doneP=P.filter(p=>diff(p.end,t)>=2).slice(-6);
+  let avgP=S.periodLen;
+  if(doneP.length){ const sum=doneP.reduce((a,p)=>a+p.len,0); avgP= doneP.length>=2 ? Math.round(sum/doneP.length) : Math.round((sum+S.periodLen)/2); }
+  avgP=Math.max(2,Math.min(10,avgP));
+  const sd= rc.length>=2 ? Math.sqrt(rc.reduce((a,c)=>a+(c.len-avgC)*(c.len-avgC),0)/(rc.length-1)) : null;
+  const lut=Math.max(8,Math.min(S.luteal,avgC-6));
+  const last=P.length?P[P.length-1]:null;
+  const cal={period:new Set(),spot:new Set(),pred:new Set(),fert:new Set(),ov:new Set(),log:new Set()};
+  for(const k in DB.days){ const x=DB.days[k]; if(!x) continue; if(x.flow>=2) cal.period.add(k); else if(x.flow===1) cal.spot.add(k); if(hasLog(x)) cal.log.add(k); }
+  let cycleDay=null,late=0,onPeriod=false,future=[],anchor=null,ended=false;
+  if(last){
+    cycleDay=diff(last.start,t)+1;
+    const te=DB.days[tk], ye=DB.days[key(addD(t,-1))];
+    ended=!!(DB.days[key(last.end)] && DB.days[key(last.end)].pend);   // позначено «останній день місячних»
+    if(te && te.flow!=null) onPeriod= te.flow>=2 && cycleDay<=12;
+    else onPeriod= !ended && !!(ye&&ye.flow>=2) && diff(last.end,t)===1 && last.len<avgP;
+    if(!ended && diff(last.end,t)<=1 && cycleDay<=avgP && !(te&&te.flow===0)){
+      for(let i=0;i<avgP;i++){ const d=addD(last.start,i); if(d>t){ const k=key(d); if(!DB.days[k]||DB.days[k].flow==null) cal.pred.add(k); } }
+    }
+    const base=addD(last.start,avgC);
+    if(base<t) late=diff(base,t);
+    anchor= base>=t ? base : t;
+    for(let i=0;i<14;i++){
+      const s=addD(anchor,i*avgC), e=addD(s,avgP-1), ov=addD(s,-lut), fs=addD(ov,-5), fe=addD(ov,1);
+      future.push({start:s,end:e,ov,fs,fe});
+      for(let j=0;j<avgP;j++){ const d=addD(s,j); if(d<t) continue; const k=key(d); if(!cal.period.has(k) && !(DB.days[k]&&DB.days[k].flow===0)) cal.pred.add(k); }
+      if(i===0 && late>0) continue;
+      for(let d=fs; d<=fe; d=addD(d,1)){ if(d>last.end && (i>0 || d>last.end)) cal.fert.add(key(d)); }
+      if(ov>last.end) cal.ov.add(key(ov));
+    }
+  }
+  for(let i=1;i<P.length;i++){
+    const L=diff(P[i-1].start,P[i].start); if(L<15||L>60) continue;
+    const ov=addD(P[i].start,-lut); if(ov<=P[i-1].end) continue;
+    cal.ov.add(key(ov));
+    for(let j=-5;j<=1;j++){ const d=addD(ov,j); if(d>P[i-1].end && d<P[i].start) cal.fert.add(key(d)); }
+  }
+  const next=future[0]||null;
+  const curF=future.find(c=>c.fe>=t)||null;
+  const daysToNext= next? diff(t,next.start) : null;
+  // ---- фази циклу: менструація → фолікулярна → овуляція → лютеїнова → ПМС ----
+  const pmsL=Math.max(3,Math.min(7,S.pmsLen||5));
+  const classify=(d,mEnd,nx)=>{ if(d<=mEnd) return 'period'; if(d>=addD(nx,-pmsL)) return 'pms'; const ov=addD(nx,-lut), dd=diff(ov,d); if(dd>=-1&&dd<=1) return 'ovulation'; return d<ov?'follicular':'luteal'; };
+  let phaseRanges=null, curS=null, curN=null, curM=null;
+  if(last){
+    curS=last.start; curN=addD(curS,avgC);
+    curM= onPeriod ? addD(curS,Math.max(last.len,avgP)-1) : last.end;
+    if(onPeriod && (ended || DB.days[tk]&&DB.days[tk].pend)) curM=last.end;
+    if(onPeriod && curM<t) curM=t;
+    if(curM>=addD(curN,-pmsL)) curN=addD(curM,pmsL+1);
+    phaseRanges=[];
+    for(let d=curS; d<curN; d=addD(d,1)){ const id=classify(d,curM,curN), r=phaseRanges[phaseRanges.length-1]; if(r&&r.id===id) r.to=d; else phaseRanges.push({id,from:d,to:d}); }
+  }
+  const starts=P.map(p=>({s:p.start,len:p.len}));
+  future.forEach(f=>{ if(!starts.length||f.start>starts[starts.length-1].s) starts.push({s:f.start,len:avgP}); });
+  function phaseAt(d){
+    if(curS && d>=curS && d<curN) return classify(d,curM,curN);
+    if(curS && late>0 && d>=curN && d<t) return 'late';
+    let i=-1; for(let j=starts.length-1;j>=0;j--){ if(starts[j].s<=d){ i=j; break; } }
+    if(i<0) return null;
+    const c=starts[i], nx=starts[i+1]?starts[i+1].s:addD(c.s,avgC);
+    if(diff(c.s,nx)>60) return null;
+    return classify(d,addD(c.s,c.len-1),nx);
+  }
+  let phase='none';
+  if(last){ if(onPeriod) phase='period'; else if(late>0) phase='late'; else { phase=phaseAt(t)||'luteal'; if(phase==='period') phase='pms'; } }
+  const fertileNow=!onPeriod && cal.fert.has(tk);
+  const tipKey= phase==='follicular'&&fertileNow ? 'fertile' : phase;
+  let chance=0;
+  if(last && !onPeriod){
+    if(cal.fert.has(tk)){ const ovk=[...cal.ov].map(parse).find(o=>Math.abs(diff(t,o))<=6); const dd=ovk?diff(t,ovk):9; chance= (dd>=0&&dd<=2)||dd===-1 ? 3 : 2; }
+    else chance=1;
+  }
+  return {t,tk,P,cyc,avgC,avgP,sd,lut,last,cal,cycleDay,late,onPeriod,future,next,curF,daysToNext,phase,chance,ended,pmsL,phaseRanges,phaseAt,fertileNow,tipKey,curN};
+}
+function cycleDayOf(E,d){ for(let i=E.P.length-1;i>=0;i--){ if(E.P[i].start<=d){ const n=diff(E.P[i].start,d)+1; return n<=60?n:null; } } return null; }
+
+/* ===================== ДОПОМІЖНЕ ===================== */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={
+  drop:'<path d="M12 2.8c3.5 4.2 6.2 7.7 6.2 11a6.2 6.2 0 0 1-12.4 0c0-3.3 2.7-6.8 6.2-11z"/>',
+  heart:'<path d="M12 20.3s-7.3-4.5-9.4-9.1C1.1 7.9 3.2 4.4 6.7 4.4c2 0 3.5 1.1 4.6 2.7 1.1-1.6 2.6-2.7 4.6-2.7 3.5 0 5.6 3.5 4.1 6.8-2.1 4.6-8 9.1-8 9.1z"/>',
+  left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  bell:'<path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 21h4"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>',
+  pill:'<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.2 8.1l5.6 7.8"/>',
+  glass:'<path d="M6 3h12l-1.6 17.2a1 1 0 0 1-1 .8H8.6a1 1 0 0 1-1-.8z"/><path d="M6.6 9h10.8"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  addsq:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>',
+  down:'<path d="M12 4v15M5.5 12.5L12 19l6.5-6.5"/>',up:'<path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/>',
+  dots:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  vdots:'<circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/>'
+};
+const ic=(n,cls)=>'<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';
+let toastT=null;
+function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),2200); }
+const seedPick=(arr,salt)=>{ const t=todayD(); const n=Math.floor(t.getTime()/MS)+(salt||0); return arr[((n%arr.length)+arr.length)%arr.length]; };
+function haptic(){ try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){} }
+function entry(k){ return DB.days[k]||(DB.days[k]={}); }
+function tidy(k){ const x=DB.days[k]; if(!x) return; ['sym','mood'].forEach(f=>{ if(x[f]&&!x[f].length) delete x[f]; }); for(const f in x){ if(x[f]===''||x[f]===null||x[f]===undefined||x[f]===false) delete x[f]; } if(!Object.keys(x).length) delete DB.days[k]; }
+
+/* ===================== ТЕМА ===================== */
+function applyTheme(){
+  const th=DB.settings.theme;
+  const dark= th==='dark' || (th==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  const m=$('#themeMeta'); if(m) m.setAttribute('content',dark?'#120c17':'#fbf6fa');
+}
+
+/* ===================== КІЛЬЦЕ ===================== */
+function arc(c,r,a0,a1){ const p=a=>[c+r*Math.cos(a*Math.PI/180),c+r*Math.sin(a*Math.PI/180)]; const s=p(a0),e=p(a1); return 'M'+s[0].toFixed(2)+' '+s[1].toFixed(2)+'A'+r+' '+r+' 0 '+((a1-a0)>180?1:0)+' 1 '+e[0].toFixed(2)+' '+e[1].toFixed(2); }
+function ringSVG(E){
+  const C=150,R=126;
+  let L=E.avgC; if(E.cycleDay && E.cycleDay>L) L=E.cycleDay+2;
+  let s='<svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><defs>'
+    +'<linearGradient id="rgP" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="260" y2="280"><stop offset="0" stop-color="#f58bab"/><stop offset="1" stop-color="#d9466f"/></linearGradient>'
+    +'<linearGradient id="rgPP" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="260" y2="280"><stop offset="0" stop-color="#f9c3d3"/><stop offset="1" stop-color="#f19ab5"/></linearGradient>'
+    +'<linearGradient id="rgO" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="260" y2="280"><stop offset="0" stop-color="#a48ef4"/><stop offset="1" stop-color="#6a4cc9"/></linearGradient>'
+    +'</defs><circle class="halo" cx="150" cy="150" r="142"/><circle class="ring-in" cx="150" cy="150" r="114"/>';
+  const gap=L>40?.9:2.2;
+  for(let i=0;i<L;i++){
+    const a0=-90+i*360/L+gap/2, a1=-90+(i+1)*360/L-gap/2;
+    let cls='';
+    if(E.last){ const d=addD(E.last.start,i), k=key(d), c=E.cal;
+      cls= c.period.has(k)?'p': c.pred.has(k)?'pp': c.spot.has(k)?'s': (DB.settings.showFertile&&c.ov.has(k))?'o': (DB.settings.showFertile&&c.fert.has(k))?'f': (d<E.t?'past':''); }
+    s+='<path class="seg '+cls+'" style="--i:'+i+'" d="'+arc(C,R,a0,a1)+'"/>';
+    if(E.phaseRanges && DB.settings.showPhases){ const ph=E.phaseAt(addD(E.last.start,i)); if(ph && ph!=='late') s+='<path class="phs phc-'+ph+'" style="--i:'+i+'" d="'+arc(C,103,a0,a1)+'"/>'; }
+  }
+  if(E.cycleDay){ const a=(-90+(E.cycleDay-.5)*360/L)*Math.PI/180, x=C+R*Math.cos(a), y=C+R*Math.sin(a);
+    s+='<circle class="mk-glow" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="16"/><circle class="mk" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="10"/>'; }
+  return s+'</svg>';
+}
+
+/* ===================== ЕКРАН «СЬОГОДНІ» ===================== */
+function ringBlock(E){
+  const S=DB.settings, t=E.t;
+  let lb='',big='',sub='',bigCls='';
+  if(!E.last){ lb='Ласкаво просимо'; big='Фіалка'; bigCls='sm'; sub='познач перші місячні'; }
+  else if(E.onPeriod){ const d=diff(E.last.start,t)+1; lb='Місячні'; big=d; sub=d+'-й день'; }
+  else if(E.late>0){ lb='Затримка'; big=E.late; sub=plural(E.late,DN); }
+  else if(E.daysToNext===0){ lb='Місячні очікуються'; big='сьогодні'; bigCls='sm'; sub='за прогнозом'; }
+  else { lb='До місячних'; big=E.daysToNext; sub=plural(E.daysToNext,DN); }
+  let o='';
+  o+='<div class="ringwrap">'+ringSVG(E)+'<div class="ring-c"><span class="lbl">'+lb+'</span><b class="big '+bigCls+'">'+big+'</b><span class="lbl">'+sub+'</span>'+(E.cycleDay&&E.cycleDay<=60?'<span class="cd">день циклу '+E.cycleDay+'</span>':'')+'</div></div>';
+  o+='<div class="phase '+E.phase+'"><span>'+PHASE[E.phase]+(E.fertileNow&&S.showFertile&&E.phase!=='ovulation'?' · фертильні дні':'')+'</span></div>';
+  return o;
+}
+
+function viewToday(E){
+  if(PARTNER) return viewPartnerToday(E);
+  const S=DB.settings, t=E.t, x=DB.days[E.tk]||{};
+  const h=new Date().getHours();
+  const greet= h<5?'Добраніч':h<12?'Доброго ранку':h<18?'Доброго дня':h<23?'Доброго вечора':'Добраніч';
+  let o='<div class="fade">';
+  o+='<div class="hd"><div><p class="eyebrow">'+fmtW(t)+'</p><h1 class="hi">'+greet+', '+esc(S.call)+'</h1></div><img src="'+FLOWER+'" alt=""></div>';
+  o+=ringBlock(E);
+  // головна дія
+  if(!E.last){ o+='<button class="btn rose" data-act="periodstart">'+ic('drop','fill')+'Місячні почалися сьогодні</button><button class="link" data-act="openonb" style="display:block;margin:8px auto 0">Почалися раніше? Вказати дату</button>'; }
+  else if(E.onPeriod){
+    o+='<div class="card"><h3>'+ic('drop','fill')+'Як сьогодні місячні?</h3><div class="qflow">';
+    for(const f of FLOW.slice(1)) o+='<button class="fl '+(x.flow===f[0]?'on':'')+'" data-act="qflow" data-v="'+f[0]+'"><span class="drops">'+drops(f[0])+'</span>'+f[1]+'</button>';
+    o+='</div>'+(x.pend?'<p class="muted" style="margin-top:12px">Сьогодні останній день місячних</p>':'')+'<div class="row2" style="margin-top:12px">'+(x.pend?'':'<button class="btn ghost small" data-act="periodend">Закінчилися сьогодні</button>')+'<button class="btn ghost small" data-act="pedit" data-s="'+key(E.last.start)+'">Змінити дати</button></div></div>';
+  } else {
+    o+='<button class="btn rose" data-act="periodstart">'+ic('drop','fill')+'Місячні почалися сьогодні</button>';
+    o+='<button class="link" data-act="padd" style="display:block;margin:6px auto 0">Почалися в інший день? Вказати дати</button>';
+    o+='<p class="lastp">Останні місячні: <b>'+fmtR(E.last.start,E.last.end)+'</b> · '+dn(E.last.len)+' <button class="link" data-act="pedit" data-s="'+key(E.last.start)+'">Змінити</button></p>';
+  }
+  // нагадування
+  if(E.last && !E.onPeriod && E.daysToNext!=null && E.daysToNext>0 && E.daysToNext<=Math.max(1,S.remind) && E.late===0)
+    o+='<div class="banner rose">'+ic('bell')+'<div>Місячні очікуються через '+dn(E.daysToNext)+' — '+fmt(E.next.start)+'. Поклади засоби гігієни в сумочку))</div></div>';
+  if(E.late>=7) o+='<div class="banner rose">'+ic('info')+'<div>Затримка вже '+dn(E.late)+'. Якщо був незахищений секс, можна зробити тест, а якщо цикл часто збивається — варто порадитися з гінекологом.</div></div>';
+  if(S.pill && !x.pill){ const [ph,pm]=S.pillTime.split(':').map(Number); const n=new Date(); if(n.getHours()*60+n.getMinutes()>=ph*60+pm) o+='<div class="banner">'+ic('pill')+'<div style="flex:1">Час прийняти таблетку ('+S.pillTime+')</div><button class="btn vio small" data-act="pilltoday">Прийняла</button></div>'; }
+  // прогноз
+  if(E.last && E.next){
+    const F=E.curF||E.next;
+    o+='<div class="trio">';
+    o+='<div class="mini"><p class="k"><i style="background:var(--rose)"></i>Місячні</p><div class="v">'+fmtS(E.late>0?t:E.next.start)+'</div><div class="s">'+(E.late>0?'вже можуть початися':(E.daysToNext===0?'сьогодні':'через '+dn(E.daysToNext)))+'</div></div>';
+    if(S.showFertile){
+      const inF=F.fs<=t&&t<=F.fe;
+      o+='<div class="mini"><p class="k"><i style="background:var(--vio2)"></i>Фертильні</p><div class="v">'+fmtS(F.fs)+'</div><div class="s">'+(inF?'зараз, до '+fmtS(F.fe):'до '+fmtS(F.fe))+'</div></div>';
+      o+='<div class="mini"><p class="k"><i style="background:var(--vio)"></i>Овуляція</p><div class="v">'+fmtS(F.ov)+'</div><div class="s">'+(diff(t,F.ov)===0?'сьогодні':(diff(t,F.ov)>0?'через '+dn(diff(t,F.ov)):'минула'))+'</div></div>';
+    } else {
+      o+='<div class="mini"><p class="k">Цикл</p><div class="v">'+E.avgC+'</div><div class="s">днів у середньому</div></div>';
+      o+='<div class="mini"><p class="k">Місячні</p><div class="v">'+E.avgP+'</div><div class="s">днів у середньому</div></div>';
+    }
+    o+='</div>';
+    if(S.showFertile && E.chance){
+      const ch=['','низька','середня','висока'][E.chance];
+      o+='<div class="card chance"><div><h3 style="margin:0">Ймовірність завагітніти</h3><p class="muted">'+ch+' · орієнтовно, не метод контрацепції</p></div><div class="bars3">'+[1,2,3].map(i=>'<i class="'+(i<=E.chance?'on':'')+'"></i>').join('')+'</div></div>';
+    }
+  }
+  // від Віктора
+  if(S.showPhases) o+=phaseCard(E);
+  if(S.showHorm) o+=hormCard(E);
+  if(S.love){ o+='<div class="card love"><p>'+esc(seedPick(NOTES[E.tipKey]||NOTES.none))+'</p><div class="sig">'+ic('heart','fill')+' твій '+esc(S.partner)+'</div></div>'; }
+  // самопочуття
+  const tg=[]; (x.mood||[]).forEach(m=>{ const z=MOOD.find(q=>q[0]===m); if(z) tg.push(z[1]+' '+z[2]); }); (x.sym||[]).forEach(s=>tg.push(lbl(SYM,s)));
+  if(x.dis) tg.push('Виділення: '+lbl(DIS,x.dis).toLowerCase()); if(x.temp) tg.push(x.temp+' °C'); if(x.sleep) tg.push('Сон '+x.sleep+' год');
+  o+='<div class="card"><h3>Як ти сьогодні?</h3>'+(tg.length?'<div class="tags">'+tg.map(s=>'<span class="tag">'+esc(s)+'</span>').join('')+'</div>':'<p class="muted">Відміть настрій, симптоми, сон чи температуру — так прогнози стануть точнішими</p>')+'<button class="btn ghost" data-act="logtoday" style="margin-top:14px">'+ic('edit')+(tg.length?'Змінити':'Відмітити самопочуття')+'</button></div>';
+  // вода
+  const w=x.water||0, goal=S.waterGoal;
+  o+='<div class="card"><h3>'+ic('glass')+'Вода <span class="muted" style="font-weight:500;margin-left:auto">'+w+' з '+goal+' склянок</span></h3><div class="water">';
+  for(let i=0;i<Math.max(goal,w);i++) o+='<button class="glass '+(i<w?'on':'')+'" data-act="water" data-v="'+(i+1)+'" aria-label="'+(i+1)+' склянок"></button>';
+  o+='</div></div>';
+  // поради
+  const tp=TIPS[E.tipKey]||TIPS.none;
+  o+='<div class="card"><h3>'+ic('sun')+PHASE[E.phase]+': порада дня</h3><ul class="tips">'+[0,1,2].map(i=>tp[(i+Math.floor(t.getTime()/MS))%tp.length]).filter((v,i,a)=>a.indexOf(v)===i).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>';
+  // встановлення
+  if(!STANDALONE) o+=installCard();
+  return o+'</div>';
+}
+function phaseCard(E){
+  const R=E.phaseRanges; if(!R||!R.length) return '';
+  const t=E.t, s0=R[0].from, eN=R[R.length-1].to, total=diff(s0,eN)+1;
+  let bar='', rows='';
+  R.forEach(r=>{ bar+='<i class="phc-'+r.id+'" style="flex:'+(diff(r.from,r.to)+1)+' 1 0"></i>'; });
+  const pos=Math.min(100,Math.max(0,(diff(s0,t)+.5)/total*100));
+  R.forEach(r=>{
+    const now= E.late===0 && t>=r.from && t<=r.to;
+    const st= now?'зараз': t<r.from?'через '+dn(diff(t,r.from)) : 'минула';
+    rows+='<details class="ph'+(now?' now':'')+'"'+(now?' open':'')+'><summary><i class="sw2 phc-'+r.id+'"></i><span class="nm">'+PH_NAME[r.id]+(r.id==='ovulation'?' <small>орієнтовно</small>':'')+'</span><span class="dt">'+fmtRS(r.from,r.to)+'</span><span class="st">'+st+'</span></summary><p>'+PH_INFO[r.id]+'</p></details>';
+  });
+  let o='<div class="card"><h3>Фази циклу <span class="muted" style="font-weight:500;margin-left:auto">'+(E.late>0?'затримка '+dn(E.late):'день '+E.cycleDay+' з '+total)+'</span></h3>';
+  o+='<div class="phwrap"><div class="phbar">'+bar+'</div>'+(E.late>0?'':'<span class="phnow" style="left:'+pos.toFixed(1)+'%"></span>')+'</div>';
+  o+='<div class="phax"><span>'+fmtS(s0)+'</span><span>'+fmtS(eN)+'</span></div>';
+  o+='<div class="ph-list">'+rows+'</div>';
+  if(E.late>0) o+='<p class="muted" style="margin-top:8px">Нові фази почнуться з наступними місячними</p>';
+  else o+='<p class="muted" style="margin-top:8px">Дати фаз — прогноз за твоїм середнім циклом. Натисни на фазу, щоб дізнатися більше</p>';
+  return o+'</div>';
+}
+/* ===================== ГРАФІК ГОРМОНІВ ===================== */
+// Схема типового циклу: естроген, прогестерон, ЛГ і ФСГ, підлаштована під її довжину циклу й дату овуляції
+const HW=340, HPL=6, HPR=6, HTOP=26, HBASE=180, HH=150, HCW=HW-HPL-HPR;
+const HORM=[
+  {k:'e',name:'Естроген'},
+  {k:'p',name:'Прогестерон'},
+  {k:'lh',name:'ЛГ'},
+  {k:'fsh',name:'ФСГ'}
+];
+const H_TXT={
+  M1:'Естроген і прогестерон на мінімумі — саме їхнє різке падіння запускає менструацію. Слизова оболонка матки відшаровується, а матка скорочується, тому можуть бути спазми. Енергії зазвичай менше — це нормально.',
+  M2:'ФСГ потроху зростає і «будить» яєчники: у них починають дозрівати нові фолікули. Естроген ще низький, але вже готується до підйому. Кровотеча поступово слабшає.',
+  F1:'Фолікули ростуть і виробляють естроген, тому він упевнено підіймається. Слизова матки знову потовщується. Часто з’являється більше енергії, кращий настрій і шкіра.',
+  F2:'Один фолікул стає головним, і естроген швидко йде до свого піку. Виділення стають прозорішими й тягучими, лібідо може зростати — наближається овуляція, триває фертильне вікно.',
+  O:'Пік естрогену запускає різкий сплеск ЛГ, і приблизно через 24–36 годин яйцеклітина виходить із фолікула. Разом із ЛГ ненадовго підскакує ФСГ. Це найфертильніші дні циклу — дата орієнтовна.',
+  L1:'На місці фолікула утворюється жовте тіло, яке виробляє прогестерон, тож його рівень швидко зростає. Базальна температура підвищується на 0,2–0,5 °C. ЛГ і ФСГ повертаються до низького рівня.',
+  L2:'Прогестерон на піку, а естроген має друге, менше підвищення. Слизова матки готова прийняти запліднену яйцеклітину. Може хотітися більше відпочинку, тепла і солодкого.',
+  PMS:'Якщо вагітність не настала, жовте тіло згасає — прогестерон і естроген різко падають. Через це можуть бути перепади настрою, здуття і чутливі груди. Скоро почнеться новий цикл.'
+};
+let hormSel=null, HM=null;
+const gs=(t,m,s)=>Math.exp(-0.5*((t-m)/s)*((t-m)/s));
+const ags=(t,m,sl,sr)=>gs(t,m,t<m?sl:sr);
+function hormVal(k,t,M){
+  const ov=M.ov-0.5, mid=ov+M.lut*0.5;
+  if(k==='e') return 0.07+0.82*ags(t,ov-1,3.4,1.5)+0.46*gs(t,mid,2.8)+0.03*gs(t,1.5,1.2);
+  if(k==='p') return 0.03+0.92*ags(t,mid,3.1,3.0);
+  if(k==='lh') return 0.05+1.0*ags(t,ov-0.3,0.9,0.7)+0.02*gs(t,2,2);
+  return 0.09+0.2*gs(t,2.5,2.2)+0.26*ags(t,ov-0.3,1,0.8);
+}
+const hx=t=>HPL+t/HMt()*HCW;
+function HMt(){ return HM?HM.T:28; }
+function hormModel(E){
+  const S=DB.settings;
+  let ranges=[], T, ov;
+  if(E.phaseRanges && E.phaseRanges.length){
+    const s0=E.phaseRanges[0].from;
+    ranges=E.phaseRanges.map(r=>({id:r.id,a:diff(s0,r.from)+1,b:diff(s0,r.to)+1}));
+    T=ranges[ranges.length-1].b;
+    const o=ranges.find(r=>r.id==='ovulation'); ov=o?Math.round((o.a+o.b)/2):T-E.lut;
+  } else {
+    T=E.avgC; ov=T-E.lut; const P=E.avgP, pm=E.pmsL;
+    ranges=[{id:'period',a:1,b:P},{id:'follicular',a:P+1,b:ov-2},{id:'ovulation',a:ov-1,b:ov+1},{id:'luteal',a:ov+2,b:T-pm},{id:'pms',a:T-pm+1,b:T}].filter(r=>r.b>=r.a);
+  }
+  let today=null;
+  if(E.last){ today= E.late>0 ? T : Math.max(1,Math.min(T,E.cycleDay||1)); }
+  const start=E.last?E.last.start:null;
+  return {T,ov,lut:E.lut,ranges,today,start,late:E.late,sel:Math.max(1,Math.min(T,hormSel||today||1))};
+}
+function hormPhase(M,d){ const r=M.ranges.find(q=>d>=q.a&&d<=q.b); return r?r.id:(d<M.ranges[0].a?'period':'pms'); }
+function hormTextKey(M,d){
+  const ph=hormPhase(M,d);
+  if(ph==='period') return d<=2?'M1':'M2';
+  if(ph==='follicular') return d>=M.ov-4?'F2':'F1';
+  if(ph==='ovulation') return 'O';
+  if(ph==='luteal') return d<=M.ov+5?'L1':'L2';
+  return 'PMS';
+}
+function hormTrend(M,k,d){ const t=d-0.5, dv=hormVal(k,t+0.8,M)-hormVal(k,t-0.8,M); return dv>0.025?'↑':dv<-0.025?'↓':'→'; }
+function hormCard(E){
+  HM=hormModel(E); const M=HM, T=M.T;
+  let s='<svg class="hsvg" viewBox="0 0 '+HW+' '+(HBASE+12)+'" role="slider" tabindex="0" aria-label="День циклу" aria-valuemin="1" aria-valuemax="'+T+'" aria-valuenow="'+M.sel+'"><defs>';
+  PH_ORDER.forEach(id=>{ s+='<linearGradient id="hg-'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ph-'+id+');stop-opacity:.5"/><stop offset=".55" style="stop-color:var(--ph-'+id+');stop-opacity:0"/></linearGradient>'; });
+  s+='</defs>';
+  s+='<rect x="'+HPL+'" y="4" width="'+HCW+'" height="12" rx="6" class="hbarbg"/>';
+  M.ranges.forEach(r=>{
+    const x0=HPL+(r.a-1)/T*HCW, x1=HPL+r.b/T*HCW, w=Math.max(2,x1-x0-2);
+    s+='<rect x="'+(x0+1).toFixed(1)+'" y="6" width="'+w.toFixed(1)+'" height="8" rx="4" class="hseg" style="fill:var(--ph-'+r.id+')"/>';
+    s+='<rect x="'+(x0+1).toFixed(1)+'" y="'+HTOP+'" width="'+w.toFixed(1)+'" height="'+(HBASE-HTOP)+'" rx="10" fill="url(#hg-'+r.id+')"/>';
+  });
+  const pts=k=>{ const a=[]; for(let t=0;t<=T+1e-6;t+=0.25){ const v=hormVal(k,Math.min(t,T),M); a.push([HPL+t/T*HCW, HBASE-v*HH*0.88]); } return a; };
+  HORM.forEach(H=>{
+    const a=pts(H.k), line=a.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+    s+='<path class="hf hf-'+H.k+'" d="'+line+'L'+(HPL+HCW)+' '+HBASE+'L'+HPL+' '+HBASE+'Z"/><path class="hl hl-'+H.k+'" d="'+line+'"/>';
+  });
+  s+='<line x1="'+HPL+'" x2="'+(HPL+HCW)+'" y1="'+HBASE+'" y2="'+HBASE+'" class="hbase"/>';
+  if(M.today){ const tx=HPL+(M.today-0.5)/T*HCW; s+='<line class="htoday" x1="'+tx.toFixed(1)+'" x2="'+tx.toFixed(1)+'" y1="'+HTOP+'" y2="'+HBASE+'"/>'; }
+  const mx=HPL+(M.sel-0.5)/T*HCW;
+  s+='<g id="hmk" transform="translate('+mx.toFixed(1)+',0)"><line x1="0" x2="0" y1="10" y2="'+HBASE+'" class="hmline"/><circle cy="10" r="7" class="hknob"/><circle cy="'+HBASE+'" r="7" class="hknob"/></g>';
+  s+='</svg>';
+  let o='<div class="card horm" id="horm">';
+  o+='<div class="hh"><div><div class="hday">День <span id="hD">'+M.sel+'</span></div><div class="hdate" id="hDate"></div></div><span class="hpill" id="hPill"></span></div>';
+  o+='<div class="hwrap">'+s+'</div>';
+  o+='<div class="hleg" id="hLeg">'+HORM.map(H=>'<span><i class="hdot hd-'+H.k+'"></i>'+H.name+' <b data-tr="'+H.k+'"></b></span>').join('')+'</div>';
+  o+='<p class="htxt" id="hTxt"></p>';
+  o+='<p class="hhint">Перетягни, щоб переглянути цикл <button class="link" data-act="hormtoday" id="hToday" style="display:none">· до сьогодні</button></p>';
+  o+='<p class="muted hnote">Схема типового циклу під твою тривалість циклу — справжні рівні гормонів у кожної свої</p>';
+  return o+'</div>';
+}
+function updateHorm(){
+  const card=document.getElementById('horm'); if(!card||!card.querySelector||!HM) return;
+  const M=HM, d=M.sel, ph=hormPhase(M,d);
+  const set=(id,v,html)=>{ const el=document.getElementById(id); if(el){ if(html) el.innerHTML=v; else el.textContent=v; } };
+  set('hD',d);
+  let dt='';
+  if(M.start){ const dd=addD(M.start,d-1); dt=fmt(dd)+(d===M.today?(M.late>0?' · затримка '+dn(M.late):' · сьогодні'):''); }
+  else dt='приклад циклу на '+dn(M.T);
+  set('hDate',dt);
+  const pill=document.getElementById('hPill'); if(pill){ pill.textContent=PH_NAME[ph]+(ph==='ovulation'?' (орієнт.)':''); pill.className='hpill hp-'+ph; }
+  set('hTxt',H_TXT[hormTextKey(M,d)]);
+  card.querySelectorAll('[data-tr]').forEach(el=>{ el.textContent=hormTrend(M,el.getAttribute('data-tr'),d); });
+  const g=document.getElementById('hmk'); if(g) g.setAttribute('transform','translate('+(HPL+(d-0.5)/M.T*HCW).toFixed(1)+',0)');
+  const svg=card.querySelector('svg'); if(svg) svg.setAttribute('aria-valuenow',d);
+  const tb=document.getElementById('hToday'); if(tb) tb.style.display= (M.today && d!==M.today)?'inline':'none';
+}
+function bindHorm(){
+  const card=document.getElementById('horm'); if(!card||!card.querySelector||!HM) return;
+  const svg=card.querySelector('svg'); if(!svg) return;
+  updateHorm();
+  let lastPh=hormPhase(HM,HM.sel);
+  const setD=d=>{ d=Math.max(1,Math.min(HM.T,d)); if(d===HM.sel) return; HM.sel=d; hormSel=d; const ph=hormPhase(HM,d); if(ph!==lastPh){ lastPh=ph; haptic(); } updateHorm(); };
+  const fromX=cx=>{ const r=svg.getBoundingClientRect(); const x=(cx-r.left)/Math.max(1,r.width)*HW; return Math.floor((x-HPL)/HCW*HM.T)+1; };
+  let drag=false;
+  svg.addEventListener('pointerdown',e=>{ drag=true; try{ svg.setPointerCapture(e.pointerId); }catch(_){} setD(fromX(e.clientX)); });
+  svg.addEventListener('pointermove',e=>{ if(drag) setD(fromX(e.clientX)); });
+  const end=()=>{ drag=false; };
+  svg.addEventListener('pointerup',end); svg.addEventListener('pointercancel',end); svg.addEventListener('lostpointercapture',end);
+  svg.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowUp'){ setD(HM.sel+1); e.preventDefault(); } else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){ setD(HM.sel-1); e.preventDefault(); } else if(e.key==='Home'){ setD(1); e.preventDefault(); } else if(e.key==='End'){ setD(HM.T); e.preventDefault(); } });
+}
+
+function drops(n){ let s=''; const c=n===1?1:n-1; for(let i=0;i<Math.max(1,c);i++) s+=ic('drop',n===1?'':'fill'); return n===0?'<span style="font-size:15px">—</span>':s; }
+function installCard(){
+  return '<div class="banner">'+ic('addsq')+'<div style="flex:1"><b>Додай Фіалку на екран «Додому»</b><br>Тоді вона відкриватиметься як справжній застосунок, а дані не зітруться</div><button class="btn vio small" data-act="install">Додати</button></div>';
+}
+
+/* ===================== ЕКРАН «КАЛЕНДАР» ===================== */
+let calM=null, editMode=false, calDir=0;
+function viewCal(E){
+  if(!calM) calM={y:E.t.getUTCFullYear(),m:E.t.getUTCMonth()};
+  const y=calM.y,m=calM.m, first=new Date(Date.UTC(y,m,1)), sw=(first.getUTCDay()+6)%7, dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  const c=E.cal, sf=DB.settings.showFertile;
+  const grp=k=> c.period.has(k)?'p': (sf&&(c.fert.has(k)||c.ov.has(k)))?'f':'';
+  let o='<div class="fade">';
+  o+='<div class="cal-head"><button class="navb" data-act="mprev" aria-label="Попередній місяць">'+ic('left')+'</button><h2>'+MONN[m]+' <span>'+y+'</span></h2><button class="navb" data-act="mnext" aria-label="Наступний місяць">'+ic('right')+'</button></div>';
+  if(editMode && !PARTNER) o+='<div class="banner rose">'+ic('drop','fill')+'<div style="flex:1">Торкайся днів, щоб позначити або зняти місячні</div><button class="btn rose small" data-act="editdone">Готово</button></div>';
+  o+='<div class="wd">'+WDS.map(d=>'<span>'+d+'</span>').join('')+'</div><div class="grid '+(editMode?'edit':'')+(calDir>0?' sl':calDir<0?' sr':'')+'" id="calgrid">';
+  calDir=0;
+  for(let i=0;i<sw;i++) o+='<span class="cd empty"></span>';
+  for(let dd=1;dd<=dim;dd++){
+    const d=new Date(Date.UTC(y,m,dd)), k=key(d), col=(sw+dd-1)%7;
+    let cls='cd';
+    if(c.period.has(k)) cls+=' p'; else if(c.pred.has(k)) cls+=' pp'; else if(c.spot.has(k)) cls+=' s';
+    if(sf && !c.period.has(k)){ if(c.ov.has(k)) cls+=' o'; else if(c.fert.has(k)) cls+=' f'; }
+    const g=grp(k);
+    if(g){ if(col>0 && dd>1 && grp(key(addD(d,-1)))===g) cls+=' jl'; if(col<6 && dd<dim && grp(key(addD(d,1)))===g) cls+=' jr'; }
+    if(k===E.tk) cls+=' t'; if(d>E.t) cls+=' fut';
+    o+='<button class="'+cls+'" data-act="day" data-k="'+k+'"><span class="n">'+dd+'</span>'+(c.log.has(k)&&!editMode?'<i class="dot"></i>':'')+'</button>';
+  }
+  o+='</div>';
+  o+='<div class="legend"><span><i class="lg-p"></i>Місячні</span><span><i class="lg-pp"></i>Прогноз</span>'+(sf?'<span><i class="lg-f"></i>Фертильні</span><span><i class="lg-o"></i>Овуляція</span>':'')+'<span><i class="lg-d"></i>Є записи</span></div>';
+  if(PARTNER) o+='<div class="row2" style="margin-top:16px"><button class="btn ghost" data-act="mtoday">Сьогодні</button></div>';
+  else if(!editMode) o+='<div class="row2" style="margin-top:16px"><button class="btn ghost" data-act="editon">'+ic('edit')+'Редагувати місячні</button><button class="btn ghost" data-act="mtoday">Сьогодні</button></div>';
+  o+='<div class="card"><h3>'+ic('drop','fill')+'Місячні</h3>';
+  if(E.P.length){
+    o+='<ul class="hist">';
+    E.P.slice().reverse().slice(0,6).forEach(p=>{ const ong= p===E.last && E.onPeriod && !E.ended && !(DB.days[key(p.end)]&&DB.days[key(p.end)].pend);
+      o+='<li><button class="prow" data-act="'+(PARTNER?'pview':'pedit')+'" data-s="'+key(p.start)+'"><span>'+(ong?'з '+fmt(p.start):fmtR(p.start,p.end))+'</span><span><b>'+(ong?'тривають':dn(p.len))+'</b> '+ic('right')+'</span></button></li>'; });
+    o+='</ul>';
+  } else o+='<p class="muted">Ще немає відмічених місячних</p>';
+  o+=(PARTNER?'':'<button class="btn ghost" data-act="padd" style="margin-top:12px">'+ic('drop')+'Додати місячні з датами</button>')+'</div>';
+  if(E.next){
+    o+='<div class="card"><h3>Найближчі прогнози</h3><ul class="hist">';
+    E.future.slice(0,3).forEach((f,i)=>{ o+='<li><span>'+(i===0&&E.late>0?'Очікуються':'Місячні')+'</span><b>'+fmt(f.start)+' – '+fmt(f.end)+'</b></li>'; if(sf && !(i===0&&E.late>0)) o+='<li><span class="muted">Фертильні дні</span><span>'+fmtS(f.fs)+' – '+fmtS(f.fe)+'</span></li>'; });
+    o+='</ul></div>';
+  }
+  return o+'</div>';
+}
+
+/* ===================== ЕКРАН «АНАЛІЗ» ===================== */
+function barChart(items,avg){
+  const W=320,H=170,top=22,bot=26,n=items.length,bw=Math.min(30,(W-10)/n-8);
+  const max=Math.max(avg||0,...items.map(i=>i.v))+4, min=Math.max(0,Math.min(...items.map(i=>i.v))-10);
+  const y=v=>top+(H-top-bot)*(1-(v-min)/(max-min));
+  let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'"><defs><linearGradient id="cbV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9bbf8"/><stop offset="1" stop-color="#e5ddfc"/></linearGradient></defs>';
+  items.forEach((it,i)=>{ const cx=(W/n)*(i+.5), yy=y(it.v); s+='<rect class="ch-bar'+(i===n-1?' hi':'')+'" x="'+(cx-bw/2).toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(H-bot-yy).toFixed(1)+'" rx="7"/><text class="ch-v" x="'+cx.toFixed(1)+'" y="'+(yy-6).toFixed(1)+'" text-anchor="middle">'+it.v+'</text><text class="ch-t" x="'+cx.toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+it.l+'</text>'; });
+  if(avg){ const ya=y(avg); s+='<line class="ch-avg" x1="0" x2="'+W+'" y1="'+ya.toFixed(1)+'" y2="'+ya.toFixed(1)+'"/><text class="ch-t" x="'+W+'" y="'+(ya-5).toFixed(1)+'" text-anchor="end">середнє '+avg+'</text>'; }
+  return s+'</svg>';
+}
+function lineChart(pts,unit){
+  const W=320,H=160,l=34,r=8,top=14,bot=24;
+  const vs=pts.map(p=>p.v), mn=Math.min(...vs), mx=Math.max(...vs), lo=mn-(mx-mn||1)*.25, hi=mx+(mx-mn||1)*.25;
+  const xmax=Math.max(...pts.map(p=>p.x)), xmin=Math.min(...pts.map(p=>p.x));
+  const X=x=>l+(W-l-r)*((x-xmin)/Math.max(1,xmax-xmin)), Y=v=>top+(H-top-bot)*(1-(v-lo)/(hi-lo));
+  let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'">';
+  [lo+(hi-lo)*.2,lo+(hi-lo)*.5,lo+(hi-lo)*.8].forEach(v=>{ s+='<line class="ch-grid" x1="'+l+'" x2="'+W+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text class="ch-t" x="'+(l-6)+'" y="'+(Y(v)+3).toFixed(1)+'" text-anchor="end">'+v.toFixed(unit==='°C'?2:1)+'</text>'; });
+  s+='<polyline class="ch-line" points="'+pts.map(p=>X(p.x).toFixed(1)+','+Y(p.v).toFixed(1)).join(' ')+'"/>';
+  pts.forEach(p=>{ s+='<circle class="ch-pt" cx="'+X(p.x).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="3.5"/>'; });
+  s+='<text class="ch-t" x="'+l+'" y="'+(H-6)+'">день '+xmin+'</text><text class="ch-t" x="'+W+'" y="'+(H-6)+'" text-anchor="end">день '+xmax+'</text>';
+  return s+'</svg>';
+}
+function viewStats(E){
+  const S=DB.settings;
+  let o='<div class="fade"><p class="eyebrow">Твій цикл у цифрах</p><h2 class="t">Аналіз</h2>';
+  const reg= E.sd==null?['—','потрібно хоча б 3 цикли']: E.sd<=2?['Дуже','регулярний цикл']: E.sd<=4?['Так','цикл регулярний']: E.sd<=7?['Майже','трохи коливається']:['Ні','цикл нерегулярний'];
+  const lens=E.cyc.map(c=>c.len);
+  o+='<div class="kpis">';
+  o+='<div class="kpi"><div class="k">Середній цикл</div><div class="v">'+E.avgC+'<small>'+plural(E.avgC,DN)+'</small></div><div class="s">'+(lens.length?'від '+Math.min(...lens)+' до '+Math.max(...lens):'за налаштуваннями')+'</div></div>';
+  o+='<div class="kpi"><div class="k">Місячні</div><div class="v">'+E.avgP+'<small>'+plural(E.avgP,DN)+'</small></div><div class="s">у середньому</div></div>';
+  o+='<div class="kpi"><div class="k">Регулярність</div><div class="v" style="font-size:30px">'+reg[0]+'</div><div class="s">'+reg[1]+(E.sd!=null?' · ±'+E.sd.toFixed(1):'')+'</div></div>';
+  o+='<div class="kpi"><div class="k">Відмічено</div><div class="v">'+E.P.length+'<small>'+plural(E.P.length,['місячні','місячних','місячних'])+'</small></div><div class="s">'+Object.keys(DB.days).length+' днів із записами</div></div>';
+  o+='</div>';
+  const flags=[]; if(E.cyc.length>=2){ if(E.avgC<21) flags.push('цикл коротший за 21 день'); if(E.avgC>35) flags.push('цикл довший за 35 днів'); if(E.sd!=null&&E.sd>7) flags.push('тривалість циклу сильно коливається'); } if(E.P.length>=2&&E.avgP>7) flags.push('місячні тривають довше 7 днів');
+  if(flags.length) o+='<div class="banner rose">'+ic('info')+'<div>Помічено: '+flags.join(', ')+'. Таке буває, але варто розповісти про це гінекологу на наступному огляді.</div></div>';
+  if(E.cyc.length){
+    const it=E.cyc.slice(-8).map(c=>({v:c.len,l:fmtS(c.start)}));
+    o+='<div class="card"><h3>Тривалість циклів</h3>'+barChart(it,E.avgC)+'</div>';
+    const ip=E.cyc.slice(-8).map(c=>({v:c.plen,l:fmtS(c.start)}));
+    o+='<div class="card"><h3>Тривалість місячних</h3>'+barChart(ip,E.avgP).replace(/ch-bar( hi)?/g,'ch-pbar')+'</div>';
+  } else o+='<div class="card"><h3>Графіки циклів</h3><p class="muted">Відміть хоча б два місячні — і тут з’являться графіки тривалості циклу та місячних.</p></div>';
+  // температура поточного циклу
+  if(E.last){
+    const tp=[]; for(let i=0;i<60;i++){ const d=addD(E.last.start,i); if(d>E.t) break; const x=DB.days[key(d)]; if(x&&x.temp) tp.push({x:i+1,v:+x.temp}); }
+    if(tp.length>=3) o+='<div class="card"><h3>Базальна температура · цей цикл</h3>'+lineChart(tp,'°C')+'<p class="muted" style="margin-top:8px">Після овуляції температура зазвичай підіймається на 0,2–0,5 °C. Міряй щоранку одразу після сну.</p></div>';
+  }
+  const wp=Object.keys(DB.days).sort().filter(k=>DB.days[k].weight).slice(-30);
+  if(wp.length>=3){ const t0=parse(wp[0]); o+='<div class="card"><h3>Вага</h3>'+lineChart(wp.map(k=>({x:diff(t0,parse(k))+1,v:+DB.days[k].weight})),'кг').replace(/день /g,'')+'</div>'; }
+  // симптоми та настрій
+  const since=addD(E.t,-180), symC={}, moodC={};
+  for(const k in DB.days){ if(parse(k)<since) continue; const x=DB.days[k]; (x.sym||[]).forEach(s=>{ if(s!=='ok') symC[s]=(symC[s]||0)+1; }); (x.mood||[]).forEach(m=>moodC[m]=(moodC[m]||0)+1); }
+  const hb=(obj,arr,em)=>{ const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,6); if(!e.length) return '<p class="muted">Поки немає записів</p>'; const mx=e[0][1]; return e.map(([k2,v])=>{ const z=arr.find(a=>a[0]===k2); const name=z?(em?z[1]+' '+z[2]:z[1]):k2; return '<div class="hb"><span>'+esc(name)+'</span><span class="tr"><i style="width:'+Math.round(v/mx*100)+'%"></i></span><b>'+v+'</b></div>'; }).join(''); };
+  o+='<div class="card"><h3>Найчастіші симптоми · пів року</h3>'+hb(symC,SYM,false)+'</div>';
+  o+='<div class="card"><h3>Настрій · пів року</h3>'+hb(moodC,MOOD,true)+'</div>';
+  // фази і симптоми
+  if(E.cyc.length){
+    const ph={period:{},luteal:{}};
+    E.cyc.forEach(c=>{ for(let i=0;i<c.len;i++){ const d=addD(c.start,i), x=DB.days[key(d)]; if(!x||!x.sym) continue; const bucket= i<c.plen?'period': i>=c.len-5?'luteal':null; if(bucket) x.sym.forEach(s=>{ if(s!=='ok') ph[bucket][s]=(ph[bucket][s]||0)+1; }); } });
+    const top=o2=>Object.entries(o2).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>lbl(SYM,e[0]).toLowerCase());
+    const a=top(ph.period), b=top(ph.luteal);
+    if(a.length||b.length) o+='<div class="card"><h3>Закономірності</h3>'+(a.length?'<p style="font-size:14px;margin-bottom:8px">Під час місячних найчастіше: <b>'+a.join(', ')+'</b></p>':'')+(b.length?'<p style="font-size:14px">За 5 днів до місячних: <b>'+b.join(', ')+'</b></p>':'')+'</div>';
+  }
+  if(E.cyc.length){
+    o+='<div class="card"><h3>Історія циклів</h3><ul class="hist">';
+    if(E.last){ const ong=E.onPeriod&&!E.ended; o+='<li><div><b>Поточний цикл · з '+fmt(E.last.start)+'</b><div class="muted">Місячні: '+(ong?'тривають':fmtR(E.last.start,E.last.end)+' · '+dn(E.last.len))+'</div></div><span><b>день '+E.cycleDay+'</b></span></li>'; }
+    E.cyc.slice().reverse().slice(0,12).forEach(c=>{ const pe=addD(c.start,c.plen-1); o+='<li><div><b>'+fmtR(c.start,c.end)+'</b><div class="muted">Місячні: '+fmtR(c.start,pe)+' · '+dn(c.plen)+'</div></div><span><b>'+dn(c.len)+'</b></span></li>'; });
+    o+='</ul></div>';
+  }
+  return o+'</div>';
+}
+
+/* ===================== ЕКРАН «БІЛЬШЕ» ===================== */
+const stepR=(f,t,h,min,max)=>'<div class="row"><div><div class="t">'+t+'</div>'+(h?'<div class="h">'+h+'</div>':'')+'</div><div class="step"><button data-act="step" data-f="'+f+'" data-d="-1" data-min="'+min+'" data-max="'+max+'" aria-label="Менше">−</button><b>'+DB.settings[f]+'</b><button data-act="step" data-f="'+f+'" data-d="1" data-min="'+min+'" data-max="'+max+'" aria-label="Більше">+</button></div></div>';
+const togR=(f,t,h)=>'<div class="row"><div><div class="t">'+t+'</div>'+(h?'<div class="h">'+h+'</div>':'')+'</div><button class="sw '+(DB.settings[f]?'on':'')+'" data-act="tog" data-f="'+f+'" role="switch" aria-checked="'+(!!DB.settings[f])+'" aria-label="'+t+'"></button></div>';
+const inpR=(f,t,type)=>'<div class="row"><div><div class="t">'+t+'</div></div><input class="inp'+(type==='time'?' time':'')+'" type="'+(type||'text')+'" data-sf="'+f+'" value="'+esc(DB.settings[f])+'"></div>';
+const actR=(act,t,h,cls)=>'<button class="row act '+(cls||'')+'" data-act="'+act+'"><div><div class="t">'+t+'</div>'+(h?'<div class="h">'+h+'</div>':'')+'</div>'+ic('right')+'</button>';
+function viewSet(){
+  if(PARTNER) return viewPartnerSet();
+  const S=DB.settings;
+  let o='<div class="fade"><p class="eyebrow">Налаштування</p><h2 class="t">Більше</h2>';
+  o+='<div class="sec">ПРОФІЛЬ</div><div class="set">'+inpR('name','Ім’я')+inpR('call','Як до тебе звертатися')+inpR('partner','Від кого повідомлення')+togR('love','Повідомлення від '+esc(S.partner),'Щодня маленька записка на головному екрані')+'</div>';
+  o+='<div class="sec">ЦИКЛ</div><div class="set">'+stepR('cycleLen','Тривалість циклу','Поки мало даних, прогноз спирається на це число',18,50)+stepR('periodLen','Тривалість місячних','',2,10)+stepR('luteal','Лютеїнова фаза','Від овуляції до місячних, зазвичай 14 днів',9,17)+togR('showFertile','Показувати фертильні дні','Овуляція, фертильне вікно і ймовірність завагітніти')+togR('showPhases','Показувати фази циклу','Кільце фаз і картка з датами на головному екрані')+togR('showHorm','Графік гормонів','Естроген, прогестерон, ЛГ і ФСГ протягом циклу')+stepR('pmsLen','ПМС','скільки днів перед місячними',3,7)+'</div>';
+  o+='<div class="sec">НАГАДУВАННЯ</div><div class="set">'+stepR('remind','Нагадати про місячні за','днів до початку',0,7)+togR('pill','Нагадування про таблетку','')+(S.pill?inpR('pillTime','Час таблетки','time'):'')+stepR('waterGoal','Мета з води','склянок на день',4,14)+actR('ics','Додати нагадування в календар телефону','Прогноз місячних на рік'+(S.showFertile?', фертильні дні':'')+(S.pill?', щоденна таблетка':'')+' — з будильником')+actR('notif','Сповіщення Фіалки',NOTIF_TXT())+'</div>';
+  o+='<div class="sec">ВИГЛЯД</div><div class="set"><div class="row"><div><div class="t">Тема</div></div><div class="seg3">'+[['auto','Авто'],['light','Світла'],['dark','Темна']].map(a=>'<button class="'+(S.theme===a[0]?'on':'')+'" data-act="theme" data-v="'+a[0]+'">'+a[1]+'</button>').join('')+'</div></div></div>';
+  o+=shareSection();
+  o+='<div class="sec">ЗАХИСТ</div><div class="set">'+(S.pin?actR('pinset','Змінити код','')+actR('pinoff','Вимкнути код','',''):actR('pinset','Код-пароль','4 цифри при відкритті застосунку'))+'</div>';
+  o+='<div class="sec">ДАНІ</div><div class="set">'+actR('export','Зберегти резервну копію','Файл з усіма записами — збережи у «Файли» або на диск')+actR('import','Відновити з копії','Вибрати файл резервної копії')+actR('wipe','Видалити всі дані','Цю дію не можна скасувати','danger')+'</div>';
+  o+='<div class="sec">ВСТАНОВЛЕННЯ</div>'+(STANDALONE?'<div class="banner">'+ic('check')+'<div>Фіалка встановлена як застосунок ❤️</div></div>':installCard());
+  o+='<p class="about">Усі дані зберігаються тільки на цьому телефоні й нікуди не надсилаються. Прогнози орієнтовні: вони не є медичною порадою і не замінюють контрацепцію. Якщо щось турбує — порадься з лікарем.<br><br>Фіалка зроблена з любов’ю для '+esc(S.name==='Віточка'?'Віточки':S.name)+' — '+esc(S.partner)+' ❤️</p>';
+  return o+'</div>';
+}
+
+/* ===================== ВІДОБРАЖЕННЯ ===================== */
+let TAB='today';
+const TABS=['today','cal','stats','set'];
+let ENTER=true, DIR=0, POP=null, enterT=null;
+function render(){
+  applyTheme();
+  const E=compute(), v=$('#view');
+  v.innerHTML= TAB==='today'?viewToday(E): TAB==='cal'?viewCal(E): TAB==='stats'?viewStats(E): viewSet();
+  if(TAB==='today') try{ bindHorm(); }catch(err){}
+  $$('.tab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-tab')===TAB));
+  if(ENTER){
+    ENTER=false; clearTimeout(enterT);
+    if(v.classList){ v.classList.remove('enter','dl','dr'); void v.offsetWidth; v.classList.add('enter'); if(DIR) v.classList.add(DIR<0?'dl':'dr'); }
+    enterT=setTimeout(()=>{ if(v.classList) v.classList.remove('enter','dl','dr'); },1400);
+    countUp(v);
+  }
+  if(POP){ try{ let sel='[data-act="'+POP.a+'"]'; if(POP.v!=null) sel+='[data-v="'+POP.v+'"]'; if(POP.k!=null) sel+='[data-k="'+POP.k+'"]'; const el=v.querySelector&&v.querySelector(sel); if(el&&el.classList) el.classList.add('just'); }catch(err){} POP=null; }
+  moveInd();
+}
+function setTab(t){ const a=TABS.indexOf(TAB), b=TABS.indexOf(t); DIR= t===TAB?0:(b>a?1:-1); TAB=t; editMode=false; hormSel=null; ENTER=true; render(); try{ window.scrollTo({top:0,behavior:'instant'}); }catch(e){ window.scrollTo(0,0); } }
+// індикатор активної вкладки, що плавно переїжджає
+let IND=null;
+function moveInd(){
+  try{
+    const wrap=document.querySelector('.tabs .in'); if(!wrap||!wrap.appendChild) return;
+    if(!IND){ IND=document.createElement('span'); IND.className='ind'; wrap.insertBefore(IND,wrap.firstChild); }
+    const on=document.querySelector('.tab.on'); if(!on||!on.getBoundingClientRect) return;
+    const r=on.getBoundingClientRect(), w=wrap.getBoundingClientRect(), iw=Math.min(r.width-8,74);
+    IND.style.width=iw+'px'; IND.style.transform='translateX('+(r.left-w.left+(r.width-iw)/2)+'px)'; IND.style.opacity='1';
+  }catch(e){}
+}
+window.addEventListener('resize',()=>moveInd());
+// числа в центрі кільця м'яко «набігають»
+function countUp(v){
+  try{
+    if(REDUCED_M) return;
+    const el=v.querySelector&&v.querySelector('.ring-c .big'); if(!el) return;
+    const to=parseInt(el.textContent,10); if(!(to>1)||String(to)!==el.textContent.trim()) return;
+    const t0=performance.now(), dur=900;
+    const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,4); el.textContent=Math.max(1,Math.round(to*e)); if(k<1) requestAnimationFrame(step); else el.textContent=to; };
+    el.textContent='1'; requestAnimationFrame(step);
+  }catch(e){}
+}
+const REDUCED_M=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+// салют із фіалок
+function bloom(x,y,n){
+  try{
+    if(REDUCED_M) return;
+    const layer=document.getElementById('burst'); if(!layer||!layer.appendChild) return;
+    const N=n||16;
+    for(let i=0;i<N;i++){
+      const el=document.createElement('i'); el.style.backgroundImage='url('+FLOWER+')';
+      const sz=14+Math.random()*20; el.style.width=el.style.height=sz+'px'; el.style.marginLeft=el.style.marginTop=(-sz/2)+'px';
+      el.style.left=x+'px'; el.style.top=y+'px'; layer.appendChild(el);
+      const a=Math.random()*Math.PI*2, d=70+Math.random()*120, dx=Math.cos(a)*d, dy=Math.sin(a)*d-60, rot=(Math.random()-.5)*540;
+      const an=el.animate([{transform:'translate(0,0) scale(.2) rotate(0deg)',opacity:0},{transform:'translate('+dx*.6+'px,'+dy*.6+'px) scale(1.1) rotate('+rot*.4+'deg)',opacity:1,offset:.35},{transform:'translate('+dx+'px,'+(dy+160)+'px) scale(.8) rotate('+rot+'deg)',opacity:0}],{duration:1500+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+      an.onfinish=()=>el.remove();
+    }
+  }catch(e){}
+}
+function bloomAt(el,n){ try{ const r=el.getBoundingClientRect(); bloom(r.left+r.width/2,r.top+r.height/2,n); }catch(e){} }
+
+/* ===================== АРКУШ ДНЯ ===================== */
+let sheetK=null;
+function openSheet(html){ const sh=$('#sheet'); sh.innerHTML='<div class="grab"></div>'+html; sh.scrollTop=0; sh.style.transform=''; sh.classList.add('on'); $('#scrim').classList.add('on'); document.body.style.overflow='hidden'; }
+(function(){
+  const sh=$('#sheet'); if(!sh||!sh.addEventListener) return;
+  let y0=null, dy=0, ok=false;
+  sh.addEventListener('touchstart',e=>{ if(!sh.classList.contains('on')) return; ok= sh.scrollTop<=0 || !!e.target.closest('.grab'); if(!ok) return; if(e.target.closest('input,textarea')){ ok=false; return; } y0=e.touches[0].clientY; dy=0; },{passive:true});
+  sh.addEventListener('touchmove',e=>{ if(!ok||y0==null) return; dy=e.touches[0].clientY-y0; if(dy>0 && sh.scrollTop<=0){ sh.classList.add('drag'); sh.style.transform='translateY('+(dy*0.9)+'px)'; const sc=document.getElementById('scrim'); if(sc) sc.style.opacity=String(Math.max(0,1-dy/420)); } },{passive:true});
+  sh.addEventListener('touchend',()=>{ if(!ok||y0==null) return; sh.classList.remove('drag'); const sc=document.getElementById('scrim'); if(sc) sc.style.opacity=''; if(dy>110){ sh.style.transform=''; closeSheet(); } else sh.style.transform=''; y0=null; ok=false; },{passive:true});
+})();
+function closeSheet(){ $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.style.overflow=''; if(sheetK){ tidy(sheetK); save(); } sheetK=null; render(); }
+function openDay(k){
+  sheetK=k; const d=parse(k), x=DB.days[k]||{}, E=compute(), cd=cycleDayOf(E,d), S=DB.settings;
+  const chip=(g,v,txt,on,r)=>'<button class="chip '+(r?'r ':'')+(on?'on':'')+'" data-act="chip" data-g="'+g+'" data-v="'+v+'">'+txt+'</button>';
+  const ph=S.showPhases&&E.phaseAt?E.phaseAt(d):null;
+  const ey=[cd?'День циклу '+cd:'', ph?PH_LOW[ph]:'', k===E.tk?'сьогодні':''].filter(Boolean).join(' · ')||'&nbsp;';
+  let o='<div class="sh-head"><div><p class="eyebrow">'+ey+'</p><h3>'+fmtW(d)+'</h3></div><button class="x" data-act="close" aria-label="Закрити">'+ic('close')+'</button></div>';
+  o+='<h4>Місячні</h4><div class="flow">'+FLOW.map(f=>'<button class="fl '+(x.flow===f[0]?'on':'')+'" data-act="flow" data-v="'+f[0]+'"><span class="drops">'+drops(f[0])+'</span>'+f[1]+'</button>').join('')+'</div>';
+  o+='<div class="chips" style="margin-top:10px"><button class="chip r '+(x.pend?'on':'')+'" data-act="dpend">Останній день місячних</button><button class="chip" data-act="pedit-from" data-k="'+k+'">Змінити дати місячних</button></div>';
+  o+='<h4>Настрій</h4><div class="chips">'+MOOD.map(m=>chip('mood',m[0],'<span class="em">'+m[1]+'</span>'+m[2],(x.mood||[]).indexOf(m[0])>=0)).join('')+'</div>';
+  o+='<h4>Симптоми</h4><div class="chips">'+SYM.map(s=>chip('sym',s[0],s[1],(x.sym||[]).indexOf(s[0])>=0,true)).join('')+'</div>';
+  o+='<h4>Виділення</h4><div class="chips">'+DIS.map(s=>chip('dis',s[0],s[1],x.dis===s[0])).join('')+'</div>';
+  o+='<h4>Секс</h4><div class="chips">'+SEX.map(s=>chip('sex',s[0],s[1],x.sex===s[0],true)).join('')+'</div>';
+  o+='<h4>Показники</h4><div class="metrics">';
+  o+='<div class="met"><label>Базальна температура, °C</label><input inputmode="decimal" data-f="temp" placeholder="36,60" value="'+(x.temp?String(x.temp).replace('.',','):'')+'"></div>';
+  o+='<div class="met"><label>Вага, кг</label><input inputmode="decimal" data-f="weight" placeholder="—" value="'+(x.weight?String(x.weight).replace('.',','):'')+'"></div>';
+  o+='<div class="met"><label>Сон, годин</label><input inputmode="decimal" data-f="sleep" placeholder="—" value="'+(x.sleep?String(x.sleep).replace('.',','):'')+'"></div>';
+  o+='<div class="met"><label>Вода, склянок</label><div class="step"><button data-act="dwater" data-d="-1">−</button><b id="dw">'+(x.water||0)+'</b><button data-act="dwater" data-d="1">+</button></div></div>';
+  o+='</div>';
+  if(S.pill) o+='<div class="card" style="display:flex;align-items:center;justify-content:space-between;margin-top:12px"><span style="font-weight:600">'+ic('pill')+' Таблетку прийнято</span><button class="sw '+(x.pill?'on':'')+'" data-act="dpill" role="switch"></button></div>';
+  o+='<h4>Нотатка</h4><textarea class="note" data-f="note" placeholder="Що хочеш запам’ятати про цей день?">'+esc(x.note||'')+'</textarea>';
+  o+='<div class="row2" style="margin-top:16px"><button class="btn rose" data-act="close">Готово</button></div>';
+  if(DB.days[k]) o+='<button class="link danger" data-act="clearday" style="display:block;margin:10px auto 0">Очистити цей день</button>';
+  openSheet(o);
+}
+
+/* ===================== ДАТИ ПОЧАТКУ І ЗАВЕРШЕННЯ МІСЯЧНИХ ===================== */
+let pfOrig=null;
+function openPeriodForm(sK, preStart){
+  if(sheetK){ tidy(sheetK); save(); sheetK=null; }
+  const E=compute(), t=E.t;
+  const p= sK? E.P.find(q=>key(q.start)===sK) : null;
+  pfOrig= p? {s:key(p.start),e:key(p.end)} : null;
+  const ongoing= p && p===E.last && E.onPeriod && !E.ended && !(DB.days[key(p.end)]&&DB.days[key(p.end)].pend);
+  let o='<div class="sh-head"><div><p class="eyebrow">Місячні</p><h3>'+(p?'Дати місячних':'Додати місячні')+'</h3></div><button class="x" data-act="close" aria-label="Закрити">'+ic('close')+'</button></div>';
+  o+='<div class="pform">';
+  o+='<label class="met"><span>Дата початку</span><input type="date" id="pfS" class="dinp" max="'+key(t)+'" value="'+(p?key(p.start):(preStart||''))+'"></label>';
+  o+='<label class="met"><span>Дата завершення</span><input type="date" id="pfE" class="dinp" max="'+key(t)+'" value="'+(p&&!ongoing?key(p.end):'')+'"></label>';
+  o+='</div><p class="muted" style="margin:10px 2px 0">Останній день, коли ще були виділення. Якщо місячні ще тривають — залиш дату завершення порожньою</p>';
+  o+='<button class="btn rose" data-act="pfsave" style="margin-top:16px">Зберегти</button>';
+  if(p) o+='<button class="link danger" data-act="pfdel" style="display:block;margin:10px auto 0">Видалити ці місячні</button>';
+  openSheet(o);
+}
+function savePeriod(orig,sK,eK){
+  const t=todayD();
+  if(!sK){ toast('Вкажи дату початку'); return false; }
+  const s=parse(sK); if(s>t){ toast('Дата початку ще не настала'); return false; }
+  const e=eK?parse(eK):null;
+  if(e && e<s){ toast('Завершення не може бути раніше за початок'); return false; }
+  if(e && e>t){ toast('Дата завершення ще не настала'); return false; }
+  const to=e||t;
+  if(diff(s,to)>14){ toast(e?'Місячні довші за 15 днів — перевір дати':'Вкажи дату завершення'); return false; }
+  const inNew=d=>d>=s && d<=to;
+  if(orig){ for(let d=parse(orig.s); d<=parse(orig.e); d=addD(d,1)){ const k=key(d), x=DB.days[k]; if(!x) continue; delete x.pend; if(!inNew(d) && x.flow>=1) delete x.flow; tidy(k); } }
+  for(let d=s; d<=to; d=addD(d,1)){ const x=entry(key(d)); if(!(x.flow>=2)) x.flow= diff(s,d)<2?3:2; delete x.pend; }
+  if(e) entry(key(e)).pend=true;
+  save(); return true;
+}
+function deletePeriod(orig){
+  if(!orig) return;
+  for(let d=parse(orig.s); d<=parse(orig.e); d=addD(d,1)){ const k=key(d), x=DB.days[k]; if(!x) continue; delete x.flow; delete x.pend; tidy(k); }
+  save();
+}
+
+/* ===================== СПІЛЬНИЙ ДОСТУП: ПАРТНЕР БАЧИТЬ ЦИКЛ НАЖИВО =====================
+   Дані шифруються прямо на її телефоні (AES-GCM, ключ виводиться із секретного коду)
+   і передаються через безкоштовний сервер повідомлень ntfy.sh. Сервер бачить лише
+   зашифрований текст і зберігає його до 12 годин. Нотатки ніколи не передаються. */
+const RELAY='https://ntfy.sh/';
+const PKEY='fialka_partner';
+const CODE_ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const PLIVE={es:null,ok:false,lastId:null,poll:null};
+const normCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const fmtCode=c=>String(c||'').replace(/(.{4})(?=.)/g,'$1-');
+function genCode(){ const out=[]; const buf=new Uint8Array(32); while(out.length<12){ crypto.getRandomValues(buf); for(const b of buf){ if(b<CODE_ABC.length*8 && out.length<12) out.push(CODE_ABC[b%CODE_ABC.length]); } } return out.join(''); }
+function savePST(){ try{ if(PST) localStorage.setItem(PKEY,JSON.stringify(PST)); }catch(e){} }
+const keyCache={};
+async function shareKeys(code){
+  if(keyCache[code]) return keyCache[code];
+  const enc=new TextEncoder();
+  const hh=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('fialka-topic:'+code)));
+  const topic='fialka-'+Array.from(hh.slice(0,16)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const base=await crypto.subtle.importKey('raw',enc.encode('fialka:'+code),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('fialka-share-v1'),iterations:120000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  return keyCache[code]={topic,key:k};
+}
+const b64e=u=>{ let s=''; for(let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s); };
+const b64d=s=>{ const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; };
+async function viaStream(u,Ctor){ const st=new Blob([u]).stream().pipeThrough(new Ctor('deflate-raw')); return new Uint8Array(await new Response(st).arrayBuffer()); }
+async function sealSnap(code,obj){
+  const {key:k}=await shareKeys(code);
+  let raw=new TextEncoder().encode(JSON.stringify(obj)), ver=1;
+  if(raw.length>2600 && typeof CompressionStream!=='undefined'){ try{ raw=await viaStream(raw,CompressionStream); ver=2; }catch(e){} }
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw));
+  const u=new Uint8Array(13+ct.length); u[0]=ver; u.set(iv,1); u.set(ct,13);
+  return 'F1'+b64e(u);
+}
+async function openSnap(code,txt){
+  if(!txt||String(txt).slice(0,2)!=='F1') throw new Error('format');
+  const {key:k}=await shareKeys(code);
+  const u=b64d(String(txt).slice(2));
+  let raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(1,13)},k,u.slice(13)));
+  if(u[0]===2) raw=await viaStream(raw,DecompressionStream);
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+function gen(n){ n=String(n||''); if(/[жчшщ]а$/i.test(n)) return n.slice(0,-1)+'і'; if(/а$/i.test(n)) return n.slice(0,-1)+'и'; if(/[аеєиіїоуюяь']я$/i.test(n)) return n.slice(0,-1)+'ї'; if(/я$/i.test(n)) return n.slice(0,-1)+'і'; return n; }
+function ago(ts){ if(!ts) return ''; const m=Math.round((Date.now()-ts)/60000); if(m<1) return 'щойно'; if(m<60) return m+' хв тому'; const hh=Math.round(m/60); if(hh<24) return hh+' год тому'; const d=Math.round(hh/24); return d+' '+plural(d,DN)+' тому'; }
+
+/* ---------- її телефон: публікація ---------- */
+function buildSnap(){
+  const S=DB.settings, sh=S.share||{}, t=todayD(), E=compute();
+  const since=addD(t,-400);
+  const P=E.P.filter(q=>q.end>=since).slice(-14).map(q=>{ const ek=key(q.end); return [key(q.start),ek,(DB.days[ek]&&DB.days[ek].pend)?1:0]; });
+  const d={};
+  for(let i=0;i<21;i++){ const k=key(addD(t,-i)), x=DB.days[k]; if(!x) continue; const o={};
+    if(x.flow!=null) o.f=x.flow;
+    if(sh.mood!==false){ if(x.mood&&x.mood.length) o.m=x.mood; if(x.sym&&x.sym.length) o.y=x.sym; }
+    if(Object.keys(o).length) d[k]=o; }
+  return {k:'live',v:1,at:Date.now(),n:S.name,pn:S.partner,s:{cycleLen:S.cycleLen,periodLen:S.periodLen,luteal:S.luteal,pmsLen:S.pmsLen,showFertile:S.showFertile},p:P,d};
+}
+let pubT=null, pubBusy=false, pubAgain=false;
+function schedulePublish(ms){ clearTimeout(pubT); pubT=setTimeout(()=>{ publishNow().catch(()=>{}); }, ms==null?2500:ms); }
+async function postRelay(code,obj){
+  let body=await sealSnap(code,obj);
+  if(body.length>4000 && obj.d){ obj.d={}; body=await sealSnap(code,obj); }
+  const {topic}=await shareKeys(code);
+  const r=await fetch(RELAY+topic,{method:'POST',body,cache:'no-store'});
+  if(!r||!r.ok) throw new Error('http '+(r&&r.status));
+  return true;
+}
+async function publishNow(){
+  if(PARTNER) return;
+  const sh=DB.settings.share; if(!sh||!sh.on||!sh.code) return;
+  if(pubBusy){ pubAgain=true; return; }
+  pubBusy=true;
+  try{ await postRelay(sh.code,buildSnap()); sh.at=Date.now(); sh.err=0; }
+  catch(e){ sh.err=Date.now(); }
+  finally{ pubBusy=false; rawSave(); updateShareStatus(); if(pubAgain){ pubAgain=false; schedulePublish(800); } }
+}
+function maybeRefreshShare(){ const sh=DB.settings.share; if(PARTNER||!sh||!sh.on) return; if(!sh.at || sh.err || Date.now()-sh.at>3*3600e3) publishNow().catch(()=>{}); }
+function shareStatus(){ const sh=DB.settings.share||{}; if(sh.err && sh.err>(sh.at||0)) return 'Немає зв’язку — надішлю, щойно з’явиться інтернет'; if(!sh.at) return 'Синхронізую…'; return 'Синхронізовано '+ago(sh.at); }
+function updateShareStatus(){ try{ const el=$('#shareSt'); if(el && el.textContent!==undefined) el.textContent=shareStatus(); }catch(e){} }
+function shareSection(){
+  const S=DB.settings, sh=S.share||{}, nm=esc(S.partner);
+  let o='<div class="sec">СПІЛЬНИЙ ДОСТУП</div><div class="set">';
+  if(sh.on && sh.code){
+    o+='<div class="codebox"><div class="t">Код для '+nm+'</div><b>'+fmtCode(sh.code)+'</b><div class="h" id="shareSt">'+shareStatus()+'</div><div class="row2" style="margin-top:12px"><button class="btn ghost small" data-act="sharecopy">Скопіювати</button><button class="btn vio small" data-act="sharesend">Надіслати '+nm+'</button></div></div>';
+    o+='<div class="row"><div><div class="t">Ділитися настроєм і симптомами</div><div class="h">Без цього він бачить лише цикл і прогнози. Нотатки не передаються ніколи</div></div><button class="sw '+(sh.mood!==false?'on':'')+'" data-act="sharemood" role="switch" aria-checked="'+(sh.mood!==false)+'" aria-label="Ділитися настроєм"></button></div>';
+    o+=actR('shareoff','Зупинити доступ','Код перестане працювати, '+nm+' більше не бачитиме змін','danger');
+  } else {
+    o+=actR('shareon','Поділитися циклом з '+nm,'Він бачитиме фази, прогнози і твоє самопочуття в реальному часі — за секретним кодом');
+  }
+  o+='</div>';
+  if(!(sh.on&&sh.code)) o+='<div class="set" style="margin-top:10px">'+actR('pjoinopen','Я партнер — підключитися за кодом','Переглядати цикл коханої на своєму телефоні')+'</div>';
+  return o;
+}
+async function copyText(s){ try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(s); return true; } }catch(e){}
+  try{ const ta=document.createElement('textarea'); ta.value=s; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); return ok; }catch(e){ return false; } }
+function shareLink(code){ try{ return location.origin+location.pathname+'#join='+fmtCode(code); }catch(e){ return ''; } }
+
+/* ---------- його телефон: режим перегляду ---------- */
+function mirrorDB(snap){
+  const st=Object.assign(clone(DEF.settings),{onboarded:true,love:false,pill:false,pin:null},snap&&snap.s?snap.s:{});
+  st.name=(snap&&snap.n)||'Віточка'; st.partner=(snap&&snap.pn)||'Віктор'; st.call=st.partner;
+  st.theme=(PST&&PST.theme)||'auto'; st.remind=2;
+  const days={};
+  if(snap){
+    (snap.p||[]).forEach(r=>{ const s=parse(r[0]), e=parse(r[1]); if(!(e>=s)||diff(s,e)>20) return; for(let d=s; d<=e; d=addD(d,1)) days[key(d)]={flow:2}; if(r[2]) days[r[1]].pend=true; });
+    Object.keys(snap.d||{}).forEach(k=>{ const o=snap.d[k], x=days[k]||(days[k]={}); if(o.f!=null) x.flow=o.f; if(o.m) x.mood=o.m; if(o.y) x.sym=o.y; });
+  }
+  return {v:1,settings:st,days};
+}
+function enterPartner(){ if(!PARTNER){ MYDB=DB; } PARTNER=true; DB=mirrorDB(PST&&PST.snap); try{ document.body.classList.add('partner'); }catch(e){} }
+function leavePartner(){ stopLive(); try{ localStorage.removeItem(PKEY); }catch(e){} PST=null; PARTNER=false; try{ document.body.classList.remove('partner'); }catch(e){} DB=MYDB||load(); MYDB=null; }
+async function fetchLatest(){
+  if(!PARTNER||!PST) return false;
+  const {topic}=await shareKeys(PST.code);
+  const r=await fetch(RELAY+topic+'/json?poll=1&since='+(PLIVE.lastId||'latest'),{cache:'no-store'});
+  if(!r||!r.ok) throw new Error('http');
+  const lines=(await r.text()).split('\n').filter(Boolean);
+  let got=null;
+  for(const ln of lines){ try{ const m=JSON.parse(ln); if(m.event==='message'&&m.message) got=m; }catch(e){} }
+  if(got) await applyMsg(got);
+  return !!got;
+}
+async function applyMsg(m){
+  if(!PARTNER||!PST) return false;
+  if(m.id) PLIVE.lastId=m.id;
+  let snap; try{ snap=await openSnap(PST.code,m.message); }catch(e){ return false; }
+  if(snap.k==='stop'){ const nm=DB.settings.name; leavePartner(); ENTER=true; render(); toast(nm+' закрила доступ'); if(!DB.settings.onboarded && !Object.keys(DB.days).length) showOnb(0); return true; }
+  if(PST.snap && PST.snap.at && snap.at && snap.at<PST.snap.at) return true;
+  const before=PST.snap?compute():null;
+  PST.snap=snap; PST.at=Date.now(); savePST();
+  DB=mirrorDB(snap);
+  const E=compute(), nm=DB.settings.name;
+  let msg='';
+  if(E.last && E.onPeriod && (!before||!before.last|| +before.last.start!==+E.last.start)) msg='У '+gen(nm)+' почалися місячні 🌸 Час для обіймів і шоколадки';
+  else if(before && before.onPeriod && !E.onPeriod && E.ended) msg='У '+gen(nm)+' закінчилися місячні ❤️';
+  else if(before){ const a=JSON.stringify((before&&MOODS_OF(before.tk))||''), b=JSON.stringify(MOODS_OF(E.tk)); if(a!==b) msg=nm+' оновила самопочуття'; }
+  if(document.hidden){ if(msg) notify('Фіалка',msg,'partner'); }
+  else { if(!$('#sheet').classList.contains('on')) render(); updateLive(); if(before) toast(msg||nm+' оновила дані ❤️'); }
+  return true;
+}
+function MOODS_OF(k){ const x=DB.days[k]||{}; return [x.mood||[],x.sym||[],x.flow]; }
+function startLive(){
+  stopLive(); if(!PARTNER||!PST) return;
+  shareKeys(PST.code).then(({topic})=>{
+    if(!PARTNER||typeof EventSource==='undefined') return;
+    try{
+      const es=new EventSource(RELAY+topic+'/sse'); PLIVE.es=es;
+      es.onopen=()=>{ PLIVE.ok=true; updateLive(); };
+      es.onerror=()=>{ PLIVE.ok=false; updateLive(); };
+      es.onmessage=ev=>{ try{ const m=JSON.parse(ev.data); if(m && m.event==='message') applyMsg(m); }catch(e){} };
+    }catch(e){}
+  }).catch(()=>{});
+  PLIVE.poll=setInterval(()=>{ if(!document.hidden && PARTNER) fetchLatest().catch(()=>{}); },90000);
+}
+function stopLive(){ try{ if(PLIVE.es) PLIVE.es.close(); }catch(e){} PLIVE.es=null; PLIVE.ok=false; clearInterval(PLIVE.poll); PLIVE.poll=null; }
+function liveHTML(){ const at=PST&&PST.snap&&PST.snap.at; return '<span class="ldot'+(PLIVE.ok?' on':'')+'"></span><span>'+(PLIVE.ok?'Наживо':'Офлайн')+' · '+esc(DB.settings.name)+(at?' · оновлено '+ago(at):'')+'</span>'; }
+function updateLive(){ try{ const el=$('#liveBar'); if(el && el.innerHTML!==undefined) el.innerHTML=liveHTML(); }catch(e){} }
+setInterval(()=>{ if(PARTNER) updateLive(); },30000);
+async function joinWithCode(raw,force){
+  const code=normCode(raw);
+  if(code.length!==12 || [...code].some(c=>CODE_ABC.indexOf(c)<0)) return {err:'Перевір код: 12 символів, як XXXX-XXXX-XXXX'};
+  if(!(window.crypto&&crypto.subtle)) return {err:'Відкрий Фіалку за посиланням https:// — тут шифрування недоступне'};
+  const st={code,snap:null,at:0,theme:(MYDB||DB).settings.theme||'auto',joined:Date.now()};
+  let found=null, bad=false, lastId=null;
+  try{
+    const {topic}=await shareKeys(code);
+    const r=await fetch(RELAY+topic+'/json?poll=1&since=latest',{cache:'no-store'});
+    if(!r||!r.ok) throw new Error('http');
+    const msgs=(await r.text()).split('\n').filter(Boolean).map(l=>{ try{ return JSON.parse(l); }catch(e){ return null; } }).filter(m=>m&&m.event==='message');
+    for(let i=msgs.length-1;i>=0;i--){ try{ const s=await openSnap(code,msgs[i].message); if(s.k==='stop') return {err:'Цей код уже вимкнено — попроси новий'}; found=s; lastId=msgs[i].id; break; }catch(e){ bad=true; } }
+  }catch(e){ return {err:'Немає зв’язку з інтернетом — спробуй ще раз'}; }
+  if(!found && bad) return {err:'Код не підходить'};
+  if(!found && !force) return {wait:true};
+  st.snap=found; st.at=found?Date.now():0; PST=st; PLIVE.lastId=lastId; savePST(); enterPartner(); startLive();
+  return {ok:true,found:!!found};
+}
+function showJoin(prefill){
+  const O=$('#onb'); onbStep=-1;
+  let o='<div class="onb"><div class="grow"></div><img src="'+FLOWER+'" alt=""><h1>Підключення за кодом</h1>';
+  o+='<p class="lead">Введи код, який вона бачить у своїй Фіалці: «Більше» → «Спільний доступ»</p>';
+  o+='<input class="dateinp codeinp" id="joinCode" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX" value="'+esc(fmtCode(normCode(prefill||'').slice(0,12)))+'">';
+  o+='<p class="muted" id="joinMsg" style="text-align:center;margin-top:12px;min-height:1.4em"></p><div class="grow"></div>';
+  o+='<button class="btn rose" data-act="pjoin">Підключитися</button><button class="link" data-act="pjoincancel" style="display:block;margin:10px auto 0">Скасувати</button></div>';
+  O.innerHTML=o; O.classList.add('on');
+}
+
+/* ---------- екрани режиму перегляду ---------- */
+const SUPPORT={
+  period:['Принеси їй грілку і улюблений чай','Шоколадка або щось смачненьке — завжди влучно','Візьми на себе домашні справи сьогодні','Менше планів, більше обіймів і ковдри','Запитай, як вона почувається — і просто вислухай','Якщо болить — запропонуй знеболювальне і теплий плед'],
+  follicular:['У неї зараз більше енергії — гарний час для побачення чи прогулянки','Запропонуй спробувати щось нове разом','Скажи, яка вона красива — вона зараз сяє','Сплануйте щось активне: кіно, похід, танці'],
+  fertile:['Вона зараз особливо чарівна — скажи їй про це','Якщо ви не плануєте дитину — подбайте про захист: прогноз лише орієнтовний','Чудовий вечір для романтики'],
+  ovulation:['Сьогодні за прогнозом овуляція — найвища ймовірність завагітніти','Можлива легка тягнуча біль з одного боку — будь уважним і ніжним','Гарний день для компліментів і квітів 💐'],
+  luteal:['Енергії в неї поступово менше — більше спокійних вечорів удвох','Купи щось солоденьке «просто так»','Будь терплячим і ніжним — гормони вже змінюються'],
+  pms:['Можуть бути перепади настрою — це гормони, а не ти','Обійми і тиша часто кращі за поради','Перевір, чи є вдома засоби гігієни і щось смачненьке','Не сперечайся через дрібниці — краще принеси смаколик'],
+  late:['Будь поруч і підтримай — затримка часто буває від стресу','Якщо вона хвилюється — запропонуй разом зробити тест','Нагадай, що ви з усім впораєтеся разом'],
+  none:['Тут з’являться поради, як підтримати її в різні дні циклу']
+};
+function viewPartnerToday(E){
+  const S=DB.settings, t=E.t, nm=esc(S.name), x=DB.days[E.tk]||{};
+  const hr=new Date().getHours();
+  const greet= hr<5?'Добраніч':hr<12?'Доброго ранку':hr<18?'Доброго дня':hr<23?'Доброго вечора':'Добраніч';
+  let o='<div class="fade">';
+  o+='<div class="hd"><div><p class="eyebrow">'+fmtW(t)+' · цикл '+esc(gen(S.name))+'</p><h1 class="hi">'+greet+', '+esc(S.partner)+'</h1></div><img src="'+FLOWER+'" alt=""></div>';
+  o+='<div class="livebar" id="liveBar">'+liveHTML()+'</div>';
+  if(!PST||!PST.snap){
+    o+='<div class="card" style="text-align:center;margin-top:22px"><h3 style="justify-content:center">Чекаю на дані</h3><p class="muted">Нехай вона відкриє Фіалку на своєму телефоні — дані з’являться тут самі, без перезавантаження.</p><button class="btn ghost" data-act="prefresh" style="margin-top:14px">Перевірити зараз</button></div>';
+    return o+'</div>';
+  }
+  o+=ringBlock(E);
+  if(E.last && E.next){
+    const F=E.curF||E.next;
+    o+='<div class="trio">';
+    o+='<div class="mini"><p class="k"><i style="background:var(--rose)"></i>Місячні</p><div class="v">'+fmtS(E.late>0?t:E.next.start)+'</div><div class="s">'+(E.onPeriod?'зараз':E.late>0?'вже можуть початися':(E.daysToNext===0?'сьогодні':'через '+dn(E.daysToNext)))+'</div></div>';
+    if(S.showFertile){
+      o+='<div class="mini"><p class="k"><i style="background:var(--vio2)"></i>Фертильні</p><div class="v">'+fmtS(F.fs)+'</div><div class="s">до '+fmtS(F.fe)+'</div></div>';
+      o+='<div class="mini"><p class="k"><i style="background:var(--vio)"></i>Овуляція</p><div class="v">'+fmtS(F.ov)+'</div><div class="s">'+(diff(t,F.ov)===0?'сьогодні':(diff(t,F.ov)>0?'через '+dn(diff(t,F.ov)):'минула'))+'</div></div>';
+    } else {
+      o+='<div class="mini"><p class="k">Цикл</p><div class="v">'+E.avgC+'</div><div class="s">днів у середньому</div></div><div class="mini"><p class="k">Місячні</p><div class="v">'+E.avgP+'</div><div class="s">днів у середньому</div></div>';
+    }
+    o+='</div>';
+  }
+  const tg=[]; if(x.flow>=1) tg.push('Місячні: '+FLOW[x.flow][1].toLowerCase()); (x.mood||[]).forEach(m=>{ const z=MOOD.find(q=>q[0]===m); if(z) tg.push(z[1]+' '+z[2]); }); (x.sym||[]).forEach(s=>tg.push(lbl(SYM,s)));
+  o+='<div class="card"><h3>'+ic('heart','fill')+'Як вона сьогодні</h3>'+(tg.length?'<div class="tags">'+tg.map(s=>'<span class="tag">'+esc(s)+'</span>').join('')+'</div>':'<p class="muted">Сьогодні вона ще нічого не відмітила</p>')+'</div>';
+  const sp=SUPPORT[E.tipKey]||SUPPORT.none, n0=Math.floor(t.getTime()/MS);
+  o+='<div class="card love"><h3>Як підтримати її сьогодні</h3><ul class="tips">'+[0,1,2].map(i=>sp[(i+n0)%sp.length]).filter((v,i,a)=>a.indexOf(v)===i).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>';
+  if(S.showPhases) o+=phaseCard(E);
+  if(S.showHorm) o+=hormCard(E);
+  if(!STANDALONE) o+=installCard();
+  return o+'</div>';
+}
+function openPartnerDay(k){
+  const d=parse(k), x=DB.days[k]||{}, E=compute(), cd=cycleDayOf(E,d), ph=E.phaseAt?E.phaseAt(d):null, c=E.cal, sf=DB.settings.showFertile;
+  const ey=[cd?'День циклу '+cd:'', ph?PH_LOW[ph]:'', k===E.tk?'сьогодні':''].filter(Boolean).join(' · ')||'&nbsp;';
+  let o='<div class="sh-head"><div><p class="eyebrow">'+ey+'</p><h3>'+fmtW(d)+'</h3></div><button class="x" data-act="close" aria-label="Закрити">'+ic('close')+'</button></div>';
+  const tg=[];
+  if(x.flow>=1) tg.push('Місячні: '+FLOW[x.flow][1].toLowerCase()); else if(c.pred.has(k)) tg.push('Прогноз місячних');
+  if(sf && c.ov.has(k)) tg.push('Овуляція (орієнтовно)'); else if(sf && c.fert.has(k)) tg.push('Фертильний день');
+  if(x.pend) tg.push('Останній день місячних');
+  (x.mood||[]).forEach(m=>{ const z=MOOD.find(q=>q[0]===m); if(z) tg.push(z[1]+' '+z[2]); }); (x.sym||[]).forEach(s=>tg.push(lbl(SYM,s)));
+  o+=tg.length?'<div class="tags" style="margin-top:14px">'+tg.map(s=>'<span class="tag">'+esc(s)+'</span>').join('')+'</div>':'<p class="muted" style="margin-top:14px">У цей день немає записів</p>';
+  if(ph&&PH_INFO[ph]) o+='<div class="card"><h3>'+PH_NAME[ph]+'</h3><p class="muted">'+PH_INFO[ph]+'</p></div>';
+  o+='<button class="btn rose" data-act="close" style="margin-top:8px">Закрити</button>';
+  sheetK=null; openSheet(o);
+}
+function viewPartnerSet(){
+  const S=DB.settings;
+  let o='<div class="fade"><p class="eyebrow">Режим перегляду</p><h2 class="t">Більше</h2>';
+  o+='<div class="sec">СПІЛЬНИЙ ДОСТУП</div><div class="set"><div class="codebox"><div class="t">Ти бачиш цикл: '+esc(S.name)+'</div><b>'+fmtCode(PST.code).replace(/^(.{4})-(.{4})/,'$1-••••')+'</b><div class="h" id="liveBar2">'+(PST.snap?'Останнє оновлення '+ago(PST.snap.at):'Ще чекаю на перші дані')+'</div></div>'+actR('prefresh','Оновити зараз','')+actR('pleave','Відключитися','Повернутися до власного календаря','danger')+'</div>';
+  o+='<div class="sec">НАГАДУВАННЯ</div><div class="set">'+actR('ics','Додати її прогноз у мій календар','Місячні на рік уперед — з нагадуванням за 2 дні')+actR('notif','Сповіщення Фіалки',NOTIF_TXT())+'</div>';
+  o+='<div class="sec">ВИГЛЯД</div><div class="set"><div class="row"><div><div class="t">Тема</div></div><div class="seg3">'+[['auto','Авто'],['light','Світла'],['dark','Темна']].map(a=>'<button class="'+(S.theme===a[0]?'on':'')+'" data-act="theme" data-v="'+a[0]+'">'+a[1]+'</button>').join('')+'</div></div></div>';
+  o+='<div class="sec">ВСТАНОВЛЕННЯ</div>'+(STANDALONE?'<div class="banner">'+ic('check')+'<div>Фіалка встановлена як застосунок ❤️</div></div>':installCard());
+  o+='<p class="about">Це режим перегляду: змінювати записи може лише вона. Дані передаються зашифрованими — без коду їх неможливо прочитати. Нотатки не передаються ніколи, а настрій і симптоми — лише якщо вона дозволила.</p>';
+  return o+'</div>';
+}
+const PALLOW=['close','mprev','mnext','mtoday','theme','hormtoday','install','ics','notif','prefresh','pleave','day','pview','pjoin','pjoincancel','pjoinopen'];
+
+/* ===================== КОД-ПАРОЛЬ ===================== */
+function hsh(s){ s='fialka:'+s; let h1=0xdeadbeef,h2=0x41c6ce57; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); h1=Math.imul(h1^c,2654435761); h2=Math.imul(h2^c,1597334677); } h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909); return (4294967296*(2097151&h2)+(h1>>>0)).toString(36); }
+let pinMode=null, pinBuf='', pinFirst='';
+function showLock(mode){
+  pinMode=mode; pinBuf=''; const L=$('#lock');
+  const title= mode==='unlock'?'Привіт, '+esc(DB.settings.call):(mode==='set1'?'Придумай код':'Повтори код');
+  const sub= mode==='unlock'?'Введи код, щоб відкрити Фіалку':'4 цифри';
+  let k=''; for(let i=1;i<=9;i++) k+='<button data-pin="'+i+'">'+i+'</button>';
+  k+='<button class="nb" data-pin="x">'+(mode==='unlock'?'':'Скасувати')+'</button><button data-pin="0">0</button><button class="nb" data-pin="del">Стерти</button>';
+  L.innerHTML='<div class="lock"><img src="'+FLOWER+'" alt=""><h2>'+title+'</h2><p class="muted">'+sub+'</p><div class="pdots" id="pdots">'+'<i></i>'.repeat(4)+'</div><div class="keys">'+k+'</div></div>';
+  L.classList.add('on');
+}
+function pinKey(v){
+  if(v==='del'){ pinBuf=pinBuf.slice(0,-1); }
+  else if(v==='x'){ if(pinMode!=='unlock'){ $('#lock').classList.remove('on'); } return; }
+  else if(pinBuf.length<4) pinBuf+=v;
+  haptic();
+  $$('#pdots i').forEach((el,i)=>el.classList.toggle('on',i<pinBuf.length));
+  if(pinBuf.length<4) return;
+  setTimeout(()=>{
+    if(pinMode==='unlock'){ if(hsh(pinBuf)===DB.settings.pin){ $('#lock').classList.remove('on'); locked=false; } else { const d=$('#pdots'); d.classList.remove('err'); void d.offsetWidth; d.classList.add('err'); pinBuf=''; $$('#pdots i').forEach(el=>el.classList.remove('on')); } }
+    else if(pinMode==='set1'){ pinFirst=pinBuf; showLock('set2'); }
+    else if(pinMode==='set2'){ if(pinBuf===pinFirst){ DB.settings.pin=hsh(pinBuf); save(); $('#lock').classList.remove('on'); toast('Код встановлено'); render(); } else { toast('Коди не співпали, спробуй ще раз'); showLock('set1'); } }
+  },120);
+}
+let locked=false, hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden){ try{ if(PARTNER){ fetchLatest().catch(()=>{}); if(!PLIVE.es||PLIVE.es.readyState===2) startLive(); } else maybeRefreshShare(); }catch(e){} }
+  if(document.hidden){ hiddenAt=Date.now(); return; }
+  if(DB.settings.pin && Date.now()-hiddenAt>60000 && hiddenAt){ locked=true; showLock('unlock'); }
+  render(); checkNotify();
+});
+
+/* ===================== ОНБОРДИНГ ===================== */
+let onbStep=0, onb={start:null,plen:5,clen:28};
+function showOnb(step){
+  onbStep=step; const O=$('#onb'); const S=DB.settings; const t=todayD();
+  const dots='<div class="dots">'+[0,1,2,3].map(i=>'<i class="'+(i===step?'on':'')+'"></i>').join('')+'</div>';
+  let h='<div class="onb">';
+  if(step===0){
+    h+='<div class="grow"></div><img src="'+FLOWER+'" alt=""><h1>Привіт, '+esc(S.call)+'</h1><p class="lead">Це Фіалка — твій особистий календар циклу. Вона підкаже, коли чекати місячні, нагадає про важливе і збереже все про твоє самопочуття.</p><p class="lead" style="font-size:14px">Усі дані зберігаються тільки на твоєму телефоні 🔒<br>Зроблено з любов’ю — '+esc(S.partner)+' ❤️</p><div class="grow"></div>'+dots;
+    if(STANDALONE) h+='<button class="btn rose" data-onb="next">Почати</button>';
+    else if(installedNow) h+='<div class="banner">'+ic('check')+'<div><b>Фіалку встановлено ❤️</b><br>Тепер відкрий її з іконки на екрані — і почни там</div></div><button class="link" data-onb="next" style="display:block;margin:4px auto 0">Продовжити тут</button>';
+    else h+='<button class="btn rose" data-act="install">'+ic('addsq')+'Додати Фіалку на екран «Додому»</button><p class="inst-note">'+(IOS?'Краще зробити це одразу: на iPhone застосунок з екрана «Додому» має власні дані':'Одне натискання — і Фіалка з’явиться серед твоїх застосунків')+'</p><button class="link" data-onb="next" style="display:block;margin:6px auto 0">Продовжити в браузері</button>';
+    h+='<button class="link" data-act="pjoinopen" style="display:block;margin:12px auto 0;opacity:.85">Я партнер — у мене є код</button>';
+  } else if(step===1){
+    h+='<p class="eyebrow">Крок 1 з 3</p><p class="q">Коли почалися твої останні місячні?</p><input type="date" class="dateinp" id="onbDate" max="'+key(t)+'" value="'+(onb.start||'')+'"><p class="muted" style="margin-top:10px;text-align:center">Перший день кровотечі. Якщо точно не пам’ятаєш — вкажи приблизно, потім можна виправити.</p><div class="grow"></div>'+dots+'<button class="btn rose" data-onb="next">Далі</button><button class="link" data-onb="skip" style="display:block;margin:8px auto 0">Пропустити</button>';
+  } else if(step===2){
+    h+='<p class="eyebrow">Крок 2 з 3</p><p class="q">Скільки зазвичай тривають місячні?</p><div class="bigstep"><button data-onb="p-">−</button><b>'+onb.plen+'<small>'+plural(onb.plen,DN)+'</small></b><button data-onb="p+">+</button></div><div class="grow"></div>'+dots+'<button class="btn rose" data-onb="next">Далі</button>';
+  } else {
+    h+='<p class="eyebrow">Крок 3 з 3</p><p class="q">Яка зазвичай тривалість циклу?</p><p class="muted">Від першого дня одних місячних до першого дня наступних. Не знаєш — залиш 28, Фіалка сама навчиться.</p><div class="bigstep"><button data-onb="c-">−</button><b>'+onb.clen+'<small>'+plural(onb.clen,DN)+'</small></b><button data-onb="c+">+</button></div><div class="grow"></div>'+dots+'<button class="btn rose" data-onb="done">Готово</button>';
+  }
+  O.innerHTML=h+'</div>'; O.classList.add('on');
+}
+function finishOnb(){
+  const S=DB.settings; S.periodLen=onb.plen; S.cycleLen=onb.clen; S.onboarded=true;
+  if(onb.start){ const s=parse(onb.start), t=todayD(); for(let i=0;i<onb.plen;i++){ const d=addD(s,i); if(d>t) break; const e=entry(key(d)); if(e.flow==null) e.flow=i===0||i===1?3:2; } }
+  save(); $('#onb').classList.remove('on'); ENTER=true; render(); toast('Готово! Фіалка вже рахує ❤️'); bloom(window.innerWidth/2,window.innerHeight*.35,22);
+}
+
+/* ===================== КАЛЕНДАР ТЕЛЕФОНУ (.ics) ===================== */
+function icsEsc(s){ return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'); }
+function fold(line){
+  const enc=(window.TextEncoder?new TextEncoder():null); if(!enc) return line;
+  if(enc.encode(line).length<=75) return line;
+  const out=[]; let cur='',b=0,lim=75;
+  for(const ch of line){ const n=enc.encode(ch).length; if(b+n>lim){ out.push(cur); cur=''; b=0; lim=74; } cur+=ch; b+=n; }
+  out.push(cur); return out.join('\r\n ');
+}
+const icsD=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate());
+function buildICS(){
+  const E=compute(), S=DB.settings, now=new Date();
+  const stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fialka//Cycle//UK','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Фіалка'];
+  const N=S.remind, trig= N>0 ? '-PT'+(N*24-9)+'H' : 'PT9H';
+  E.future.slice(0,13).forEach((c,i)=>{
+    if(c.end<E.t) return;
+    L.push('BEGIN:VEVENT','UID:fialka-p-'+icsD(c.start)+'@fialka','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+icsD(c.start),'DTEND;VALUE=DATE:'+icsD(addD(c.end,1)),'SUMMARY:'+icsEsc(PARTNER?'🌸 Місячні у '+gen(S.name)+' (прогноз)':'🌸 Місячні (прогноз)'),'DESCRIPTION:'+icsEsc(PARTNER?'Прогноз Фіалки. Час подбати про неї: грілка, чай і шоколадка ❤️':'Прогноз Фіалки. Поклади засоби гігієни в сумочку ❤️'),'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc((PARTNER?'У '+gen(S.name)+' м':'М')+(N>0?'ісячні очікуються через '+dn(N):'ісячні очікуються сьогодні')),'TRIGGER:'+trig,'END:VALARM','END:VEVENT');
+    if(S.showFertile && !(i===0&&E.late>0) && c.fe>=E.t){
+      L.push('BEGIN:VEVENT','UID:fialka-f-'+icsD(c.fs)+'@fialka','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+icsD(c.fs),'DTEND;VALUE=DATE:'+icsD(addD(c.fe,1)),'SUMMARY:'+icsEsc(PARTNER?'💜 Фертильні дні у '+gen(S.name)+' (прогноз)':'💜 Фертильні дні (прогноз)'),'TRANSP:TRANSPARENT','END:VEVENT');
+    }
+  });
+  if(S.pill && !PARTNER){ const tp=S.pillTime.replace(':',''); const t=E.t;
+    L.push('BEGIN:VEVENT','UID:fialka-pill@fialka','DTSTAMP:'+stamp,'DTSTART:'+icsD(t)+'T'+tp+'00','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:'+icsEsc('💊 Таблетка'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('Час прийняти таблетку'),'TRIGGER:PT0M','END:VALARM','END:VEVENT'); }
+  L.push('END:VCALENDAR');
+  return L.map(fold).join('\r\n')+'\r\n';
+}
+function exportICS(){
+  const ics=buildICS();
+  if(IOS){ window.location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics); setTimeout(()=>toast('Натисни «Додати все» в календарі'),800); return; }
+  saveFile('fialka-nagaduvannya.ics','text/calendar',ics);
+}
+function saveFile(name,mime,content){
+  const blob=new Blob([content],{type:mime});
+  try{ if(window.File && navigator.canShare){ const f=new File([blob],name,{type:mime}); if(navigator.canShare({files:[f]})){ navigator.share({files:[f],title:name}).catch(()=>{}); return; } } }catch(e){}
+  const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },5000);
+}
+
+/* ===================== СПОВІЩЕННЯ ===================== */
+let SWR=null;
+function NOTIF_TXT(){ if(!('Notification' in window)) return IOS&&!STANDALONE?'Спершу встанови Фіалку на екран «Додому»':'Цей браузер не підтримує сповіщення — скористайся календарем телефону'; const p=Notification.permission; return p==='granted'?'Увімкнено · нагадаю, коли відкриєш застосунок':p==='denied'?'Заборонено в налаштуваннях телефону':'Натисни, щоб дозволити'; }
+function notify(title,body,tag){
+  try{
+    if(!('Notification' in window) || Notification.permission!=='granted') return;
+    const opt={body,tag,icon:'icon-192.png',badge:'icon-192.png'};
+    if(SWR && SWR.showNotification){ const sp=SWR.showNotification(title,opt); if(sp&&sp.catch) sp.catch(()=>{}); } else new Notification(title,opt);
+  }catch(e){}
+}
+function checkNotify(){
+  try{
+    const E=compute(), S=DB.settings, tk=E.tk, last=localStorage.getItem('fialka_notified')||'';
+    if(last===tk) return;
+    let msg=null;
+    if(E.last && !E.onPeriod && E.late===0 && E.daysToNext!=null && E.daysToNext<=S.remind) msg= E.daysToNext===0?'Сьогодні очікуються місячні 🌸':'Місячні очікуються через '+dn(E.daysToNext)+' 🌸';
+    if(E.late===3||E.late===7) msg='Затримка '+dn(E.late)+'. Відміть місячні, коли почнуться';
+    if(PARTNER){ msg=null; if(PST&&PST.snap&&E.last && !E.onPeriod && E.late===0 && E.daysToNext!=null && E.daysToNext<=2) msg= E.daysToNext===0?'У '+gen(S.name)+' сьогодні очікуються місячні 🌸 Час для обіймів і шоколадки':'У '+gen(S.name)+' місячні через '+dn(E.daysToNext)+' — підготуй грілку і смаколики 🍫'; }
+    if(msg){ notify('Фіалка',msg,'cycle'); localStorage.setItem('fialka_notified',tk); }
+  }catch(e){}
+}
+let pillTimer=null;
+function schedulePill(){
+  clearTimeout(pillTimer); const S=DB.settings; if(!S.pill) return;
+  const [h,m]=S.pillTime.split(':').map(Number), n=new Date(), at=new Date(n.getFullYear(),n.getMonth(),n.getDate(),h,m,0);
+  if(at<=n) return; pillTimer=setTimeout(()=>{ const x=DB.days[key(todayD())]; if(!(x&&x.pill)){ notify('Фіалка','Час прийняти таблетку 💊','pill'); toast('Час прийняти таблетку 💊'); } render(); },at-n);
+}
+
+/* ===================== РЕЗЕРВНА КОПІЯ ===================== */
+function exportData(){ const t=todayD(); saveFile('fialka-kopiya-'+key(t)+'.json','application/json',JSON.stringify(DB,null,1)); }
+function importText(txt){
+  try{ const d=JSON.parse(txt); if(!d||!d.v||!d.days) throw 0;
+    if(!confirm('Замінити поточні дані даними з копії?')) return;
+    d.settings=Object.assign({},DEF.settings,d.settings||{}); DB=d; save(); render(); toast('Дані відновлено ❤️');
+  }catch(e){ toast('Це не схоже на копію Фіалки'); }
+}
+$('#fileIn').addEventListener('change',e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>importText(String(r.result)); r.readAsText(f); e.target.value=''; });
+
+/* ===================== ВСТАНОВЛЕННЯ ===================== */
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const STANDALONE=(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true;
+const UA=navigator.userAgent||'';
+const IOS_INAPP=IOS && !/Safari\//.test(UA);          // відкрито всередині Telegram, Instagram тощо
+let deferredPrompt=null, installedNow=false;
+const onbOpen0=()=>$('#onb').classList.contains('on') && onbStep===0;
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; });
+window.addEventListener('appinstalled',()=>{ deferredPrompt=null; installedNow=true; closeGuide(); toast('Фіалку встановлено ❤️'); if(onbOpen0()) showOnb(0); else render(); });
+function doInstall(){
+  // Android / Chrome: справжнє встановлення одним натисканням
+  if(deferredPrompt){
+    const dp=deferredPrompt;
+    try{
+      const pr=dp.prompt(); if(pr&&pr.catch) pr.catch(()=>{});
+      dp.userChoice.then(ch=>{ deferredPrompt=null; if(ch && ch.outcome==='accepted'){ installedNow=true; toast('Фіалку встановлено ❤️'); } if(onbOpen0()) showOnb(0); else render(); }).catch(()=>{});
+    }catch(err){ deferredPrompt=null; showGuide(); }
+    return;
+  }
+  // iPhone і браузери без автоматичного встановлення: покроково показуємо, куди натиснути
+  showGuide();
+}
+function showGuide(){
+  let g=$('#guide'); if(!g){ g=document.createElement('div'); g.id='guide'; g.className='guide'; document.body.appendChild(g); g.addEventListener('click',e=>{ if(e.target===g||e.target.closest('[data-g=close]')) closeGuide(); }); }
+  const st=(n,icon,txt)=>'<div class="gstep"><span class="n">'+n+'</span>'+(icon?'<span class="gi">'+ic(icon)+'</span>':'')+'<span>'+txt+'</span></div>';
+  let o='<div class="gbox"><h3>Додай Фіалку на екран «Додому»</h3>';
+  if(IOS){
+    g.className='guide ios on';
+    if(IOS_INAPP) o+='<div class="gwarn"><b>Спершу відкрий Фіалку в Safari.</b> Натисни ⋯ або значок компаса і вибери «Відкрити в Safari» — у Telegram додати на екран не вийде</div>';
+    o+=st(1,'share','Натисни «Поділитися» внизу екрана. Якщо його не видно — спершу натисни ⋯');
+    o+=st(2,'addsq','Прогорни меню вниз і вибери «На екран „Додому“»');
+    o+=st(3,'','Натисни «Додати» вгорі праворуч');
+    o+=st(4,'','Відкривай Фіалку з нової іконки 🌸 — вона працює як звичайний застосунок');
+    o+='<button class="btn rose" data-g="close" style="margin-top:14px">Зрозуміло</button></div><div class="garrow">'+ic('down')+'</div>';
+  } else {
+    g.className='guide and on';
+    o+=st(1,'vdots','Натисни меню ⋮ вгорі праворуч');
+    o+=st(2,'addsq','Вибери «Встановити застосунок» або «Додати на головний екран»');
+    o+=st(3,'','Підтверди «Встановити» — і Фіалка з’явиться серед застосунків 🌸');
+    o+='<button class="btn rose" data-g="close" style="margin-top:14px">Зрозуміло</button></div><div class="garrow">'+ic('up')+'</div>';
+  }
+  g.innerHTML=o;
+}
+function closeGuide(){ const g=$('#guide'); if(g) g.classList.remove('on'); }
+
+/* ===================== ПОДІЇ ===================== */
+function toggleArr(x,f,v){ x[f]=x[f]||[]; const i=x[f].indexOf(v); if(i>=0) x[f].splice(i,1); else x[f].push(v); return i<0; }
+document.addEventListener('click',e=>{
+  const pb=e.target.closest('[data-pin]'); if(pb){ pinKey(pb.getAttribute('data-pin')); return; }
+  const ob=e.target.closest('[data-onb]'); if(ob){ onbAct(ob.getAttribute('data-onb')); return; }
+  const tb=e.target.closest('[data-tab]'); if(tb){ setTab(tb.getAttribute('data-tab')); return; }
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const a=b.getAttribute('data-act'), S=DB.settings, tk=key(todayD());
+  if(PARTNER){
+    if(PALLOW.indexOf(a)<0){ toast('Це режим перегляду — змінювати записи може лише '+S.name); return; }
+    if(a==='day'){ openPartnerDay(b.getAttribute('data-k')); return; }
+    if(a==='pview') return;
+    if(a==='theme'){ S.theme=b.getAttribute('data-v'); if(PST){ PST.theme=S.theme; savePST(); } render(); return; }
+  }
+  if(['water','qflow','chip','flow','day','theme','tog','step','dwater','dpill','dpend','pilltoday'].indexOf(a)>=0){
+    POP={a, v:b.getAttribute('data-v'), k:b.getAttribute('data-k')};
+    if(b.classList){ b.classList.remove('just'); void b.offsetWidth; b.classList.add('just'); }
+  }
+  switch(a){
+    case 'logtoday': openDay(tk); break;
+    case 'close': closeSheet(); break;
+    case 'periodstart': { bloomAt(b,18); const x=entry(tk); x.flow=3; save(); haptic(); toast('Відмічено ❤️ Бережи себе, '+S.call); render(); break; }
+    case 'periodend': { const E0=compute(); if(E0.last && savePeriod({s:key(E0.last.start),e:key(E0.last.end)},key(E0.last.start),tk)){ toast('Записано: сьогодні останній день місячних'); render(); } break; }
+    case 'pedit': openPeriodForm(b.getAttribute('data-s')); break;
+    case 'shareon': {
+      if(!(window.crypto&&crypto.subtle)){ toast('Відкрий Фіалку за посиланням https://, щоб увімкнути доступ'); break; }
+      S.share={on:true,code:genCode(),mood:true,at:0,err:0}; rawSave(); render(); publishNow().catch(()=>{}); toast('Готово! Надішли код '+S.partner+' ❤️'); bloomAt(b,12); break; }
+    case 'shareoff': if(confirm('Зупинити доступ? '+S.partner+' більше не бачитиме твій цикл.')){ const old=S.share&&S.share.code; if(old) postRelay(old,{k:'stop',at:Date.now()}).catch(()=>{}); S.share={on:false}; save(); render(); toast('Доступ зупинено'); } break;
+    case 'sharemood': { const sh=S.share; if(!sh) break; sh.mood= sh.mood===false; b.classList.toggle('on',sh.mood!==false); save(); break; }
+    case 'sharecopy': { const sh=S.share; if(!sh) break; copyText(fmtCode(sh.code)).then(ok=>toast(ok?'Код скопійовано':'Не вдалося скопіювати')); break; }
+    case 'sharesend': { const sh=S.share; if(!sh) break; const c=fmtCode(sh.code), url=shareLink(sh.code), txt='Мій код для Фіалки: '+c+'\nВідкрий посилання, встанови Фіалку і натисни «Я партнер» ❤️';
+      try{ if(navigator.share){ navigator.share({title:'Фіалка',text:txt,url}).catch(()=>{}); break; } }catch(e){}
+      copyText(txt+'\n'+url).then(ok=>toast(ok?'Посилання з кодом скопійовано':'Не вдалося скопіювати')); break; }
+    case 'pjoinopen': showJoin(''); break;
+    case 'pjoincancel': { $('#onb').classList.remove('on'); if(!PARTNER && !DB.settings.onboarded && !Object.keys(DB.days).length) showOnb(0); break; }
+    case 'pjoin': {
+      const inp=$('#joinCode'), msgEl=$('#joinMsg'); if(!inp) break;
+      if(b.disabled) break; b.disabled=true; if(msgEl) msgEl.textContent='Підключаюся…';
+      const force=b.getAttribute('data-force')==='1';
+      joinWithCode(inp.value,force).then(res=>{
+        b.disabled=false;
+        if(res.err){ if(msgEl) msgEl.textContent=res.err; haptic(); return; }
+        if(res.wait){ if(msgEl) msgEl.textContent='За цим кодом поки немає даних. Перевір код — або попроси її відкрити Фіалку і натисни ще раз'; b.textContent='Все одно підключитися'; b.setAttribute('data-force','1'); haptic(); return; }
+        $('#onb').classList.remove('on'); TAB='today'; ENTER=true; render();
+        toast(res.found?'Підключено ❤️ Тепер ти бачиш її цикл наживо':'Підключено. Дані з’являться, щойно вона відкриє Фіалку');
+        bloom(window.innerWidth/2,window.innerHeight*.35,18);
+      }).catch(()=>{ b.disabled=false; if(msgEl) msgEl.textContent='Щось пішло не так — спробуй ще раз'; });
+      break; }
+    case 'prefresh': fetchLatest().then(g=>{ if(!g) toast(PST&&PST.snap?'Нових змін немає':'Поки немає даних — нехай вона відкриє Фіалку'); updateLive(); }).catch(()=>toast('Немає зв’язку')); break;
+    case 'pleave': if(confirm('Відключитися від її календаря?')){ leavePartner(); TAB='today'; ENTER=true; render(); toast('Відключено'); if(!DB.settings.onboarded && !Object.keys(DB.days).length) showOnb(0); } break;
+    case 'hormtoday': hormSel=null; if(HM){ HM.sel=HM.today||1; updateHorm(); } break;
+    case 'padd': openPeriodForm(null); break;
+    case 'pedit-from': { const k=b.getAttribute('data-k'), d=parse(k), E0=compute(); const pp=E0.P.find(q=>d>=addD(q.start,-2) && d<=addD(q.end,2)); openPeriodForm(pp?key(pp.start):null, pp?null:k); break; }
+    case 'pfsave': { const sv=$('#pfS').value, ev=$('#pfE').value; if(savePeriod(pfOrig,sv,ev)){ pfOrig=null; toast('Дати збережено ❤️'); closeSheet(); } break; }
+    case 'pfdel': if(confirm('Видалити ці місячні з календаря?')){ deletePeriod(pfOrig); pfOrig=null; toast('Видалено'); closeSheet(); } break;
+    case 'dpend': { const x=entry(sheetK); x.pend=!x.pend; if(x.pend && !(x.flow>=2)){ x.flow=2; $$('#sheet .fl').forEach(el=>el.classList.toggle('on',+el.getAttribute('data-v')===2)); } b.classList.toggle('on',!!x.pend); save(); haptic(); break; }
+    case 'qflow': { const x=entry(tk); const v=+b.getAttribute('data-v'); x.flow= x.flow===v?undefined:v; tidy(tk); save(); haptic(); render(); break; }
+    case 'pilltoday': { entry(tk).pill=true; save(); toast('Молодчинка 💊'); render(); break; }
+    case 'water': { const x=entry(tk), v=+b.getAttribute('data-v'); x.water= x.water===v? v-1 : v; tidy(tk); save(); haptic(); render(); if(x.water===S.waterGoal){ toast('Мета з води виконана 💧'); bloomAt(b,12); } break; }
+    case 'openonb': onb={start:null,plen:S.periodLen,clen:S.cycleLen}; showOnb(1); break;
+    case 'gocal-edit': TAB='cal'; editMode=true; render(); window.scrollTo(0,0); break;
+    case 'mprev': calDir=-1; calM.m--; if(calM.m<0){ calM.m=11; calM.y--; } render(); break;
+    case 'mnext': calDir=1; calM.m++; if(calM.m>11){ calM.m=0; calM.y++; } render(); break;
+    case 'mtoday': calM=null; render(); break;
+    case 'editon': editMode=true; render(); break;
+    case 'editdone': editMode=false; render(); toast('Збережено'); break;
+    case 'day': { const k=b.getAttribute('data-k');
+      if(editMode){ if(parse(k)>todayD()){ toast('Майбутні дні заповнить прогноз'); return; } const x=entry(k); if(x.flow>=2) delete x.flow; else x.flow=3; tidy(k); save(); haptic(); render(); }
+      else openDay(k); break; }
+    case 'flow': { const x=entry(sheetK), v=+b.getAttribute('data-v'); x.flow= x.flow===v?undefined:v; if(x.flow===undefined) delete x.flow; save(); haptic(); $$('#sheet .fl').forEach(el=>el.classList.toggle('on',x.flow!==undefined && +el.getAttribute('data-v')===x.flow)); break; }
+    case 'chip': { const g=b.getAttribute('data-g'), v=b.getAttribute('data-v'), x=entry(sheetK);
+      if(g==='mood'||g==='sym'){ const on=toggleArr(x,g,v); b.classList.toggle('on',on);
+        if(g==='sym' && on && v==='ok'){ x.sym=['ok']; $$('#sheet [data-g=sym]').forEach(el=>el.classList.toggle('on',el.getAttribute('data-v')==='ok')); }
+        else if(g==='sym' && on && x.sym.indexOf('ok')>=0){ x.sym.splice(x.sym.indexOf('ok'),1); const ok=$('#sheet [data-g=sym][data-v=ok]'); if(ok) ok.classList.remove('on'); } }
+      else { x[g]= x[g]===v?'':v; $$('#sheet [data-g='+g+']').forEach(el=>el.classList.toggle('on',el.getAttribute('data-v')===x[g])); }
+      save(); haptic(); break; }
+    case 'dwater': { const x=entry(sheetK); x.water=Math.max(0,(x.water||0)+(+b.getAttribute('data-d'))); $('#dw').textContent=x.water; save(); break; }
+    case 'dpill': { const x=entry(sheetK); x.pill=!x.pill; b.classList.toggle('on',x.pill); save(); break; }
+    case 'clearday': if(confirm('Очистити всі записи за цей день?')){ delete DB.days[sheetK]; save(); sheetK=null; closeSheet(); } break;
+    case 'step': { const f=b.getAttribute('data-f'), d=+b.getAttribute('data-d'), mn=+b.getAttribute('data-min'), mx=+b.getAttribute('data-max'); S[f]=Math.max(mn,Math.min(mx,S[f]+d)); save(); render(); if(f==='pill') schedulePill(); break; }
+    case 'tog': { const f=b.getAttribute('data-f'); S[f]=!S[f]; save(); render(); if(f==='pill') schedulePill(); break; }
+    case 'theme': S.theme=b.getAttribute('data-v'); save(); render(); break;
+    case 'pinset': showLock('set1'); break;
+    case 'pinoff': if(confirm('Вимкнути код-пароль?')){ S.pin=null; save(); render(); toast('Код вимкнено'); } break;
+    case 'export': exportData(); break;
+    case 'import': $('#fileIn').click(); break;
+    case 'wipe': if(confirm('Видалити ВСІ записи? Цю дію не можна скасувати.') && confirm('Точно-точно? Краще спершу збережи резервну копію.')){ const keep={name:S.name,call:S.call,partner:S.partner}; DB=clone(DEF); Object.assign(DB.settings,keep); save(); render(); showOnb(0); } break;
+    case 'ics': exportICS(); break;
+    case 'notif': {
+      if(!('Notification' in window)){ toast(IOS&&!STANDALONE?'Спершу додай Фіалку на екран «Додому»':'Сповіщення тут недоступні'); break; }
+      try{ const rp=Notification.requestPermission(); if(rp && rp.then) rp.then(p=>{ render(); if(p==='granted'){ notify('Фіалка','Сповіщення увімкнено ❤️','hello'); } else toast('Сповіщення не дозволено'); }).catch(()=>toast('Сповіщення не дозволено')); }catch(err){ toast('Сповіщення недоступні'); }
+      break; }
+    case 'install': doInstall(); break;
+  }
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='joinCode'){ const c=normCode(el.value).slice(0,12); const f=c.replace(/(.{4})(?=.)/g,'$1-'); if(el.value!==f) el.value=f; const m=$('#joinMsg'); if(m) m.textContent=''; const jb=$('[data-act="pjoin"]'); if(jb&&jb.removeAttribute){ jb.removeAttribute('data-force'); jb.textContent='Підключитися'; } return; }
+  if(el.hasAttribute('data-f') && sheetK){ const f=el.getAttribute('data-f'), x=entry(sheetK);
+    if(f==='note') x.note=el.value; else { const v=el.value.replace(',','.').trim(); const n=parseFloat(v); x[f]= v===''||isNaN(n)?'':Math.round(n*100)/100; }
+    save(); }
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.hasAttribute('data-sf')){ const f=el.getAttribute('data-sf'); const v=el.value.trim(); if(v){ DB.settings[f]=v; save(); if(f==='pillTime') schedulePill(); render(); } }
+  if(el.id==='onbDate'){ onb.start=el.value||null; }
+});
+$('#scrim').addEventListener('click',closeSheet);
+function onbAct(a){
+  if(a==='next'){ if(onbStep===1){ const v=$('#onbDate')&&$('#onbDate').value; if(!v){ toast('Вкажи дату або натисни «Пропустити»'); return; } if(parse(v)>todayD()){ toast('Ця дата ще не настала'); return; } onb.start=v; } showOnb(onbStep+1); }
+  else if(a==='skip'){ onb.start=null; showOnb(2); }
+  else if(a==='p-'){ onb.plen=Math.max(2,onb.plen-1); showOnb(2); } else if(a==='p+'){ onb.plen=Math.min(10,onb.plen+1); showOnb(2); }
+  else if(a==='c-'){ onb.clen=Math.max(18,onb.clen-1); showOnb(3); } else if(a==='c+'){ onb.clen=Math.min(50,onb.clen+1); showOnb(3); }
+  else if(a==='done') finishOnb();
+}
+// свайп календаря
+let tx0=null,ty0=null;
+document.addEventListener('touchstart',e=>{ if(TAB!=='cal'||!e.target.closest('#calgrid')) { tx0=null; return; } tx0=e.touches[0].clientX; ty0=e.touches[0].clientY; },{passive:true});
+document.addEventListener('touchend',e=>{ if(tx0==null) return; const dx=e.changedTouches[0].clientX-tx0, dy=e.changedTouches[0].clientY-ty0; tx0=null; if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5){ if(dx<0){ calDir=1; calM.m++; if(calM.m>11){calM.m=0;calM.y++;} } else { calDir=-1; calM.m--; if(calM.m<0){calM.m=11;calM.y--;} } haptic(); render(); } },{passive:true});
+// зміна дати опівночі
+let lastDay=key(todayD());
+setInterval(()=>{ const k=key(todayD()); if(k!==lastDay){ lastDay=k; hormSel=null; render(); checkNotify(); schedulePill(); } },60000);
+if(window.matchMedia){ const mq=window.matchMedia('(prefers-color-scheme: dark)'); if(mq.addEventListener) mq.addEventListener('change',()=>{ if(DB.settings.theme==='auto') applyTheme(); }); }
+
+/* ===================== НЕБО ===================== */
+(function(){
+  try{
+    document.documentElement.style.setProperty('--flw','url('+FLOWER+')');
+    const sky=document.getElementById('sky'); if(!sky||!sky.appendChild||REDUCED_M) return;
+    const N=window.innerWidth<500?7:10;
+    for(let i=0;i<N;i++){
+      const el=document.createElement('i'); el.className='pt';
+      const sz=16+Math.random()*22;
+      el.style.width=el.style.height=sz+'px';
+      el.style.left=(Math.random()*96)+'%';
+      el.style.backgroundImage='url('+FLOWER+')';
+      el.style.setProperty('--o',(0.16+Math.random()*0.18).toFixed(2));
+      el.style.setProperty('--sw',((Math.random()-.5)*120).toFixed(0)+'px');
+      el.style.animationDuration=(26+Math.random()*22).toFixed(1)+'s';
+      el.style.animationDelay=(-Math.random()*40).toFixed(1)+'s';
+      sky.appendChild(el);
+    }
+  }catch(e){}
+})();
+
+/* ===================== СТАРТ ===================== */
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) try{ navigator.serviceWorker.register('sw.js').then(r=>{ SWR=r; return navigator.serviceWorker.ready; }).then(r=>{ SWR=r; checkNotify(); }).catch(()=>{}); }catch(e){}
+try{ if(navigator.storage && navigator.storage.persist){ const pp=navigator.storage.persist(); if(pp && pp.catch) pp.catch(()=>{}); } }catch(e){}
+try{ const ps=JSON.parse(localStorage.getItem(PKEY)||'null'); if(ps && ps.code){ PST=ps; enterPartner(); } }catch(e){}
+render();
+const JOIN=(function(){ try{ const m=(location.hash||'').match(/join=([A-Za-z0-9-]+)/); if(m){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} return m[1]; } }catch(e){} return null; })();
+if(PARTNER){ startLive(); fetchLatest().catch(()=>{}); }
+else if(JOIN) showJoin(JOIN);
+else if(!DB.settings.onboarded && !Object.keys(DB.days).length) showOnb(0);
+else if(DB.settings.pin){ locked=true; showLock('unlock'); }
+if(!PARTNER) maybeRefreshShare();
+setInterval(()=>{ try{ maybeRefreshShare(); }catch(e){} },10*60000);
+window.addEventListener('online',()=>{ try{ if(PARTNER){ fetchLatest().catch(()=>{}); startLive(); } else { const sh=DB.settings.share; if(sh&&sh.on&&sh.err) publishNow().catch(()=>{}); } }catch(e){} });
+checkNotify(); schedulePill();
+requestAnimationFrame(()=>{ try{ document.body.classList.remove('boot'); }catch(e){} moveInd(); });
+setTimeout(()=>{ try{ document.body.classList.remove('boot'); }catch(e){} moveInd(); },400);
+window.__fialka={compute:()=>compute(),DB:()=>DB,buildICS,publishNow,openSnap,sealSnap,joinWithCode,applyMsg,buildSnap,st:()=>({PARTNER,PST,PLIVE}),leave:()=>leavePartner()};
+})();
+</script>
+</body>
+</html>
