@@ -347,6 +347,38 @@ details.ph summary::-webkit-details-marker{display:none}
 .codebox .h{font-size:12px;color:var(--mute)}
 .codebox .row2{justify-content:center}
 .codeinp{font-size:24px!important;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+/* ---------- зайчик ---------- */
+.bunny{text-align:center}
+.bunny h3{justify-content:center}
+.bunny .muted{max-width:26em;margin:0 auto}
+.bstage{position:relative;width:min(250px,70vw);margin:10px auto 0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bstage::before{content:"";position:absolute;left:0;right:0;top:22%;bottom:-4%;border-radius:50%;background:radial-gradient(closest-side,var(--roseS) 0%,var(--vioS) 58%,transparent 100%);z-index:0}
+#bunny{position:relative;z-index:1;display:block;width:100%;height:auto;overflow:visible;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bunny [fill="url(#bFur)"],#bunny [fill="url(#bFur2)"]{stroke:#efcbd9;stroke-width:1.6}
+[data-theme=dark] #bunny [fill="url(#bFur)"],[data-theme=dark] #bunny [fill="url(#bFur2)"]{stroke:none}
+#bunny g,#bunny ellipse,#bunny path{transform-box:view-box}
+#bAll{transform-origin:150px 330px}
+#bHead{transform-origin:150px 214px}
+#bBody{transform-origin:150px 322px;animation:bBreathe 3.4s ease-in-out infinite}
+@keyframes bBreathe{50%{transform:scale(1.014,1.026)}}
+#bEarL{transform-origin:116px 104px}
+#bEarR{transform-origin:184px 104px}
+#bOpenL{transform-origin:118px 152px}
+#bOpenR{transform-origin:182px 152px}
+#bNose,#bMouthC,#bMouthO{transform-origin:150px 172px}
+#bTail{transform-origin:220px 290px}
+#bFootL{transform-origin:108px 330px}
+#bFootR{transform-origin:192px 330px}
+#bFlower{transform-origin:206px 98px}
+#bShadow{transform-origin:150px 327px}
+#bCarrotBody{transform-origin:206px 190px}
+.b-blush{opacity:.55;transition:opacity .35s}
+.b-hap,.b-diz{transition:opacity .12s}
+.bbub{position:absolute;left:50%;top:4%;z-index:3;max-width:min(270px,78vw);width:max-content;background:var(--card-solid);color:var(--ink);font:600 15px/1.35 var(--sans);padding:10px 15px;border-radius:18px;box-shadow:var(--shHi),0 0 0 1px var(--line);opacity:0;transform:translate(-50%,-100%) scale(.6);transform-origin:50% 100%;pointer-events:none;transition:opacity .22s ease,transform .45s var(--spring)}
+.bbub::after{content:"";position:absolute;left:50%;bottom:-6px;width:13px;height:13px;margin-left:-6.5px;background:var(--card-solid);transform:rotate(45deg);border-radius:3px}
+.bbub.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.bcount{font-size:13px;color:var(--mute);margin-top:12px!important;min-height:1.3em}
+.bcount b{color:var(--rose);font-weight:700}
 #toast{position:fixed;left:50%;bottom:calc(98px + var(--safeB));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 .fade{animation:fd .35s ease-out}
@@ -585,7 +617,7 @@ const FLOWER='data:image/webp;base64,UklGRpAkAABXRUJQVlA4WAoAAAAQAAAA7wAA7wAAQUx
 
 /* ===================== ДАНІ ===================== */
 const KEY='fialka_v1';
-const DEF={v:1,settings:{name:'Віточка',call:'Віточка',partner:'Віктор',cycleLen:28,periodLen:5,luteal:14,remind:2,pill:false,pillTime:'21:00',theme:'auto',love:true,waterGoal:8,showFertile:true,showPhases:true,showHorm:true,pmsLen:5,pin:null,onboarded:false},days:{}};
+const DEF={v:1,settings:{name:'Віточка',call:'Віточка',partner:'Віктор',cycleLen:28,periodLen:5,luteal:14,remind:2,pill:false,pillTime:'21:00',theme:'auto',love:true,waterGoal:8,showFertile:true,showPhases:true,showHorm:true,showBunny:true,pmsLen:5,pin:null,onboarded:false},days:{}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function load(){
   try{ const raw=localStorage.getItem(KEY); if(raw){ const d=JSON.parse(raw); if(d&&d.v){ d.settings=Object.assign({},DEF.settings,d.settings||{}); if(d.settings.call==='Віточко') d.settings.call='Віточка'; d.days=d.days||{}; return d; } } }catch(e){}
@@ -875,6 +907,7 @@ function viewToday(E){
   if(S.showPhases) o+=phaseCard(E);
   if(S.showHorm) o+=hormCard(E);
   if(S.love){ o+='<div class="card love"><p>'+esc(seedPick(NOTES[E.tipKey]||NOTES.none))+'</p><div class="sig">'+ic('heart','fill')+' твій '+esc(S.partner)+'</div></div>'; }
+  if(S.showBunny) o+='<div id="bunnySlot"></div>';
   // самопочуття
   const tg=[]; (x.mood||[]).forEach(m=>{ const z=MOOD.find(q=>q[0]===m); if(z) tg.push(z[1]+' '+z[2]); }); (x.sym||[]).forEach(s=>tg.push(lbl(SYM,s)));
   if(x.dis) tg.push('Виділення: '+lbl(DIS,x.dis).toLowerCase()); if(x.temp) tg.push(x.temp+' °C'); if(x.sleep) tg.push('Сон '+x.sleep+' год');
@@ -1160,7 +1193,7 @@ function viewSet(){
   o+='<div class="sec">ПРОФІЛЬ</div><div class="set">'+inpR('name','Ім’я')+inpR('call','Як до тебе звертатися')+inpR('partner','Від кого повідомлення')+togR('love','Повідомлення від '+esc(S.partner),'Щодня маленька записка на головному екрані')+'</div>';
   o+='<div class="sec">ЦИКЛ</div><div class="set">'+stepR('cycleLen','Тривалість циклу','Поки мало даних, прогноз спирається на це число',18,50)+stepR('periodLen','Тривалість місячних','',2,10)+stepR('luteal','Лютеїнова фаза','Від овуляції до місячних, зазвичай 14 днів',9,17)+togR('showFertile','Показувати фертильні дні','Овуляція, фертильне вікно і ймовірність завагітніти')+togR('showPhases','Показувати фази циклу','Кільце фаз і картка з датами на головному екрані')+togR('showHorm','Графік гормонів','Естроген, прогестерон, ЛГ і ФСГ протягом циклу')+stepR('pmsLen','ПМС','скільки днів перед місячними',3,7)+'</div>';
   o+='<div class="sec">НАГАДУВАННЯ</div><div class="set">'+stepR('remind','Нагадати про місячні за','днів до початку',0,7)+togR('pill','Нагадування про таблетку','')+(S.pill?inpR('pillTime','Час таблетки','time'):'')+stepR('waterGoal','Мета з води','склянок на день',4,14)+actR('ics','Додати нагадування в календар телефону','Прогноз місячних на рік'+(S.showFertile?', фертильні дні':'')+(S.pill?', щоденна таблетка':'')+' — з будильником')+actR('notif','Сповіщення Фіалки',NOTIF_TXT())+'</div>';
-  o+='<div class="sec">ВИГЛЯД</div><div class="set"><div class="row"><div><div class="t">Тема</div></div><div class="seg3">'+[['auto','Авто'],['light','Світла'],['dark','Темна']].map(a=>'<button class="'+(S.theme===a[0]?'on':'')+'" data-act="theme" data-v="'+a[0]+'">'+a[1]+'</button>').join('')+'</div></div></div>';
+  o+='<div class="sec">ВИГЛЯД</div><div class="set"><div class="row"><div><div class="t">Тема</div></div><div class="seg3">'+[['auto','Авто'],['light','Світла'],['dark','Темна']].map(a=>'<button class="'+(S.theme===a[0]?'on':'')+'" data-act="theme" data-v="'+a[0]+'">'+a[1]+'</button>').join('')+'</div></div>'+togR('showBunny','Зайчик','Миленький зайчик на головному екрані: тицяй, гладь, годуй морквинкою')+'</div>';
   o+=shareSection();
   o+='<div class="sec">ЗАХИСТ</div><div class="set">'+(S.pin?actR('pinset','Змінити код','')+actR('pinoff','Вимкнути код','',''):actR('pinset','Код-пароль','4 цифри при відкритті застосунку'))+'</div>';
   o+='<div class="sec">ДАНІ</div><div class="set">'+actR('export','Зберегти резервну копію','Файл з усіма записами — збережи у «Файли» або на диск')+actR('import','Відновити з копії','Вибрати файл резервної копії')+actR('wipe','Видалити всі дані','Цю дію не можна скасувати','danger')+'</div>';
@@ -1178,6 +1211,7 @@ function render(){
   const E=compute(), v=$('#view');
   v.innerHTML= TAB==='today'?viewToday(E): TAB==='cal'?viewCal(E): TAB==='stats'?viewStats(E): viewSet();
   if(TAB==='today') try{ bindHorm(); }catch(err){}
+  if(TAB==='today') try{ mountBunny(); }catch(err){}
   $$('.tab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-tab')===TAB));
   if(ENTER){
     ENTER=false; clearTimeout(enterT);
@@ -1866,6 +1900,330 @@ document.addEventListener('touchend',e=>{ if(tx0==null) return; const dx=e.chang
 let lastDay=key(todayD());
 setInterval(()=>{ const k=key(todayD()); if(k!==lastDay){ lastDay=k; hormSel=null; render(); checkNotify(); schedulePill(); } },60000);
 if(window.matchMedia){ const mq=window.matchMedia('(prefers-color-scheme: dark)'); if(mq.addEventListener) mq.addEventListener('change',()=>{ if(DB.settings.theme==='auto') applyTheme(); }); }
+
+/* ===================== ЗАЙЧИК ===================== */
+// Один зайчик на весь застосунок: при кожному оновленні екрана він переставляється
+// в нове місце, тож його стан, анімації і звуки не обриваються.
+const BUN_SVG="<svg id=\"bunny\" viewBox=\"0 0 300 340\" role=\"img\" aria-label=\"\u0417\u0430\u0439\u0447\u0438\u043a, \u044f\u043a\u043e\u0433\u043e \u043c\u043e\u0436\u043d\u0430 \u0442\u0438\u0446\u044f\u0442\u0438\">\n  <defs>\n    <radialGradient id=\"bFur\" cx=\"42%\" cy=\"34%\" r=\"72%\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".62\" stop-color=\"#fff3f7\"/><stop offset=\"1\" stop-color=\"#f3d9e3\"/></radialGradient>\n    <radialGradient id=\"bFur2\" cx=\"50%\" cy=\"30%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#f6e3ea\"/></radialGradient>\n    <linearGradient id=\"bEarIn\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffc6d6\"/><stop offset=\"1\" stop-color=\"#ff9fbb\"/></linearGradient>\n    <radialGradient id=\"bBlushG\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#ff7fa3\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#ff7fa3\" stop-opacity=\"0\"/></radialGradient>\n    <radialGradient id=\"bShadowG\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient>\n    <linearGradient id=\"bCarrotG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#ff9a3c\"/><stop offset=\"1\" stop-color=\"#ff6b1a\"/></linearGradient>\n  </defs>\n  <ellipse id=\"bShadow\" cx=\"150\" cy=\"327\" rx=\"88\" ry=\"11\" fill=\"url(#bShadowG)\"/>\n  <g id=\"bAll\">\n    <g id=\"bTail\" data-z=\"tail\">\n      <circle cx=\"226\" cy=\"284\" r=\"21\" fill=\"url(#bFur2)\"/>\n      <circle cx=\"238\" cy=\"276\" r=\"12\" fill=\"#fff\"/><circle cx=\"232\" cy=\"296\" r=\"11\" fill=\"#fdf1f5\"/><circle cx=\"216\" cy=\"272\" r=\"10\" fill=\"#fff\"/>\n    </g>\n    <g id=\"bBody\" data-z=\"belly\">\n      <ellipse cx=\"150\" cy=\"258\" rx=\"77\" ry=\"66\" fill=\"url(#bFur)\"/>\n      <ellipse cx=\"150\" cy=\"272\" rx=\"46\" ry=\"43\" fill=\"#fffafc\" opacity=\".9\" stroke=\"#f3dde6\" stroke-width=\"1.2\"/>\n    </g>\n    <g id=\"bFeet\" data-z=\"feet\">\n      <g id=\"bFootL\"><ellipse cx=\"108\" cy=\"317\" rx=\"32\" ry=\"15\" fill=\"url(#bFur2)\"/><ellipse cx=\"108\" cy=\"320\" rx=\"11\" ry=\"6\" fill=\"#ffb3c8\"/><circle cx=\"96\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"108\" cy=\"311\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"120\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/></g>\n      <g id=\"bFootR\"><ellipse cx=\"192\" cy=\"317\" rx=\"32\" ry=\"15\" fill=\"url(#bFur2)\"/><ellipse cx=\"192\" cy=\"320\" rx=\"11\" ry=\"6\" fill=\"#ffb3c8\"/><circle cx=\"180\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"192\" cy=\"311\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"204\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/></g>\n    </g>\n    <g id=\"bPaws\" data-z=\"belly\">\n      <ellipse cx=\"124\" cy=\"286\" rx=\"17\" ry=\"21\" fill=\"url(#bFur2)\" stroke=\"#efd2dd\" stroke-width=\"1.6\"/><ellipse cx=\"176\" cy=\"286\" rx=\"17\" ry=\"21\" fill=\"url(#bFur2)\" stroke=\"#efd2dd\" stroke-width=\"1.6\"/>\n      <path d=\"M118 302 v5 M124 303 v5 M130 302 v5 M170 302 v5 M176 303 v5 M182 302 v5\" stroke=\"#e8c3d1\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    </g>\n    <ellipse cx=\"150\" cy=\"218\" rx=\"62\" ry=\"14\" fill=\"#c97899\" opacity=\".14\"/>\n    <g id=\"bHead\">\n      <g id=\"bEarL\" data-z=\"ear-l\">\n        <ellipse cx=\"110\" cy=\"54\" rx=\"25\" ry=\"62\" transform=\"rotate(-9 110 100)\" fill=\"url(#bFur)\"/>\n        <ellipse cx=\"111\" cy=\"60\" rx=\"12.5\" ry=\"45\" transform=\"rotate(-9 110 100)\" fill=\"url(#bEarIn)\"/>\n      </g>\n      <g id=\"bEarR\" data-z=\"ear-r\">\n        <ellipse cx=\"190\" cy=\"54\" rx=\"25\" ry=\"62\" transform=\"rotate(16 190 100)\" fill=\"url(#bFur)\"/>\n        <ellipse cx=\"189\" cy=\"60\" rx=\"12.5\" ry=\"45\" transform=\"rotate(16 190 100)\" fill=\"url(#bEarIn)\"/>\n      </g>\n      <ellipse data-z=\"head\" cx=\"150\" cy=\"150\" rx=\"84\" ry=\"70\" fill=\"url(#bFur)\"/>\n      <path data-z=\"head\" d=\"M72 160 q-8 8 -4 16 q8 -2 10 -8 z M228 160 q8 8 4 16 q-8 -2 -10 -8 z\" fill=\"#fff6f9\"/>\n      <g id=\"bFlower\" data-z=\"flower\">\n        <g transform=\"translate(206 98)\">\n          <ellipse rx=\"7\" ry=\"10\" transform=\"rotate(-30) translate(0 -8)\" fill=\"#8f72e3\"/><ellipse rx=\"7\" ry=\"10\" transform=\"rotate(30) translate(0 -8)\" fill=\"#8f72e3\"/>\n          <ellipse rx=\"6\" ry=\"9\" transform=\"rotate(-105) translate(0 -8)\" fill=\"#a58cee\"/><ellipse rx=\"6\" ry=\"9\" transform=\"rotate(105) translate(0 -8)\" fill=\"#a58cee\"/>\n          <ellipse rx=\"8\" ry=\"10\" transform=\"rotate(180) translate(0 -8)\" fill=\"#7a5bd6\"/>\n          <circle r=\"4.2\" fill=\"#fff\"/><circle r=\"2.4\" fill=\"#f4bb3c\"/>\n        </g>\n      </g>\n      <ellipse class=\"b-blush\" data-z=\"cheek\" cx=\"98\" cy=\"178\" rx=\"18\" ry=\"10.5\" fill=\"url(#bBlushG)\"/>\n      <ellipse class=\"b-blush\" data-z=\"cheek\" cx=\"202\" cy=\"178\" rx=\"18\" ry=\"10.5\" fill=\"url(#bBlushG)\"/>\n      <g id=\"bEyeL\" data-z=\"head\">\n        <g id=\"bOpenL\"><g id=\"bPupL\"><ellipse cx=\"118\" cy=\"152\" rx=\"12\" ry=\"14\" fill=\"#2a1a2e\"/><circle cx=\"114\" cy=\"147\" r=\"4.6\" fill=\"#fff\"/><circle cx=\"122\" cy=\"157\" r=\"2\" fill=\"#fff\" opacity=\".85\"/></g></g>\n        <path class=\"b-hap\" d=\"M106 156 Q118 141 130 156\" stroke=\"#2a1a2e\" stroke-width=\"4.5\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n        <path class=\"b-diz\" d=\"M118 152 m-9 0 a9 9 0 1 1 9 9 a6 6 0 1 1 -6 -6 a3 3 0 1 1 3 3\" stroke=\"#2a1a2e\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n      </g>\n      <g id=\"bEyeR\" data-z=\"head\">\n        <g id=\"bOpenR\"><g id=\"bPupR\"><ellipse cx=\"182\" cy=\"152\" rx=\"12\" ry=\"14\" fill=\"#2a1a2e\"/><circle cx=\"178\" cy=\"147\" r=\"4.6\" fill=\"#fff\"/><circle cx=\"186\" cy=\"157\" r=\"2\" fill=\"#fff\" opacity=\".85\"/></g></g>\n        <path class=\"b-hap\" d=\"M170 156 Q182 141 194 156\" stroke=\"#2a1a2e\" stroke-width=\"4.5\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n        <path class=\"b-diz\" d=\"M182 152 m-9 0 a9 9 0 1 1 9 9 a6 6 0 1 1 -6 -6 a3 3 0 1 1 3 3\" stroke=\"#2a1a2e\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n      </g>\n      <g stroke=\"#e2b8c8\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\".8\">\n        <path d=\"M126 176 L96 170 M126 180 L94 182 M126 184 L98 192 M174 176 L204 170 M174 180 L206 182 M174 184 L202 192\"/>\n      </g>\n      <g id=\"bNose\" data-z=\"nose\">\n        <path d=\"M142 166 Q150 160 158 166 Q156 173 150 175 Q144 173 142 166Z\" fill=\"#ff9cb6\"/>\n        <ellipse cx=\"147\" cy=\"165\" rx=\"2.6\" ry=\"1.5\" fill=\"#fff\" opacity=\".7\"/>\n      </g>\n      <g id=\"bMouthC\" data-z=\"nose\"><path d=\"M150 175 L150 182 M139 182 Q144.5 189 150 182 Q155.5 189 161 182\" stroke=\"#c46b88\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\"/></g>\n      <g id=\"bMouthO\" opacity=\"0\">\n        <path d=\"M150 175 L150 180\" stroke=\"#c46b88\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n        <ellipse cx=\"150\" cy=\"188\" rx=\"9\" ry=\"8\" fill=\"#d9567d\"/><ellipse cx=\"150\" cy=\"192\" rx=\"5.5\" ry=\"3.2\" fill=\"#ff9cb6\"/>\n        <rect x=\"145.5\" y=\"180\" width=\"9\" height=\"6.5\" rx=\"1.6\" fill=\"#fff\"/><path d=\"M150 180.5 v5.5\" stroke=\"#f0d8e0\" stroke-width=\"1\"/>\n      </g>\n      <g id=\"bCarrot\" opacity=\"0\">\n        <g id=\"bCarrotBody\">\n          <path d=\"M150 190 Q175 178 202 181 Q210 190 202 199 Q175 202 150 190Z\" fill=\"url(#bCarrotG)\"/>\n          <path d=\"M165 186 l3 6 M178 183 l3 7 M190 183 l2 8\" stroke=\"#e2560f\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\".7\"/>\n        </g>\n        <path d=\"M203 188 q14 -16 26 -10 q-12 2 -20 13 z M204 192 q18 -4 26 6 q-14 -2 -24 -1 z M203 186 q4 -18 16 -20 q-6 8 -10 21 z\" fill=\"#5fbf5a\"/>\n      </g>\n    </g>\n  </g>\n</svg>";
+let BUN=null;
+function mountBunny(){
+  const slot=$('#bunnySlot'); if(!slot||!slot.parentNode) return;
+  if(!BUN) BUN=makeBunny(); if(!BUN) return;
+  slot.parentNode.replaceChild(BUN.el,slot); BUN.refresh();
+}
+function makeBunny(){
+  const wrap=document.createElement('div');
+  wrap.innerHTML='<div class="card bunny" id="bunnyCard"><h3 id="bTitle"></h3><p class="muted">Тицяй у вушка, носик, пузико, щічки, лапки чи хвостик. Затисни або погладь — і він замуркоче))</p><div class="bstage"><div class="bbub" id="bBub" aria-live="polite"></div>'+BUN_SVG+'</div><div class="row2" style="margin-top:14px"><button class="btn ghost" id="bFeedBtn" type="button">🥕 Морквинка</button><button class="btn ghost" id="bHugBtn" type="button">🤗 Обійняти</button></div><p class="bcount" id="bCount"></p></div>';
+  const el=wrap.firstElementChild||wrap.firstChild; if(!el||!el.querySelector) return null;
+  const G=id=>el.querySelector('#'+id);
+  const svg=G('bunny'); if(!svg) return null;
+  const all=G('bAll'), head=G('bHead'), earL=G('bEarL'), earR=G('bEarR'), nose=G('bNose'), tail=G('bTail'), flower=G('bFlower');
+  const openL=G('bOpenL'), openR=G('bOpenR'), pupL=G('bPupL'), pupR=G('bPupR'), shadow=G('bShadow');
+  const footL=G('bFootL'), footR=G('bFootR'), mouthO=G('bMouthO'), mouthC=G('bMouthC'), carrot=G('bCarrot'), carrotBody=G('bCarrotBody');
+  const qa=s=>Array.prototype.slice.call(svg.querySelectorAll?svg.querySelectorAll(s):[]);
+  const blush=qa('.b-blush'), haps=qa('.b-hap'), dizs=qa('.b-diz');
+  const bubble=G('bBub'), countEl=G('bCount'), titleEl=G('bTitle');
+  const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[(Math.random()*a.length)|0];
+  const A=(e,kf,opt)=>{ try{ return e&&e.animate?e.animate(kf,opt):null; }catch(_){ return null; } };
+  const op=(els,v)=>{ (Array.isArray(els)?els:[els]).forEach(x=>{ if(x&&x.style) x.style.opacity=v; }); };
+  const N=s=>String(s).replace(/\{n\}/g,DB.settings.call||'').replace(/\{p\}/g,DB.settings.partner||'');
+
+  /* ---------- лічильник ---------- */
+  let pokes=0, carrots=0;
+  try{ const c=JSON.parse(localStorage.getItem('fialka_bunny')||'{}'); pokes=+c.p||0; carrots=+c.c||0; }catch(_){}
+  const saveC=()=>{ try{ localStorage.setItem('fialka_bunny',JSON.stringify({p:pokes,c:carrots})); }catch(_){} };
+  function refresh(){
+    if(titleEl) titleEl.textContent='Зайчик для '+gen(DB.settings.name||'тебе');
+    if(countEl) countEl.innerHTML= pokes||carrots ? 'Тиць-лічильник: <b>'+pokes+'</b>'+(carrots?' · морквинок: <b>'+carrots+'</b>':'') : 'Зайчик чекає на перший тиць))';
+  }
+
+  /* ---------- звуки (синтезуються в телефоні, без файлів) ---------- */
+  let AC=null, OUT=null, NB=null;
+  function au(){
+    try{
+      if(!AC){
+        const C=window.AudioContext||window.webkitAudioContext; if(!C) return null;
+        AC=new C();
+        const comp=AC.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=3;
+        OUT=AC.createGain(); OUT.gain.value=.8;
+        const dl=AC.createDelay(1); dl.delayTime.value=.11;
+        const fb=AC.createGain(); fb.gain.value=.2;
+        const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3200;
+        const wet=AC.createGain(); wet.gain.value=.32;
+        OUT.connect(comp); OUT.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(comp); comp.connect(AC.destination);
+      }
+      if(AC.state==='suspended' && AC.resume){ const pr=AC.resume(); if(pr&&pr.catch) pr.catch(()=>{}); }
+      try{ if(navigator.audioSession && navigator.audioSession.type!=='playback') navigator.audioSession.type='playback'; }catch(_){}
+      return AC;
+    }catch(_){ return null; }
+  }
+  function voice(pts,vol,o){
+    const ac=au(); if(!ac) return; o=o||{};
+    const t0=ac.currentTime+(o.delay||0), dur=pts[pts.length-1][0];
+    const a=ac.createOscillator(), b=ac.createOscillator(), g=ac.createGain(), g2=ac.createGain(), f=ac.createBiquadFilter();
+    a.type=o.type||'triangle'; b.type='sine';
+    pts.forEach((pt,i)=>{ if(i===0){ a.frequency.setValueAtTime(pt[1],t0); b.frequency.setValueAtTime(pt[1]*2,t0); } else { a.frequency.exponentialRampToValueAtTime(pt[1],t0+pt[0]); b.frequency.exponentialRampToValueAtTime(pt[1]*2,t0+pt[0]); } });
+    const l=ac.createOscillator(), lg=ac.createGain(); l.frequency.value=o.vib||16; lg.gain.value=o.vibD||18; l.connect(lg); lg.connect(a.frequency);
+    f.type='lowpass'; f.frequency.value=o.lp||4200; f.Q.value=1.2; g2.gain.value=.22;
+    a.connect(f); b.connect(g2); g2.connect(f); f.connect(g); g.connect(OUT);
+    const at=o.att||.012;
+    g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(vol,t0+at);
+    g.gain.setValueAtTime(vol,t0+Math.max(at,dur-.05)); g.gain.exponentialRampToValueAtTime(.0001,t0+dur+.06);
+    [a,b,l].forEach(x=>{ x.start(t0); x.stop(t0+dur+.12); });
+  }
+  function tone(f0,f1,dur,vol,type,delay,vib){
+    const ac=au(); if(!ac) return;
+    const t0=ac.currentTime+(delay||0), o=ac.createOscillator(), g=ac.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(f0,t0); if(f1!==f0) o.frequency.exponentialRampToValueAtTime(f1,t0+dur);
+    g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(vol,t0+.008); g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+    o.connect(g); g.connect(OUT);
+    if(vib){ const l=ac.createOscillator(), lg=ac.createGain(); l.frequency.value=vib[0]; lg.gain.value=vib[1]; l.connect(lg); lg.connect(o.frequency); l.start(t0); l.stop(t0+dur+.05); }
+    o.start(t0); o.stop(t0+dur+.05);
+  }
+  function noise(dur,vol,type,freq,q,delay){
+    const ac=au(); if(!ac) return;
+    if(!NB){ const n=(ac.sampleRate*.5)|0; NB=ac.createBuffer(1,n,ac.sampleRate); const d=NB.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; }
+    const t0=ac.currentTime+(delay||0), s=ac.createBufferSource(), f=ac.createBiquadFilter(), g=ac.createGain();
+    s.buffer=NB; f.type=type||'bandpass'; f.frequency.value=freq||2000; f.Q.value=q||1;
+    g.gain.setValueAtTime(vol,t0); g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+    s.connect(f); f.connect(g); g.connect(OUT); s.start(t0); s.stop(t0+dur+.02);
+  }
+  const SND={
+    squeak(){ const k=rnd(.88,1.18); voice([[0,850*k],[.05,1700*k],[.15,1250*k]],.32); },
+    pipi(){ voice([[0,1000],[.04,1600],[.1,1300]],.28); voice([[0,1100],[.04,1800],[.12,1400]],.28,{delay:.14}); },
+    boing(){ tone(540,170,.5,.32,'sine',0,[11,55]); },
+    giggle(){ for(let i=0;i<5;i++) voice([[0,1150+i*70],[.035,1650+i*90],[.075,1250+i*40]],.27-i*.035,{delay:i*.105,vib:22,vibD:30}); },
+    kiss(){ noise(.035,.5,'bandpass',2600,2); tone(700,1500,.07,.25,'sine',.01); },
+    sneeze(){ voice([[0,650],[.32,1150]],.2,{att:.08,vib:7,vibD:12}); noise(.16,.55,'highpass',2600,.7,.36); voice([[0,1500],[.05,1900],[.1,1600]],.25,{delay:.37}); },
+    crunch(){ for(let k=0;k<3;k++) noise(.05,.5,'bandpass',1500+Math.random()*1500,1.6,k*.05); },
+    thump(d){ tone(110,45,.18,.6,'sine',d||0); noise(.06,.3,'lowpass',600,.7,d||0); },
+    puff(){ noise(.18,.22,'lowpass',900,.7); },
+    trill(){ [1046.5,1318.5,1568,2093,2637].forEach((f,i)=>tone(f,f*1.001,.55,.15,'sine',i*.07)); },
+    sparkle(){ [2093,2637,3136,3951].forEach((f,i)=>tone(f,f,.35,.09,'sine',i*.05)); },
+    dizzy(){ voice([[0,900],[.25,600]],.24,{vib:9,vibD:40}); voice([[0,800],[.3,500]],.22,{delay:.3,vib:9,vibD:40}); },
+    yum(){ voice([[0,700],[.08,950],[.18,800]],.22); voice([[0,750],[.08,1000],[.2,850]],.22,{delay:.22}); },
+    mm(){ voice([[0,520],[.22,660],[.4,560]],.12,{type:'sine',att:.06,vib:6,vibD:8}); }
+  };
+  let purr=null;
+  function startPurr(){
+    const ac=au(); if(!ac||purr) return;
+    const t=ac.currentTime, o=ac.createOscillator(), f=ac.createBiquadFilter(), am=ac.createGain(), g=ac.createGain(), l=ac.createOscillator(), lg=ac.createGain();
+    o.type='sawtooth'; o.frequency.value=118; f.type='lowpass'; f.frequency.value=420; f.Q.value=3;
+    am.gain.value=.5; l.frequency.value=23; lg.gain.value=.5; l.connect(lg); lg.connect(am.gain);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.09,t+.3);
+    o.connect(f); f.connect(am); am.connect(g); g.connect(OUT); o.start(t); l.start(t);
+    purr={o,l,g};
+  }
+  function stopPurr(){
+    if(!purr||!AC) return; const t=AC.currentTime, pp=purr; purr=null;
+    try{ pp.g.gain.cancelScheduledValues(t); pp.g.gain.setValueAtTime(Math.max(.0001,pp.g.gain.value),t); pp.g.gain.exponentialRampToValueAtTime(.0001,t+.35); pp.o.stop(t+.4); pp.l.stop(t+.4); }catch(_){}
+  }
+
+  /* ---------- сердечка ---------- */
+  const HEART=c=>'url("data:image/svg+xml;utf8,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 20.3s-7.3-4.5-9.4-9.1C1.1 7.9 3.2 4.4 6.7 4.4c2 0 3.5 1.1 4.6 2.7 1.1-1.6 2.6-2.7 4.6-2.7 3.5 0 5.6 3.5 4.1 6.8-2.1 4.6-8 9.1-8 9.1z' fill='"+c+"'/></svg>")+'")';
+  const HCOL=['#ff7a9c','#ff9db8','#e2557d','#b9a3f5','#f6b3c8','#9b84f2'].map(HEART);
+  function hearts(x,y,n,pw){
+    const layer=$('#burst'); if(!layer||!layer.appendChild) return;
+    if(REDUCED_M) n=Math.min(n,3);
+    if((layer.childElementCount||0)>140) return;
+    for(let i=0;i<n;i++){
+      const e=document.createElement('i'); e.style.backgroundImage=pick(HCOL);
+      const sz=11+Math.random()*16; e.style.width=e.style.height=sz+'px'; e.style.marginLeft=e.style.marginTop=(-sz/2)+'px';
+      e.style.left=x+'px'; e.style.top=y+'px'; layer.appendChild(e);
+      const a=-Math.PI/2+(Math.random()-.5)*2.3, d=(45+Math.random()*90)*(pw||1), dx=Math.cos(a)*d, dy=Math.sin(a)*d;
+      const an=A(e,[{transform:'translate(0,0) scale(.3)',opacity:0},{transform:'translate('+(dx*.5)+'px,'+(dy*.5)+'px) scale(1.1)',opacity:1,offset:.3},{transform:'translate('+dx+'px,'+(dy-40)+'px) scale(.7)',opacity:0}],{duration:1100+Math.random()*600,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+      if(an) an.onfinish=()=>{ if(e.remove) e.remove(); }; else setTimeout(()=>{ if(e.remove) e.remove(); },1600);
+    }
+  }
+  function svgXY(x,y){ const r=svg.getBoundingClientRect(); return [r.left+x/300*r.width, r.top+y/340*r.height]; }
+
+  /* ---------- репліки ---------- */
+  const T={
+    poke:['Тиць!))','Хі-хі 😊','Ще-ще!','{n}, привіт 🥰','Я тебе люблю ❤️','Ой, ти мене тицьнула))','Пі-пі!','Тицяй ще, мені подобається))','Ти найміліша 🥰','{p} просив передати: ти найкраща ❤️','Я твій зайчик назавжди 🥰','Ще разок? 😊'],
+    ear:['Мої вушка! 🥰','Вушко-вушко))','Хі-хі, вушка лоскотні))','Чую тебе, {n} ❤️'],
+    nose:['Апчхі! 😊','Апчхі! Носик чухається))','Будь здорова мені))'],
+    belly:['Хі-хі-хі, лоскотно!))','Пузико! 😊','Ай-ай, лоскотно 🥰'],
+    tail:['Гоп!))','Хвостик! Жартую, чіпай 🥰','Стриб-стриб!'],
+    cheek:['Цьом ❤️','Щічки червоніють 🥰','Ой, я засоромився))'],
+    feet:['Тук-тук!))','Лапками тупотю 😊','Тупотю від радості))'],
+    flower:['Це лісова фіалка — для тебе 🥰','Фіалочка для моєї {n} ❤️'],
+    pet:['Мур-мур... ще 🥰','Ммм, як приємно))','Не зупиняйся 😊','Я зараз розтану ❤️'],
+    petEnd:['Дякую, {n} ❤️','Ще погладиш? 🥰','Це було найкраще))'],
+    eat:['Ням-ням! Дякую 🥰','Смачнюча морквинка))','Хрум-хрум ❤️','Ще одну? 😊'],
+    hug:['Обіймашки! 🥰','Міцно-міцно ❤️','Я тебе теж обіймаю))'],
+    idle:['Тицьни мене))','Пс-пс, я тут 🥰','Погладь мене, будь ласка))','{n}, а я морквинку хочу 😊'],
+    dizzy:['Ой-ой, голова паморочиться)) 😊','Ой, не так швидко)) 🥰']
+  };
+  const PH={
+    period:['Я теплий, як грілочка — притулися до мене 🥰','Бережи себе, {n}, я поруч ❤️','Обійми мене — і животик менше болітиме))'],
+    pms:['Тримай морквинку — від неї настрій кращає 🥕','Ти все одно найкраща, навіть коли сердишся))'],
+    ovulation:['Ти сьогодні сяєш ✨','Яка ж ти гарна сьогодні 🥰'],
+    fertile:['Ти сьогодні сяєш ✨','Яка ж ти гарна сьогодні 🥰'],
+    late:['Не хвилюйся, я поруч ❤️','Все буде добре, {n} 🥰'],
+    follicular:['Гарного дня, {n} 😊','Ти сьогодні повна енергії — я теж!))'],
+    luteal:['Обійми мене, будь ласка 🥰','Можна трішки солоденького, я дозволяю))']
+  };
+  const phaseNow=()=>{ try{ return compute().tipKey||'none'; }catch(_){ return 'none'; } };
+  const MILE={10:'10 тиців! Зайчик уже закохався 🥰',25:'25! Ти найкраща тицяльниця на світі))',50:'50 тиців — тримай медаль за милоту ❤️',100:'100!!! Тепер зайчик офіційно твій назавжди 🥰',200:'200 тиців! Ти мій улюблений людик ❤️',300:'300! Зайчик пишається тобою))',500:'500!!! Абсолютна чемпіонка тиців 🥰',777:'777 — щасливе число, як і ти ❤️',1000:'1000 тиців! Ти — легенда)) {p} тебе кохає ❤️'};
+  let sayT=null, lastSay=0;
+  function say(txt,ms){ if(!bubble) return; bubble.textContent=N(txt); if(bubble.classList){ bubble.classList.remove('on'); void bubble.offsetWidth; bubble.classList.add('on'); } clearTimeout(sayT); sayT=setTimeout(()=>{ if(bubble.classList) bubble.classList.remove('on'); },ms||1800); }
+  function maybeSay(list,pr){ const now=performance.now(); if(now-lastSay<650 && Math.random()>(pr||.35)) return; lastSay=now; say(pick(list)); }
+
+  /* ---------- очі, ротик, щічки ---------- */
+  let eyeMode='open', eyeT=null;
+  function eyes(m,ms){ eyeMode=m; op([openL,openR],m==='open'?1:0); op(haps,m==='happy'?1:0); op(dizs,m==='dizzy'?1:0); clearTimeout(eyeT); if(ms) eyeT=setTimeout(()=>{ if(!petting) eyes('open'); },ms); }
+  function mouth(open,ms){ op(mouthO,open?1:0); op(mouthC,open?0:1); if(ms) setTimeout(()=>{ if(!eating) mouth(false); },ms); }
+  function blushTo(v,ms){ blush.forEach(b=>{ if(b&&b.style) b.style.opacity=v; }); if(ms) setTimeout(()=>{ if(!petting) blush.forEach(b=>{ if(b&&b.style) b.style.opacity=''; }); },ms); }
+  let lookRaf=0, lookE=null;
+  function look(e){ lookE=e; if(lookRaf) return; lookRaf=requestAnimationFrame(()=>{ lookRaf=0; if(!lookE||eyeMode!=='open'||!svg.isConnected) return;
+    const r=svg.getBoundingClientRect(); if(!r.width) return;
+    const x=(lookE.clientX-r.left)/r.width*300, y=(lookE.clientY-r.top)/r.height*340;
+    [[pupL,118],[pupR,182]].forEach(([e2,cx])=>{ const dx=x-cx, dy=y-152, d=Math.hypot(dx,dy)||1, k=Math.min(4.5,d/30); if(e2&&e2.setAttribute) e2.setAttribute('transform','translate('+(dx/d*k).toFixed(2)+' '+(dy/d*k).toFixed(2)+')'); }); }); }
+  window.addEventListener('pointermove',look,{passive:true});
+
+  /* ---------- анімації ---------- */
+  function squash(k){ k=k||1; A(all,[{transform:'scale(1,1)'},{transform:'scale('+(1+.1*k)+','+(1-.14*k)+')',offset:.25},{transform:'scale('+(1-.06*k)+','+(1+.08*k)+')',offset:.55},{transform:'scale(1.02,.98)',offset:.8},{transform:'scale(1,1)'}],{duration:520,easing:'ease-out'}); }
+  function earFlop(e2,sgn){ A(e2,[{transform:'rotate(0deg)'},{transform:'rotate('+(-38*sgn)+'deg)',offset:.3},{transform:'rotate('+(16*sgn)+'deg)',offset:.6},{transform:'rotate('+(-6*sgn)+'deg)',offset:.82},{transform:'rotate(0deg)'}],{duration:820,easing:'ease-out'}); }
+  function hop(){
+    A(all,[{transform:'translateY(0) scale(1,1)'},{transform:'translateY(0) scale(1.08,.88)',offset:.15},{transform:'translateY(-48px) scale(.94,1.08)',offset:.45},{transform:'translateY(0) scale(1.1,.88)',offset:.78},{transform:'translateY(0) scale(1,1)'}],{duration:720,easing:'ease-in-out'});
+    A(shadow,[{transform:'scale(1)'},{transform:'scale(.6)',offset:.45},{transform:'scale(1.05)',offset:.78},{transform:'scale(1)'}],{duration:720});
+    A(earL,[{transform:'rotate(0)'},{transform:'rotate(12deg)',offset:.45},{transform:'rotate(-14deg)',offset:.8},{transform:'rotate(0)'}],{duration:760});
+    A(earR,[{transform:'rotate(0)'},{transform:'rotate(-12deg)',offset:.45},{transform:'rotate(14deg)',offset:.8},{transform:'rotate(0)'}],{duration:760});
+    SND.boing(); setTimeout(SND.puff,560);
+  }
+
+  /* ---------- тиць ---------- */
+  let rapid=[], dizzy=false, lastAct=performance.now();
+  function poke(z,e){
+    pokes++; saveC(); refresh(); haptic(); lastAct=performance.now();
+    const now=performance.now(); rapid=rapid.filter(t=>now-t<3500); rapid.push(now);
+    const xy=e&&e.clientX!=null?[e.clientX,e.clientY]:svgXY(150,150);
+    if(rapid.length>=10 && !dizzy){ rapid=[]; doDizzy(); milestone(); return; }
+    if(dizzy){ squash(.6); SND.squeak(); return; }
+    switch(z){
+      case 'ear-l': case 'ear-r': earFlop(z==='ear-l'?earL:earR, z==='ear-l'?1:-1); squash(.5); SND.boing(); setTimeout(SND.squeak,120); eyes('happy',650); hearts(xy[0],xy[1],8); maybeSay(T.ear); break;
+      case 'nose':
+        eyes('happy'); A(head,[{transform:'rotate(0) translateY(0)'},{transform:'rotate(-3deg) translateY(-5px)',offset:.55},{transform:'rotate(4deg) translateY(5px)',offset:.7},{transform:'rotate(-1deg) translateY(0)',offset:.85},{transform:'none'}],{duration:760});
+        A(nose,[{transform:'scale(1)'},{transform:'scale(1.25,.8)',offset:.2},{transform:'scale(.9,1.15)',offset:.4},{transform:'scale(1.3)',offset:.55},{transform:'scale(1)'}],{duration:700});
+        SND.sneeze(); setTimeout(()=>{ eyes('open'); mouth(true,260); const q=svgXY(150,172); hearts(q[0],q[1],14,.9); say(pick(T.nose)); },390); break;
+      case 'belly':
+        eyes('happy',900); mouth(true,800);
+        A(all,[{transform:'rotate(0)'},{transform:'rotate(-5deg)',offset:.15},{transform:'rotate(5deg)',offset:.35},{transform:'rotate(-4deg)',offset:.55},{transform:'rotate(3deg)',offset:.75},{transform:'rotate(0)'}],{duration:820});
+        SND.giggle(); hearts(xy[0],xy[1],12); maybeSay(T.belly,.6); break;
+      case 'tail': hop(); A(tail,[{transform:'rotate(0)'},{transform:'rotate(18deg)'},{transform:'rotate(-14deg)'},{transform:'rotate(8deg)'},{transform:'rotate(0)'}],{duration:600}); eyes('happy',800); hearts(xy[0],xy[1],10); maybeSay(T.tail,.6); break;
+      case 'cheek': squash(.5); blushTo(1,1200); eyes('happy',900); SND.kiss(); setTimeout(SND.squeak,140); hearts(xy[0],xy[1],14,.8); maybeSay(T.cheek,.6); break;
+      case 'feet': {
+        const f=xy[0]<svgXY(150,0)[0]?footL:footR;
+        A(f,[{transform:'translateY(0)'},{transform:'translateY(-9px)'},{transform:'translateY(0)'},{transform:'translateY(-7px)'},{transform:'translateY(0)'}],{duration:420});
+        squash(.4); SND.thump(0); SND.thump(.2); eyes('happy',600); hearts(xy[0],xy[1],6,.6); maybeSay(T.feet,.5); break; }
+      case 'flower':
+        A(flower,[{transform:'rotate(0) scale(1)'},{transform:'rotate(200deg) scale(1.35)',offset:.5},{transform:'rotate(360deg) scale(1)'}],{duration:900,easing:'cubic-bezier(.3,.7,.3,1)'});
+        SND.sparkle(); eyes('happy',800); try{ bloom(xy[0],xy[1],7); }catch(_){} hearts(xy[0],xy[1],6,.6); say(pick(T.flower)); break;
+      default:
+        squash(); A(head,[{transform:'rotate(0)'},{transform:'rotate('+(Math.random()<.5?-6:6)+'deg)',offset:.35},{transform:'rotate(0)'}],{duration:500,easing:'ease-out'});
+        (Math.random()<.3?SND.pipi:SND.squeak)(); eyes('happy',600); hearts(xy[0],xy[1],10);
+        if(Math.random()<.25){ const ph=PH[phaseNow()]; if(ph){ say(pick(ph),2200); lastSay=performance.now(); break; } }
+        maybeSay(T.poke);
+    }
+    milestone();
+  }
+  function milestone(){
+    const m=MILE[pokes]; if(!m) return;
+    setTimeout(()=>{ say(m,3200); SND.trill(); const q=svgXY(150,120); try{ bloom(q[0],q[1],20); }catch(_){} hearts(q[0],q[1],26,1.3); hop(); },420);
+  }
+  function doDizzy(){
+    dizzy=true; eyes('dizzy'); SND.dizzy(); say(pick(T.dizzy),2000);
+    A(head,[{transform:'rotate(0)'},{transform:'rotate(-9deg)'},{transform:'rotate(8deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(5deg)'},{transform:'rotate(-3deg)'},{transform:'rotate(0)'}],{duration:1600,easing:'ease-in-out'});
+    A(all,[{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:1600});
+    setTimeout(()=>{ dizzy=false; eyes('open'); },1800);
+  }
+
+  /* ---------- погладити ---------- */
+  let petting=false, petIv=null, petAnims=[], mmIv=null;
+  function startPet(){
+    if(petting||eating) return; petting=true; lastAct=performance.now();
+    eyes('happy'); blushTo(1); startPurr(); say(pick(T.pet),2400); haptic();
+    petAnims.forEach(a=>{ try{ a.cancel(); }catch(_){} });
+    petAnims=[A(earL,[{transform:'rotate(0)'},{transform:'rotate(-16deg)'}],{duration:420,fill:'forwards',easing:'ease-out'}),
+              A(earR,[{transform:'rotate(0)'},{transform:'rotate(16deg)'}],{duration:420,fill:'forwards',easing:'ease-out'}),
+              A(head,[{transform:'rotate(0)'},{transform:'rotate(-4deg) translateY(2px)'}],{duration:500,fill:'forwards',easing:'ease-out'})].filter(Boolean);
+    clearInterval(petIv); petIv=setInterval(()=>{ if(!svg.isConnected){ stopPet(); return; } const q=svgXY(150+rnd(-50,50),80); hearts(q[0],q[1],3,.35); },230);
+    clearInterval(mmIv); mmIv=setInterval(()=>{ SND.mm(); },1100); SND.mm();
+  }
+  function stopPet(){
+    if(!petting) return; petting=false; clearInterval(petIv); clearInterval(mmIv); stopPurr();
+    petAnims.forEach(a=>{ try{ a.cancel(); }catch(_){} }); petAnims=[];
+    A(earL,[{transform:'rotate(-16deg)'},{transform:'rotate(4deg)'},{transform:'rotate(0)'}],{duration:500,easing:'ease-out'});
+    A(earR,[{transform:'rotate(16deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(0)'}],{duration:500,easing:'ease-out'});
+    A(head,[{transform:'rotate(-4deg) translateY(2px)'},{transform:'rotate(0)'}],{duration:400,easing:'ease-out'});
+    blush.forEach(b=>{ if(b&&b.style) b.style.opacity=''; });
+    setTimeout(()=>{ if(!petting) eyes('open'); },350);
+    say(pick(T.petEnd),2000); SND.pipi();
+    pokes++; saveC(); refresh(); milestone();
+  }
+
+  /* ---------- морквинка і обійми ---------- */
+  let eating=false;
+  function feed(){
+    if(eating) return; eating=true; au(); if(petting) stopPet(); lastAct=performance.now();
+    carrots++; saveC(); refresh();
+    op(carrot,1); if(carrotBody&&carrotBody.style) carrotBody.style.transform='';
+    A(carrot,[{transform:'translate(150px,130px) rotate(40deg) scale(.5)'},{transform:'translate(0px,0px) rotate(-6deg) scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+    eyes('open'); SND.pipi(); say('Морквинка!!! 🥰',1200);
+    let k=0;
+    const chew=()=>{
+      if(k>=5){ op(carrot,0); mouth(false); eating=false; eyes('happy',1000); hop(); SND.yum(); setTimeout(SND.trill,300); const q=svgXY(150,150); hearts(q[0],q[1],18,1); say(pick(T.eat),2200); return; }
+      k++; mouth(true); setTimeout(()=>mouth(false),120); SND.crunch(); haptic();
+      A(head,[{transform:'translateY(0)'},{transform:'translateY(3px) scale(1.01,.99)'},{transform:'translateY(0)'}],{duration:220});
+      blush.forEach(b=>A(b,[{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:220}));
+      if(carrotBody&&carrotBody.style) carrotBody.style.transform='scaleX('+(1-k*.19).toFixed(2)+')';
+      if(k%2){ const q=svgXY(156,190); hearts(q[0],q[1],3,.4); }
+      setTimeout(chew,260);
+    };
+    setTimeout(chew,640);
+  }
+  function hug(){
+    au(); if(petting) stopPet(); lastAct=performance.now(); haptic();
+    A(all,[{transform:'scale(1,1)'},{transform:'scale(1.1,1.1)',offset:.2},{transform:'scale(.9,1.05)',offset:.45},{transform:'scale(1.04,.97)',offset:.7},{transform:'scale(1,1)'}],{duration:900,easing:'ease-out'});
+    A(earL,[{transform:'rotate(0)'},{transform:'rotate(18deg)'},{transform:'rotate(0)'}],{duration:900});
+    A(earR,[{transform:'rotate(0)'},{transform:'rotate(-18deg)'},{transform:'rotate(0)'}],{duration:900});
+    eyes('happy',1400); blushTo(1,1500); SND.kiss(); setTimeout(SND.giggle,180);
+    const q=svgXY(150,170); hearts(q[0],q[1],26,1.2);
+    const ph=phaseNow(); say(ph==='period'?'Грію тебе, як грілочка 🥰':pick(T.hug),2200);
+    pokes++; saveC(); refresh(); milestone();
+  }
+  const fb=G('bFeedBtn'), hb=G('bHugBtn');
+  if(fb) fb.addEventListener('click',e=>{ e.stopPropagation(); feed(); });
+  if(hb) hb.addEventListener('click',e=>{ e.stopPropagation(); hug(); });
+
+  /* ---------- дотики ---------- */
+  let down=null, petTimer=null;
+  const zoneOf=t=>{ const z=t&&t.closest?t.closest('[data-z]'):null; return z?z.getAttribute('data-z'):'head'; };
+  svg.addEventListener('pointerdown',e=>{
+    au(); if(e.preventDefault) e.preventDefault();
+    down={x:e.clientX,y:e.clientY,z:zoneOf(e.target)};
+    try{ svg.setPointerCapture(e.pointerId); }catch(_){}
+    clearTimeout(petTimer); petTimer=setTimeout(()=>{ if(down) startPet(); },470);
+  });
+  svg.addEventListener('pointermove',e=>{ if(!down) return; if(!petting && Math.hypot(e.clientX-down.x,e.clientY-down.y)>22) startPet(); });
+  svg.addEventListener('pointerup',e=>{ clearTimeout(petTimer); if(!down) return; const z=down.z; down=null; if(petting) stopPet(); else poke(z,e); });
+  svg.addEventListener('pointercancel',()=>{ clearTimeout(petTimer); down=null; if(petting) stopPet(); });
+  svg.addEventListener('contextmenu',e=>{ if(e.preventDefault) e.preventDefault(); });
+
+  /* ---------- життя: кліпає, ворушить носиком і вушками ---------- */
+  let vis=true;
+  if('IntersectionObserver' in window){ try{ new IntersectionObserver(es=>es.forEach(en=>{ vis=en.isIntersecting; }),{threshold:.3}).observe(svg); }catch(_){} }
+  const alive=()=>vis && svg.isConnected!==false && TAB==='today' && !document.hidden;
+  function blink(){ if(alive() && eyeMode==='open' && !petting){ [openL,openR].forEach(x=>A(x,[{transform:'scaleY(1)'},{transform:'scaleY(.08)',offset:.45},{transform:'scaleY(1)'}],{duration:180})); if(Math.random()<.2) setTimeout(blink,260); } setTimeout(blink,rnd(2200,5200)); }
+  function twitch(){ if(alive() && !petting && !eating) A(nose,[{transform:'scale(1)'},{transform:'scale(1.08,.92) translateY(-1px)'},{transform:'scale(1)'},{transform:'scale(1.06,.94)'},{transform:'scale(1)'}],{duration:420}); setTimeout(twitch,rnd(1400,3200)); }
+  function earIdle(){ if(alive() && !petting && !eating && !dizzy){ const L=Math.random()<.5; A(L?earL:earR,[{transform:'rotate(0)'},{transform:'rotate('+(L?-9:9)+'deg)'},{transform:'rotate('+(L?3:-3)+'deg)'},{transform:'rotate(0)'}],{duration:520,easing:'ease-out'}); } setTimeout(earIdle,rnd(3500,8000)); }
+  function idleTalk(){ if(alive() && !petting && !eating && performance.now()-lastAct>15000){ const ph=PH[phaseNow()]; say(pick(ph&&Math.random()<.5?ph:T.idle),2600); lastAct=performance.now(); } setTimeout(idleTalk,5000); }
+  if(!REDUCED_M){ setTimeout(blink,1800); setTimeout(twitch,1200); setTimeout(earIdle,3000); }
+  setTimeout(idleTalk,9000);
+  refresh();
+  window.__bunnyF={poke,feed,hug,startPet,stopPet,count:()=>pokes,bubble:()=>bubble&&bubble.textContent};
+  return {el,refresh};
+}
 
 /* ===================== НЕБО ===================== */
 (function(){
