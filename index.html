@@ -1431,9 +1431,9 @@ function buildSnap(){
   const d={};
   for(let i=0;i<21;i++){ const k=key(addD(t,-i)), x=DB.days[k]; if(!x) continue; const o={};
     if(x.flow!=null) o.f=x.flow;
-    if(sh.mood!==false){ if(x.mood&&x.mood.length) o.m=x.mood; if(x.sym&&x.sym.length) o.y=x.sym; }
+    if(sh.mood!==false){ if(x.mood&&x.mood.length) o.m=x.mood; if(x.sym&&x.sym.length) o.y=x.sym; if(x.water) o.w=x.water; }
     if(Object.keys(o).length) d[k]=o; }
-  return {k:'live',v:1,at:Date.now(),n:S.name,pn:S.partner,s:{cycleLen:S.cycleLen,periodLen:S.periodLen,luteal:S.luteal,pmsLen:S.pmsLen,showFertile:S.showFertile},p:P,d};
+  return {k:'live',v:1,at:Date.now(),n:S.name,pn:S.partner,s:{cycleLen:S.cycleLen,periodLen:S.periodLen,luteal:S.luteal,pmsLen:S.pmsLen,showFertile:S.showFertile,waterGoal:S.waterGoal},p:P,d};
 }
 let pubT=null, pubBusy=false, pubAgain=false;
 function schedulePublish(ms){ clearTimeout(pubT); pubT=setTimeout(()=>{ publishNow().catch(()=>{}); }, ms==null?2500:ms); }
@@ -1483,7 +1483,7 @@ function mirrorDB(snap){
   const days={};
   if(snap){
     (snap.p||[]).forEach(r=>{ const s=parse(r[0]), e=parse(r[1]); if(!(e>=s)||diff(s,e)>20) return; for(let d=s; d<=e; d=addD(d,1)) days[key(d)]={flow:2}; if(r[2]) days[r[1]].pend=true; });
-    Object.keys(snap.d||{}).forEach(k=>{ const o=snap.d[k], x=days[k]||(days[k]={}); if(o.f!=null) x.flow=o.f; if(o.m) x.mood=o.m; if(o.y) x.sym=o.y; });
+    Object.keys(snap.d||{}).forEach(k=>{ const o=snap.d[k], x=days[k]||(days[k]={}); if(o.f!=null) x.flow=o.f; if(o.m) x.mood=o.m; if(o.y) x.sym=o.y; if(o.w!=null) x.water=o.w; });
   }
   return {v:1,settings:st,days};
 }
@@ -1601,6 +1601,11 @@ function viewPartnerToday(E){
   }
   const tg=[]; if(x.flow>=1) tg.push('Місячні: '+FLOW[x.flow][1].toLowerCase()); (x.mood||[]).forEach(m=>{ const z=MOOD.find(q=>q[0]===m); if(z) tg.push(z[1]+' '+z[2]); }); (x.sym||[]).forEach(s=>tg.push(lbl(SYM,s)));
   o+='<div class="card"><h3>'+ic('heart','fill')+'Як вона сьогодні</h3>'+(tg.length?'<div class="tags">'+tg.map(s=>'<span class="tag">'+esc(s)+'</span>').join('')+'</div>':'<p class="muted">Сьогодні вона ще нічого не відмітила</p>')+'</div>';
+  { const pw=x.water||0, pgoal=S.waterGoal||8;
+    o+='<div class="card"><h3>'+ic('glass')+'Скільки води вона випила <span class="muted" style="font-weight:500;margin-left:auto">'+pw+' з '+pgoal+' склянок</span></h3><div class="water">';
+    for(let i=0;i<Math.max(pgoal,pw);i++) o+='<span class="glass'+(i<pw?' on':'')+'" aria-hidden="true"></span>';
+    o+='</div>'+(pw?'':'<p class="muted" style="margin-top:8px">Сьогодні ще не відмічала</p>')+'</div>';
+  }
   const sp=SUPPORT[E.tipKey]||SUPPORT.none, n0=Math.floor(t.getTime()/MS);
   o+='<div class="card love"><h3>Як підтримати її сьогодні</h3><ul class="tips">'+[0,1,2].map(i=>sp[(i+n0)%sp.length]).filter((v,i,a)=>a.indexOf(v)===i).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>';
   if(S.showPhases) o+=phaseCard(E);
@@ -1617,6 +1622,7 @@ function openPartnerDay(k){
   if(sf && c.ov.has(k)) tg.push('Овуляція (орієнтовно)'); else if(sf && c.fert.has(k)) tg.push('Фертильний день');
   if(x.pend) tg.push('Останній день місячних');
   (x.mood||[]).forEach(m=>{ const z=MOOD.find(q=>q[0]===m); if(z) tg.push(z[1]+' '+z[2]); }); (x.sym||[]).forEach(s=>tg.push(lbl(SYM,s)));
+  if(x.water) tg.push('Вода: '+x.water+' з '+(DB.settings.waterGoal||8)+' склянок');
   o+=tg.length?'<div class="tags" style="margin-top:14px">'+tg.map(s=>'<span class="tag">'+esc(s)+'</span>').join('')+'</div>':'<p class="muted" style="margin-top:14px">У цей день немає записів</p>';
   if(ph&&PH_INFO[ph]) o+='<div class="card"><h3>'+PH_NAME[ph]+'</h3><p class="muted">'+PH_INFO[ph]+'</p></div>';
   o+='<button class="btn rose" data-act="close" style="margin-top:8px">Закрити</button>';
