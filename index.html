@@ -1431,7 +1431,8 @@ function buildSnap(){
   const d={};
   for(let i=0;i<21;i++){ const k=key(addD(t,-i)), x=DB.days[k]; if(!x) continue; const o={};
     if(x.flow!=null) o.f=x.flow;
-    if(sh.mood!==false){ if(x.mood&&x.mood.length) o.m=x.mood; if(x.sym&&x.sym.length) o.y=x.sym; if(x.water) o.w=x.water; }
+    if(sh.mood!==false){ if(x.mood&&x.mood.length) o.m=x.mood; if(x.sym&&x.sym.length) o.y=x.sym; }
+    if(x.water) o.w=x.water;
     if(Object.keys(o).length) d[k]=o; }
   return {k:'live',v:1,at:Date.now(),n:S.name,pn:S.partner,s:{cycleLen:S.cycleLen,periodLen:S.periodLen,luteal:S.luteal,pmsLen:S.pmsLen,showFertile:S.showFertile,waterGoal:S.waterGoal},p:P,d};
 }
