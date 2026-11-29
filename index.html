@@ -379,6 +379,43 @@ details.ph summary::-webkit-details-marker{display:none}
 .bbub.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
 .bcount{font-size:13px;color:var(--mute);margin-top:12px!important;min-height:1.3em}
 .bcount b{color:var(--rose);font-weight:700}
+.bstats{margin-top:14px;text-align:left}
+.bstat{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink2);font-weight:600;margin:7px 0}
+.bstat .lbl{min-width:98px;flex:none;text-align:left}
+.bstat .trk{flex:1;height:9px;border-radius:5px;background:var(--card2);overflow:hidden}
+.bstat .trk i{display:block;height:100%;width:0%;border-radius:5px;background:var(--vio2);transition:width .5s ease}
+.bstat .trk i.hi{background:var(--rose)}
+.b-sleep{transition:opacity .12s}
+#bunny.sleeping #bBody{animation-duration:5.4s}
+#bunny.sleeping #bAll{filter:saturate(.92)}
+.bwake{width:100%;margin-top:12px;display:none}
+.zzz{position:fixed;pointer-events:none;font:800 20px var(--sans);color:var(--vio);text-shadow:0 2px 6px rgba(70,30,90,.18);z-index:35}
+/* ---------- мишка і сирок ---------- */
+.mouse{text-align:center}
+.mouse h3{justify-content:center}
+.mstage{position:relative;height:158px;margin:12px 0 4px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,var(--card2),transparent 74%);isolation:isolate}
+.mfloor{position:absolute;left:16px;right:16px;bottom:21px;height:2px;background:var(--line);opacity:.8}
+.mhole{position:absolute;left:18px;bottom:8px;width:34px;height:15px;background:radial-gradient(ellipse at 50% 30%,rgba(60,42,34,.55),rgba(60,42,34,0) 75%);border-radius:50%;filter:blur(.3px)}
+.mmouse{position:absolute;bottom:17px;left:10%;width:74px;height:52px;transition:none;filter:drop-shadow(0 4px 3px rgba(40,24,18,.22));will-change:left}
+/* віддзеркалюємо ТІЛЬКИ малюнок мишки, а не весь блок — тоді текст у бульбашці завжди прямий */
+#mouseSvg{transform-origin:50% 50%}
+.mmouse.flip #mouseSvg{transform:scaleX(-1)}
+.mmouse.roam{position:relative;left:0;bottom:auto;will-change:auto}
+#mouseSvg,#mCheeseSvg{display:block;width:100%;height:100%;overflow:visible}
+/* шар поверх усього екрана: сирок летить, мишка вибігає з країв */
+#mLayer{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;pointer-events:none;overflow:hidden}
+.mroam{position:absolute;left:0;top:0;width:74px;height:52px;will-change:transform;pointer-events:none}
+.mcheeseFly{position:absolute;left:0;top:0;width:46px;height:40px;margin:-20px 0 0 -23px;opacity:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 4px rgba(40,24,18,.25))}
+.mcIn{width:100%;height:100%;transform-origin:50% 60%}
+.mcheeseIdle{position:absolute;right:17%;bottom:19px;width:46px;height:40px;z-index:2;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 90%;filter:drop-shadow(0 3px 2px rgba(40,24,18,.2));animation:mcWig 3.4s ease-in-out infinite}
+.mcheeseIdle.held{animation:none;cursor:grabbing}
+@keyframes mcWig{0%,68%,100%{transform:rotate(0)}76%{transform:rotate(-8deg)}84%{transform:rotate(7deg)}92%{transform:rotate(-3deg)}}
+.mbub{position:absolute;left:50%;bottom:120%;z-index:3;width:max-content;max-width:210px;background:var(--card-solid);color:var(--ink);font:600 13.5px/1.3 var(--sans);padding:7px 12px;border-radius:14px;box-shadow:var(--shHi),0 0 0 1px var(--line);opacity:0;transform:translate(-50%,10px) scale(.6);transform-origin:50% 100%;pointer-events:none;transition:opacity .2s ease,transform .4s var(--spring)}
+.mbub.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.mbub.below{bottom:auto;top:120%;transform-origin:50% 0;transform:translate(-50%,-10px) scale(.6)}
+.mbub.below.on{transform:translate(-50%,0) scale(1)}
+.mcount{font-size:13px;color:var(--mute);margin-top:10px!important;min-height:1.3em}
+.mcount b{color:var(--vio);font-weight:700}
 #toast{position:fixed;left:50%;bottom:calc(98px + var(--safeB));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 .fade{animation:fd .35s ease-out}
@@ -617,7 +654,7 @@ const FLOWER='data:image/webp;base64,UklGRpAkAABXRUJQVlA4WAoAAAAQAAAA7wAA7wAAQUx
 
 /* ===================== ДАНІ ===================== */
 const KEY='fialka_v1';
-const DEF={v:1,settings:{name:'Віточка',call:'Віточка',partner:'Віктор',cycleLen:28,periodLen:5,luteal:14,remind:2,pill:false,pillTime:'21:00',theme:'auto',love:true,waterGoal:8,showFertile:true,showPhases:true,showHorm:true,showBunny:true,pmsLen:5,pin:null,onboarded:false},days:{}};
+const DEF={v:1,settings:{name:'Віточка',call:'Віточка',partner:'Віктор',cycleLen:28,periodLen:5,luteal:14,remind:2,pill:false,pillTime:'21:00',theme:'auto',love:true,waterGoal:8,showFertile:true,showPhases:true,showHorm:true,showBunny:true,showMouse:true,pmsLen:5,pin:null,onboarded:false},days:{}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function load(){
   try{ const raw=localStorage.getItem(KEY); if(raw){ const d=JSON.parse(raw); if(d&&d.v){ d.settings=Object.assign({},DEF.settings,d.settings||{}); if(d.settings.call==='Віточко') d.settings.call='Віточка'; d.days=d.days||{}; return d; } } }catch(e){}
@@ -653,7 +690,7 @@ const dn=n=>n+' '+plural(n,DN);
 
 /* ===================== ДОВІДНИКИ ===================== */
 const FLOW=[[0,'Немає'],[1,'Мажучі'],[2,'Слабкі'],[3,'Помірні'],[4,'Сильні']];
-const MOOD=[['happy','😊','Щаслива'],['calm','😌','Спокійна'],['energy','✨','Енергійна'],['love','🥰','Закохана'],['sens','🥺','Чутлива'],['sad','😢','Сумна'],['irrit','😤','Дратівлива'],['anx','😟','Тривожна'],['sleepy','😴','Сонна']];
+const MOOD=[['happy','😊','Щаслива'],['calm','😌','Спокійна'],['energy','✨','Енергійна'],['love','🥰','Закохана'],['sens','🥺','Чутлива'],['sad','😢','Сумна'],['irrit','😤','Дратівлива'],['anx','😟','Тривожна'],['sleepy','😴','Сонна'],['hurt','😔','Ображена'],['unloved','💔','Мене не люблять']];
 const SYM=[['cramps','Спазми'],['head','Головний біль'],['bloat','Здуття'],['acne','Висипання'],['breast','Чутливі груди'],['back','Біль у спині'],['tired','Втома'],['nausea','Нудота'],['sweet','Тяга до солодкого'],['appetite','Сильний апетит'],['insom','Безсоння'],['dizzy','Запаморочення'],['gut','Травлення'],['chills','Озноб'],['ok','Все добре']];
 const DIS=[['dry','Сухо'],['sticky','Липкі'],['creamy','Кремові'],['watery','Водянисті'],['egg','Як яєчний білок'],['unusual','Незвичні']];
 const SEX=[['none','Не було'],['prot','Захищений'],['unprot','Незахищений']];
@@ -908,6 +945,7 @@ function viewToday(E){
   if(S.showHorm) o+=hormCard(E);
   if(S.love){ o+='<div class="card love"><p>'+esc(seedPick(NOTES[E.tipKey]||NOTES.none))+'</p><div class="sig">'+ic('heart','fill')+' твій '+esc(S.partner)+'</div></div>'; }
   if(S.showBunny) o+='<div id="bunnySlot"></div>';
+  if(S.showMouse) o+='<div id="mouseSlot"></div>';
   // самопочуття
   const tg=[]; (x.mood||[]).forEach(m=>{ const z=MOOD.find(q=>q[0]===m); if(z) tg.push(z[1]+' '+z[2]); }); (x.sym||[]).forEach(s=>tg.push(lbl(SYM,s)));
   if(x.dis) tg.push('Виділення: '+lbl(DIS,x.dis).toLowerCase()); if(x.temp) tg.push(x.temp+' °C'); if(x.sleep) tg.push('Сон '+x.sleep+' год');
@@ -1193,7 +1231,7 @@ function viewSet(){
   o+='<div class="sec">ПРОФІЛЬ</div><div class="set">'+inpR('name','Ім’я')+inpR('call','Як до тебе звертатися')+inpR('partner','Від кого повідомлення')+togR('love','Повідомлення від '+esc(S.partner),'Щодня маленька записка на головному екрані')+'</div>';
   o+='<div class="sec">ЦИКЛ</div><div class="set">'+stepR('cycleLen','Тривалість циклу','Поки мало даних, прогноз спирається на це число',18,50)+stepR('periodLen','Тривалість місячних','',2,10)+stepR('luteal','Лютеїнова фаза','Від овуляції до місячних, зазвичай 14 днів',9,17)+togR('showFertile','Показувати фертильні дні','Овуляція, фертильне вікно і ймовірність завагітніти')+togR('showPhases','Показувати фази циклу','Кільце фаз і картка з датами на головному екрані')+togR('showHorm','Графік гормонів','Естроген, прогестерон, ЛГ і ФСГ протягом циклу')+stepR('pmsLen','ПМС','скільки днів перед місячними',3,7)+'</div>';
   o+='<div class="sec">НАГАДУВАННЯ</div><div class="set">'+stepR('remind','Нагадати про місячні за','днів до початку',0,7)+togR('pill','Нагадування про таблетку','')+(S.pill?inpR('pillTime','Час таблетки','time'):'')+stepR('waterGoal','Мета з води','склянок на день',4,14)+actR('ics','Додати нагадування в календар телефону','Прогноз місячних на рік'+(S.showFertile?', фертильні дні':'')+(S.pill?', щоденна таблетка':'')+' — з будильником')+actR('notif','Сповіщення Фіалки',NOTIF_TXT())+'</div>';
-  o+='<div class="sec">ВИГЛЯД</div><div class="set"><div class="row"><div><div class="t">Тема</div></div><div class="seg3">'+[['auto','Авто'],['light','Світла'],['dark','Темна']].map(a=>'<button class="'+(S.theme===a[0]?'on':'')+'" data-act="theme" data-v="'+a[0]+'">'+a[1]+'</button>').join('')+'</div></div>'+togR('showBunny','Зайчик','Миленький зайчик на головному екрані: тицяй, гладь, годуй морквинкою')+'</div>';
+  o+='<div class="sec">ВИГЛЯД</div><div class="set"><div class="row"><div><div class="t">Тема</div></div><div class="seg3">'+[['auto','Авто'],['light','Світла'],['dark','Темна']].map(a=>'<button class="'+(S.theme===a[0]?'on':'')+'" data-act="theme" data-v="'+a[0]+'">'+a[1]+'</button>').join('')+'</div></div>'+togR('showBunny','Зайчик','Миленький зайчик на головному екрані: тицяй, гладь, годуй морквинкою')+togR('showMouse','Мишка і сирок','Бери сирок пальцем і кидай куди завгодно — мишка вибіжить з краю екрана, з’їсть і попискає від подяки')+'</div>';
   o+=shareSection();
   o+='<div class="sec">ЗАХИСТ</div><div class="set">'+(S.pin?actR('pinset','Змінити код','')+actR('pinoff','Вимкнути код','',''):actR('pinset','Код-пароль','4 цифри при відкритті застосунку'))+'</div>';
   o+='<div class="sec">ДАНІ</div><div class="set">'+actR('export','Зберегти резервну копію','Файл з усіма записами — збережи у «Файли» або на диск')+actR('import','Відновити з копії','Вибрати файл резервної копії')+actR('wipe','Видалити всі дані','Цю дію не можна скасувати','danger')+'</div>';
@@ -1212,6 +1250,7 @@ function render(){
   v.innerHTML= TAB==='today'?viewToday(E): TAB==='cal'?viewCal(E): TAB==='stats'?viewStats(E): viewSet();
   if(TAB==='today') try{ bindHorm(); }catch(err){}
   if(TAB==='today') try{ mountBunny(); }catch(err){}
+  if(TAB==='today') try{ mountMouse(); }catch(err){}
   $$('.tab').forEach(b=>b.classList.toggle('on',b.getAttribute('data-tab')===TAB));
   if(ENTER){
     ENTER=false; clearTimeout(enterT);
@@ -1904,7 +1943,7 @@ if(window.matchMedia){ const mq=window.matchMedia('(prefers-color-scheme: dark)'
 /* ===================== ЗАЙЧИК ===================== */
 // Один зайчик на весь застосунок: при кожному оновленні екрана він переставляється
 // в нове місце, тож його стан, анімації і звуки не обриваються.
-const BUN_SVG="<svg id=\"bunny\" viewBox=\"0 0 300 340\" role=\"img\" aria-label=\"\u0417\u0430\u0439\u0447\u0438\u043a, \u044f\u043a\u043e\u0433\u043e \u043c\u043e\u0436\u043d\u0430 \u0442\u0438\u0446\u044f\u0442\u0438\">\n  <defs>\n    <radialGradient id=\"bFur\" cx=\"42%\" cy=\"34%\" r=\"72%\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".62\" stop-color=\"#fff3f7\"/><stop offset=\"1\" stop-color=\"#f3d9e3\"/></radialGradient>\n    <radialGradient id=\"bFur2\" cx=\"50%\" cy=\"30%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#f6e3ea\"/></radialGradient>\n    <linearGradient id=\"bEarIn\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffc6d6\"/><stop offset=\"1\" stop-color=\"#ff9fbb\"/></linearGradient>\n    <radialGradient id=\"bBlushG\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#ff7fa3\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#ff7fa3\" stop-opacity=\"0\"/></radialGradient>\n    <radialGradient id=\"bShadowG\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient>\n    <linearGradient id=\"bCarrotG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#ff9a3c\"/><stop offset=\"1\" stop-color=\"#ff6b1a\"/></linearGradient>\n  </defs>\n  <ellipse id=\"bShadow\" cx=\"150\" cy=\"327\" rx=\"88\" ry=\"11\" fill=\"url(#bShadowG)\"/>\n  <g id=\"bAll\">\n    <g id=\"bTail\" data-z=\"tail\">\n      <circle cx=\"226\" cy=\"284\" r=\"21\" fill=\"url(#bFur2)\"/>\n      <circle cx=\"238\" cy=\"276\" r=\"12\" fill=\"#fff\"/><circle cx=\"232\" cy=\"296\" r=\"11\" fill=\"#fdf1f5\"/><circle cx=\"216\" cy=\"272\" r=\"10\" fill=\"#fff\"/>\n    </g>\n    <g id=\"bBody\" data-z=\"belly\">\n      <ellipse cx=\"150\" cy=\"258\" rx=\"77\" ry=\"66\" fill=\"url(#bFur)\"/>\n      <ellipse cx=\"150\" cy=\"272\" rx=\"46\" ry=\"43\" fill=\"#fffafc\" opacity=\".9\" stroke=\"#f3dde6\" stroke-width=\"1.2\"/>\n    </g>\n    <g id=\"bFeet\" data-z=\"feet\">\n      <g id=\"bFootL\"><ellipse cx=\"108\" cy=\"317\" rx=\"32\" ry=\"15\" fill=\"url(#bFur2)\"/><ellipse cx=\"108\" cy=\"320\" rx=\"11\" ry=\"6\" fill=\"#ffb3c8\"/><circle cx=\"96\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"108\" cy=\"311\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"120\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/></g>\n      <g id=\"bFootR\"><ellipse cx=\"192\" cy=\"317\" rx=\"32\" ry=\"15\" fill=\"url(#bFur2)\"/><ellipse cx=\"192\" cy=\"320\" rx=\"11\" ry=\"6\" fill=\"#ffb3c8\"/><circle cx=\"180\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"192\" cy=\"311\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"204\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/></g>\n    </g>\n    <g id=\"bPaws\" data-z=\"belly\">\n      <ellipse cx=\"124\" cy=\"286\" rx=\"17\" ry=\"21\" fill=\"url(#bFur2)\" stroke=\"#efd2dd\" stroke-width=\"1.6\"/><ellipse cx=\"176\" cy=\"286\" rx=\"17\" ry=\"21\" fill=\"url(#bFur2)\" stroke=\"#efd2dd\" stroke-width=\"1.6\"/>\n      <path d=\"M118 302 v5 M124 303 v5 M130 302 v5 M170 302 v5 M176 303 v5 M182 302 v5\" stroke=\"#e8c3d1\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    </g>\n    <ellipse cx=\"150\" cy=\"218\" rx=\"62\" ry=\"14\" fill=\"#c97899\" opacity=\".14\"/>\n    <g id=\"bHead\">\n      <g id=\"bEarL\" data-z=\"ear-l\">\n        <ellipse cx=\"110\" cy=\"54\" rx=\"25\" ry=\"62\" transform=\"rotate(-9 110 100)\" fill=\"url(#bFur)\"/>\n        <ellipse cx=\"111\" cy=\"60\" rx=\"12.5\" ry=\"45\" transform=\"rotate(-9 110 100)\" fill=\"url(#bEarIn)\"/>\n      </g>\n      <g id=\"bEarR\" data-z=\"ear-r\">\n        <ellipse cx=\"190\" cy=\"54\" rx=\"25\" ry=\"62\" transform=\"rotate(16 190 100)\" fill=\"url(#bFur)\"/>\n        <ellipse cx=\"189\" cy=\"60\" rx=\"12.5\" ry=\"45\" transform=\"rotate(16 190 100)\" fill=\"url(#bEarIn)\"/>\n      </g>\n      <ellipse data-z=\"head\" cx=\"150\" cy=\"150\" rx=\"84\" ry=\"70\" fill=\"url(#bFur)\"/>\n      <path data-z=\"head\" d=\"M72 160 q-8 8 -4 16 q8 -2 10 -8 z M228 160 q8 8 4 16 q-8 -2 -10 -8 z\" fill=\"#fff6f9\"/>\n      <g id=\"bFlower\" data-z=\"flower\">\n        <g transform=\"translate(206 98)\">\n          <ellipse rx=\"7\" ry=\"10\" transform=\"rotate(-30) translate(0 -8)\" fill=\"#8f72e3\"/><ellipse rx=\"7\" ry=\"10\" transform=\"rotate(30) translate(0 -8)\" fill=\"#8f72e3\"/>\n          <ellipse rx=\"6\" ry=\"9\" transform=\"rotate(-105) translate(0 -8)\" fill=\"#a58cee\"/><ellipse rx=\"6\" ry=\"9\" transform=\"rotate(105) translate(0 -8)\" fill=\"#a58cee\"/>\n          <ellipse rx=\"8\" ry=\"10\" transform=\"rotate(180) translate(0 -8)\" fill=\"#7a5bd6\"/>\n          <circle r=\"4.2\" fill=\"#fff\"/><circle r=\"2.4\" fill=\"#f4bb3c\"/>\n        </g>\n      </g>\n      <ellipse class=\"b-blush\" data-z=\"cheek\" cx=\"98\" cy=\"178\" rx=\"18\" ry=\"10.5\" fill=\"url(#bBlushG)\"/>\n      <ellipse class=\"b-blush\" data-z=\"cheek\" cx=\"202\" cy=\"178\" rx=\"18\" ry=\"10.5\" fill=\"url(#bBlushG)\"/>\n      <g id=\"bEyeL\" data-z=\"head\">\n        <g id=\"bOpenL\"><g id=\"bPupL\"><ellipse cx=\"118\" cy=\"152\" rx=\"12\" ry=\"14\" fill=\"#2a1a2e\"/><circle cx=\"114\" cy=\"147\" r=\"4.6\" fill=\"#fff\"/><circle cx=\"122\" cy=\"157\" r=\"2\" fill=\"#fff\" opacity=\".85\"/></g></g>\n        <path class=\"b-hap\" d=\"M106 156 Q118 141 130 156\" stroke=\"#2a1a2e\" stroke-width=\"4.5\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n        <path class=\"b-diz\" d=\"M118 152 m-9 0 a9 9 0 1 1 9 9 a6 6 0 1 1 -6 -6 a3 3 0 1 1 3 3\" stroke=\"#2a1a2e\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n      </g>\n      <g id=\"bEyeR\" data-z=\"head\">\n        <g id=\"bOpenR\"><g id=\"bPupR\"><ellipse cx=\"182\" cy=\"152\" rx=\"12\" ry=\"14\" fill=\"#2a1a2e\"/><circle cx=\"178\" cy=\"147\" r=\"4.6\" fill=\"#fff\"/><circle cx=\"186\" cy=\"157\" r=\"2\" fill=\"#fff\" opacity=\".85\"/></g></g>\n        <path class=\"b-hap\" d=\"M170 156 Q182 141 194 156\" stroke=\"#2a1a2e\" stroke-width=\"4.5\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n        <path class=\"b-diz\" d=\"M182 152 m-9 0 a9 9 0 1 1 9 9 a6 6 0 1 1 -6 -6 a3 3 0 1 1 3 3\" stroke=\"#2a1a2e\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n      </g>\n      <g stroke=\"#e2b8c8\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\".8\">\n        <path d=\"M126 176 L96 170 M126 180 L94 182 M126 184 L98 192 M174 176 L204 170 M174 180 L206 182 M174 184 L202 192\"/>\n      </g>\n      <g id=\"bNose\" data-z=\"nose\">\n        <path d=\"M142 166 Q150 160 158 166 Q156 173 150 175 Q144 173 142 166Z\" fill=\"#ff9cb6\"/>\n        <ellipse cx=\"147\" cy=\"165\" rx=\"2.6\" ry=\"1.5\" fill=\"#fff\" opacity=\".7\"/>\n      </g>\n      <g id=\"bMouthC\" data-z=\"nose\"><path d=\"M150 175 L150 182 M139 182 Q144.5 189 150 182 Q155.5 189 161 182\" stroke=\"#c46b88\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\"/></g>\n      <g id=\"bMouthO\" opacity=\"0\">\n        <path d=\"M150 175 L150 180\" stroke=\"#c46b88\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n        <ellipse cx=\"150\" cy=\"188\" rx=\"9\" ry=\"8\" fill=\"#d9567d\"/><ellipse cx=\"150\" cy=\"192\" rx=\"5.5\" ry=\"3.2\" fill=\"#ff9cb6\"/>\n        <rect x=\"145.5\" y=\"180\" width=\"9\" height=\"6.5\" rx=\"1.6\" fill=\"#fff\"/><path d=\"M150 180.5 v5.5\" stroke=\"#f0d8e0\" stroke-width=\"1\"/>\n      </g>\n      <g id=\"bCarrot\" opacity=\"0\">\n        <g id=\"bCarrotBody\">\n          <path d=\"M150 190 Q175 178 202 181 Q210 190 202 199 Q175 202 150 190Z\" fill=\"url(#bCarrotG)\"/>\n          <path d=\"M165 186 l3 6 M178 183 l3 7 M190 183 l2 8\" stroke=\"#e2560f\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\".7\"/>\n        </g>\n        <path d=\"M203 188 q14 -16 26 -10 q-12 2 -20 13 z M204 192 q18 -4 26 6 q-14 -2 -24 -1 z M203 186 q4 -18 16 -20 q-6 8 -10 21 z\" fill=\"#5fbf5a\"/>\n      </g>\n    </g>\n  </g>\n</svg>";
+const BUN_SVG="<svg id=\"bunny\" viewBox=\"0 0 300 340\" role=\"img\" aria-label=\"\u0417\u0430\u0439\u0447\u0438\u043a, \u044f\u043a\u043e\u0433\u043e \u043c\u043e\u0436\u043d\u0430 \u0442\u0438\u0446\u044f\u0442\u0438\">\n  <defs>\n    <radialGradient id=\"bFur\" cx=\"42%\" cy=\"34%\" r=\"72%\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".62\" stop-color=\"#fff3f7\"/><stop offset=\"1\" stop-color=\"#f3d9e3\"/></radialGradient>\n    <radialGradient id=\"bFur2\" cx=\"50%\" cy=\"30%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#f6e3ea\"/></radialGradient>\n    <linearGradient id=\"bEarIn\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffc6d6\"/><stop offset=\"1\" stop-color=\"#ff9fbb\"/></linearGradient>\n    <radialGradient id=\"bBlushG\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#ff7fa3\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#ff7fa3\" stop-opacity=\"0\"/></radialGradient>\n    <radialGradient id=\"bShadowG\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient>\n    <linearGradient id=\"bCarrotG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#ff9a3c\"/><stop offset=\"1\" stop-color=\"#ff6b1a\"/></linearGradient>\n  </defs>\n  <ellipse id=\"bShadow\" cx=\"150\" cy=\"327\" rx=\"88\" ry=\"11\" fill=\"url(#bShadowG)\"/>\n  <g id=\"bAll\">\n    <g id=\"bTail\" data-z=\"tail\">\n      <circle cx=\"226\" cy=\"284\" r=\"21\" fill=\"url(#bFur2)\"/>\n      <circle cx=\"238\" cy=\"276\" r=\"12\" fill=\"#fff\"/><circle cx=\"232\" cy=\"296\" r=\"11\" fill=\"#fdf1f5\"/><circle cx=\"216\" cy=\"272\" r=\"10\" fill=\"#fff\"/>\n    </g>\n    <g id=\"bBody\" data-z=\"belly\">\n      <ellipse cx=\"150\" cy=\"258\" rx=\"77\" ry=\"66\" fill=\"url(#bFur)\"/>\n      <ellipse cx=\"150\" cy=\"272\" rx=\"46\" ry=\"43\" fill=\"#fffafc\" opacity=\".9\" stroke=\"#f3dde6\" stroke-width=\"1.2\"/>\n    </g>\n    <g id=\"bFeet\" data-z=\"feet\">\n      <g id=\"bFootL\"><ellipse cx=\"108\" cy=\"317\" rx=\"32\" ry=\"15\" fill=\"url(#bFur2)\"/><ellipse cx=\"108\" cy=\"320\" rx=\"11\" ry=\"6\" fill=\"#ffb3c8\"/><circle cx=\"96\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"108\" cy=\"311\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"120\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/></g>\n      <g id=\"bFootR\"><ellipse cx=\"192\" cy=\"317\" rx=\"32\" ry=\"15\" fill=\"url(#bFur2)\"/><ellipse cx=\"192\" cy=\"320\" rx=\"11\" ry=\"6\" fill=\"#ffb3c8\"/><circle cx=\"180\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"192\" cy=\"311\" r=\"3.6\" fill=\"#ffc4d4\"/><circle cx=\"204\" cy=\"313\" r=\"3.6\" fill=\"#ffc4d4\"/></g>\n    </g>\n    <g id=\"bPaws\" data-z=\"belly\">\n      <ellipse cx=\"124\" cy=\"286\" rx=\"17\" ry=\"21\" fill=\"url(#bFur2)\" stroke=\"#efd2dd\" stroke-width=\"1.6\"/><ellipse cx=\"176\" cy=\"286\" rx=\"17\" ry=\"21\" fill=\"url(#bFur2)\" stroke=\"#efd2dd\" stroke-width=\"1.6\"/>\n      <path d=\"M118 302 v5 M124 303 v5 M130 302 v5 M170 302 v5 M176 303 v5 M182 302 v5\" stroke=\"#e8c3d1\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    </g>\n    <ellipse cx=\"150\" cy=\"218\" rx=\"62\" ry=\"14\" fill=\"#c97899\" opacity=\".14\"/>\n    <g id=\"bHead\">\n      <g id=\"bEarL\" data-z=\"ear-l\">\n        <ellipse cx=\"110\" cy=\"54\" rx=\"25\" ry=\"62\" transform=\"rotate(-9 110 100)\" fill=\"url(#bFur)\"/>\n        <ellipse cx=\"111\" cy=\"60\" rx=\"12.5\" ry=\"45\" transform=\"rotate(-9 110 100)\" fill=\"url(#bEarIn)\"/>\n      </g>\n      <g id=\"bEarR\" data-z=\"ear-r\">\n        <ellipse cx=\"190\" cy=\"54\" rx=\"25\" ry=\"62\" transform=\"rotate(16 190 100)\" fill=\"url(#bFur)\"/>\n        <ellipse cx=\"189\" cy=\"60\" rx=\"12.5\" ry=\"45\" transform=\"rotate(16 190 100)\" fill=\"url(#bEarIn)\"/>\n      </g>\n      <ellipse data-z=\"head\" cx=\"150\" cy=\"150\" rx=\"84\" ry=\"70\" fill=\"url(#bFur)\"/>\n      <path data-z=\"head\" d=\"M72 160 q-8 8 -4 16 q8 -2 10 -8 z M228 160 q8 8 4 16 q-8 -2 -10 -8 z\" fill=\"#fff6f9\"/>\n      <g id=\"bFlower\" data-z=\"flower\">\n        <g transform=\"translate(206 98)\">\n          <ellipse rx=\"7\" ry=\"10\" transform=\"rotate(-30) translate(0 -8)\" fill=\"#8f72e3\"/><ellipse rx=\"7\" ry=\"10\" transform=\"rotate(30) translate(0 -8)\" fill=\"#8f72e3\"/>\n          <ellipse rx=\"6\" ry=\"9\" transform=\"rotate(-105) translate(0 -8)\" fill=\"#a58cee\"/><ellipse rx=\"6\" ry=\"9\" transform=\"rotate(105) translate(0 -8)\" fill=\"#a58cee\"/>\n          <ellipse rx=\"8\" ry=\"10\" transform=\"rotate(180) translate(0 -8)\" fill=\"#7a5bd6\"/>\n          <circle r=\"4.2\" fill=\"#fff\"/><circle r=\"2.4\" fill=\"#f4bb3c\"/>\n        </g>\n      </g>\n      <ellipse class=\"b-blush\" data-z=\"cheek\" cx=\"98\" cy=\"178\" rx=\"18\" ry=\"10.5\" fill=\"url(#bBlushG)\"/>\n      <ellipse class=\"b-blush\" data-z=\"cheek\" cx=\"202\" cy=\"178\" rx=\"18\" ry=\"10.5\" fill=\"url(#bBlushG)\"/>\n      <g id=\"bEyeL\" data-z=\"head\">\n        <g id=\"bOpenL\"><g id=\"bPupL\"><ellipse cx=\"118\" cy=\"152\" rx=\"12\" ry=\"14\" fill=\"#2a1a2e\"/><circle cx=\"114\" cy=\"147\" r=\"4.6\" fill=\"#fff\"/><circle cx=\"122\" cy=\"157\" r=\"2\" fill=\"#fff\" opacity=\".85\"/></g></g>\n        <path class=\"b-hap\" d=\"M106 156 Q118 141 130 156\" stroke=\"#2a1a2e\" stroke-width=\"4.5\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n        <path class=\"b-diz\" d=\"M118 152 m-9 0 a9 9 0 1 1 9 9 a6 6 0 1 1 -6 -6 a3 3 0 1 1 3 3\" stroke=\"#2a1a2e\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n        <path class=\"b-sleep\" d=\"M105 152 Q118 164 131 152\" stroke=\"#2a1a2e\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n      </g>\n      <g id=\"bEyeR\" data-z=\"head\">\n        <g id=\"bOpenR\"><g id=\"bPupR\"><ellipse cx=\"182\" cy=\"152\" rx=\"12\" ry=\"14\" fill=\"#2a1a2e\"/><circle cx=\"178\" cy=\"147\" r=\"4.6\" fill=\"#fff\"/><circle cx=\"186\" cy=\"157\" r=\"2\" fill=\"#fff\" opacity=\".85\"/></g></g>\n        <path class=\"b-hap\" d=\"M170 156 Q182 141 194 156\" stroke=\"#2a1a2e\" stroke-width=\"4.5\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n        <path class=\"b-diz\" d=\"M182 152 m-9 0 a9 9 0 1 1 9 9 a6 6 0 1 1 -6 -6 a3 3 0 1 1 3 3\" stroke=\"#2a1a2e\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n        <path class=\"b-sleep\" d=\"M169 152 Q182 164 195 152\" stroke=\"#2a1a2e\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\" opacity=\"0\"/>\n      </g>\n      <g stroke=\"#e2b8c8\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\".8\">\n        <path d=\"M126 176 L96 170 M126 180 L94 182 M126 184 L98 192 M174 176 L204 170 M174 180 L206 182 M174 184 L202 192\"/>\n      </g>\n      <g id=\"bNose\" data-z=\"nose\">\n        <path d=\"M142 166 Q150 160 158 166 Q156 173 150 175 Q144 173 142 166Z\" fill=\"#ff9cb6\"/>\n        <ellipse cx=\"147\" cy=\"165\" rx=\"2.6\" ry=\"1.5\" fill=\"#fff\" opacity=\".7\"/>\n      </g>\n      <g id=\"bMouthC\" data-z=\"nose\"><path d=\"M150 175 L150 182 M139 182 Q144.5 189 150 182 Q155.5 189 161 182\" stroke=\"#c46b88\" stroke-width=\"2.6\" stroke-linecap=\"round\" fill=\"none\"/></g>\n      <g id=\"bMouthO\" opacity=\"0\">\n        <path d=\"M150 175 L150 180\" stroke=\"#c46b88\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n        <ellipse cx=\"150\" cy=\"188\" rx=\"9\" ry=\"8\" fill=\"#d9567d\"/><ellipse cx=\"150\" cy=\"192\" rx=\"5.5\" ry=\"3.2\" fill=\"#ff9cb6\"/>\n        <rect x=\"145.5\" y=\"180\" width=\"9\" height=\"6.5\" rx=\"1.6\" fill=\"#fff\"/><path d=\"M150 180.5 v5.5\" stroke=\"#f0d8e0\" stroke-width=\"1\"/>\n      </g>\n      <g id=\"bCarrot\" opacity=\"0\">\n        <g id=\"bCarrotBody\">\n          <path d=\"M150 190 Q175 178 202 181 Q210 190 202 199 Q175 202 150 190Z\" fill=\"url(#bCarrotG)\"/>\n          <path d=\"M165 186 l3 6 M178 183 l3 7 M190 183 l2 8\" stroke=\"#e2560f\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\".7\"/>\n        </g>\n        <path d=\"M203 188 q14 -16 26 -10 q-12 2 -20 13 z M204 192 q18 -4 26 6 q-14 -2 -24 -1 z M203 186 q4 -18 16 -20 q-6 8 -10 21 z\" fill=\"#5fbf5a\"/>\n      </g>\n    </g>\n  </g>\n</svg>";
 let BUN=null;
 function mountBunny(){
   const slot=$('#bunnySlot'); if(!slot||!slot.parentNode) return;
@@ -1913,7 +1952,7 @@ function mountBunny(){
 }
 function makeBunny(){
   const wrap=document.createElement('div');
-  wrap.innerHTML='<div class="card bunny" id="bunnyCard"><h3 id="bTitle"></h3><p class="muted">Тицяй у вушка, носик, пузико, щічки, лапки чи хвостик. Затисни або погладь — і він замуркоче))</p><div class="bstage"><div class="bbub" id="bBub" aria-live="polite"></div>'+BUN_SVG+'</div><div class="row2" style="margin-top:14px"><button class="btn ghost" id="bFeedBtn" type="button">🥕 Морквинка</button><button class="btn ghost" id="bHugBtn" type="button">🤗 Обійняти</button></div><p class="bcount" id="bCount"></p></div>';
+  wrap.innerHTML='<div class="card bunny" id="bunnyCard"><h3 id="bTitle"></h3><p class="muted">Тицяй у вушка, носик, пузико, щічки, лапки чи хвостик. Затисни або погладь — і він замуркоче))</p><div class="bstage"><div class="bbub" id="bBub" aria-live="polite"></div>'+BUN_SVG+'</div><div class="row2" id="bActions" style="margin-top:14px"><button class="btn ghost" id="bFeedBtn" type="button">🥕 Морквинка</button><button class="btn ghost" id="bHugBtn" type="button">🤗 Обійняти</button></div><button class="btn rose bwake" id="bWakeBtn" type="button">🌙 Розбудити зайчика</button><div class="bstats"><div class="bstat"><span class="lbl">🥕 Голод</span><span class="trk"><i id="bHungerFill"></i></span></div><div class="bstat"><span class="lbl">💤 Сонливість</span><span class="trk"><i id="bSleepFill"></i></span></div></div><p class="bcount" id="bCount"></p></div>';
   const el=wrap.firstElementChild||wrap.firstChild; if(!el||!el.querySelector) return null;
   const G=id=>el.querySelector('#'+id);
   const svg=G('bunny'); if(!svg) return null;
@@ -1921,20 +1960,43 @@ function makeBunny(){
   const openL=G('bOpenL'), openR=G('bOpenR'), pupL=G('bPupL'), pupR=G('bPupR'), shadow=G('bShadow');
   const footL=G('bFootL'), footR=G('bFootR'), mouthO=G('bMouthO'), mouthC=G('bMouthC'), carrot=G('bCarrot'), carrotBody=G('bCarrotBody');
   const qa=s=>Array.prototype.slice.call(svg.querySelectorAll?svg.querySelectorAll(s):[]);
-  const blush=qa('.b-blush'), haps=qa('.b-hap'), dizs=qa('.b-diz');
+  const blush=qa('.b-blush'), haps=qa('.b-hap'), dizs=qa('.b-diz'), sleeps=qa('.b-sleep');
   const bubble=G('bBub'), countEl=G('bCount'), titleEl=G('bTitle');
+  const actionsRow=G('bActions'), wakeBtn=G('bWakeBtn');
   const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[(Math.random()*a.length)|0];
   const A=(e,kf,opt)=>{ try{ return e&&e.animate?e.animate(kf,opt):null; }catch(_){ return null; } };
   const op=(els,v)=>{ (Array.isArray(els)?els:[els]).forEach(x=>{ if(x&&x.style) x.style.opacity=v; }); };
   const N=s=>String(s).replace(/\{n\}/g,DB.settings.call||'').replace(/\{p\}/g,DB.settings.partner||'');
 
-  /* ---------- лічильник ---------- */
-  let pokes=0, carrots=0;
-  try{ const c=JSON.parse(localStorage.getItem('fialka_bunny')||'{}'); pokes=+c.p||0; carrots=+c.c||0; }catch(_){}
-  const saveC=()=>{ try{ localStorage.setItem('fialka_bunny',JSON.stringify({p:pokes,c:carrots})); }catch(_){} };
+  /* ---------- лічильник, голод і сонливість ---------- */
+  let pokes=0, carrots=0, hunger=35, sleepy=20, lastTick=Date.now(), sleepReason=null, nightRelapseTimer=null;
+  try{
+    const c=JSON.parse(localStorage.getItem('fialka_bunny')||'{}');
+    pokes=+c.p||0; carrots=+c.c||0;
+    hunger=c.h!=null?+c.h:35; sleepy=c.s!=null?+c.s:20; lastTick=+c.t||Date.now();
+  }catch(_){}
+  const saveC=()=>{ try{ localStorage.setItem('fialka_bunny',JSON.stringify({p:pokes,c:carrots,h:hunger,s:sleepy,t:lastTick})); }catch(_){} };
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const hungerFill=G('bHungerFill'), sleepFill=G('bSleepFill');
+  function renderStats(){
+    if(hungerFill&&hungerFill.style){ hungerFill.style.width=clamp(hunger,0,100)+'%'; hungerFill.className=hunger>=70?'hi':''; }
+    if(sleepFill&&sleepFill.style){ sleepFill.style.width=clamp(sleepy,0,100)+'%'; sleepFill.className=sleepy>=70?'hi':''; }
+  }
+  function tickStats(){
+    const now=Date.now(), hrs=(now-lastTick)/3600000;
+    if(hrs>0){ hunger=clamp(hunger+hrs*9,0,100); sleepy=clamp(sleepy+hrs*7,0,100); lastTick=now; saveC(); }
+    renderStats();
+    if(!sleeping){
+      if(sleepy>=100) goToSleep('full');
+      else if(isNightNow()) goToSleep('night');
+    } else if(sleepReason==='night' && !isNightNow()){
+      wakeUp();
+    }
+  }
   function refresh(){
     if(titleEl) titleEl.textContent='Зайчик для '+gen(DB.settings.name||'тебе');
     if(countEl) countEl.innerHTML= pokes||carrots ? 'Тиць-лічильник: <b>'+pokes+'</b>'+(carrots?' · морквинок: <b>'+carrots+'</b>':'') : 'Зайчик чекає на перший тиць))';
+    tickStats();
   }
 
   /* ---------- звуки (синтезуються в телефоні, без файлів) ---------- */
@@ -2036,6 +2098,16 @@ function makeBunny(){
     }
   }
   function svgXY(x,y){ const r=svg.getBoundingClientRect(); return [r.left+x/300*r.width, r.top+y/340*r.height]; }
+  function zFloat(x,y){
+    const layer=$('#burst'); if(!layer||!layer.appendChild) return;
+    if(REDUCED_M) return;
+    const e=document.createElement('span'); e.className='zzz'; e.textContent=Math.random()<.5?'z':'Z';
+    e.style.left=x+'px'; e.style.top=y+'px'; e.style.opacity='0'; layer.appendChild(e);
+    const dx=8+Math.random()*18, rot=8+Math.random()*14;
+    const an=A(e,[{transform:'translate(0,0) scale(.6) rotate(0deg)',opacity:0},{transform:'translate('+dx+'px,-36px) scale(1.15) rotate('+rot+'deg)',opacity:.9,offset:.4},{transform:'translate('+(dx*1.8)+'px,-82px) scale(.9) rotate('+(rot*1.4)+'deg)',opacity:0}],{duration:2000,easing:'ease-out',fill:'forwards'});
+    if(an) an.onfinish=()=>{ if(e.remove) e.remove(); }; else setTimeout(()=>{ if(e.remove) e.remove(); },2100);
+  }
+  function isNightNow(){ const h=new Date().getHours(); return h>=23||h<7; }
 
   /* ---------- репліки ---------- */
   const T={
@@ -2071,7 +2143,7 @@ function makeBunny(){
 
   /* ---------- очі, ротик, щічки ---------- */
   let eyeMode='open', eyeT=null;
-  function eyes(m,ms){ eyeMode=m; op([openL,openR],m==='open'?1:0); op(haps,m==='happy'?1:0); op(dizs,m==='dizzy'?1:0); clearTimeout(eyeT); if(ms) eyeT=setTimeout(()=>{ if(!petting) eyes('open'); },ms); }
+  function eyes(m,ms){ eyeMode=m; op([openL,openR],m==='open'?1:0); op(haps,m==='happy'?1:0); op(dizs,m==='dizzy'?1:0); op(sleeps,m==='sleep'?1:0); clearTimeout(eyeT); if(ms) eyeT=setTimeout(()=>{ if(!petting&&!sleeping) eyes('open'); },ms); }
   function mouth(open,ms){ op(mouthO,open?1:0); op(mouthC,open?0:1); if(ms) setTimeout(()=>{ if(!eating) mouth(false); },ms); }
   function blushTo(v,ms){ blush.forEach(b=>{ if(b&&b.style) b.style.opacity=v; }); if(ms) setTimeout(()=>{ if(!petting) blush.forEach(b=>{ if(b&&b.style) b.style.opacity=''; }); },ms); }
   let lookRaf=0, lookE=null;
@@ -2095,6 +2167,7 @@ function makeBunny(){
   /* ---------- тиць ---------- */
   let rapid=[], dizzy=false, lastAct=performance.now();
   function poke(z,e){
+    if(sleeping){ say(pick(['Zzz... 😴','Тихіше, я сплю)) 💤','...zzz'])); return; }
     pokes++; saveC(); refresh(); haptic(); lastAct=performance.now();
     const now=performance.now(); rapid=rapid.filter(t=>now-t<3500); rapid.push(now);
     const xy=e&&e.clientX!=null?[e.clientX,e.clientY]:svgXY(150,150);
@@ -2141,7 +2214,7 @@ function makeBunny(){
   /* ---------- погладити ---------- */
   let petting=false, petIv=null, petAnims=[], mmIv=null;
   function startPet(){
-    if(petting||eating) return; petting=true; lastAct=performance.now();
+    if(petting||eating||sleeping) return; petting=true; lastAct=performance.now();
     eyes('happy'); blushTo(1); startPurr(); say(pick(T.pet),2400); haptic();
     petAnims.forEach(a=>{ try{ a.cancel(); }catch(_){} });
     petAnims=[A(earL,[{transform:'rotate(0)'},{transform:'rotate(-16deg)'}],{duration:420,fill:'forwards',easing:'ease-out'}),
@@ -2165,14 +2238,25 @@ function makeBunny(){
   /* ---------- морквинка і обійми ---------- */
   let eating=false;
   function feed(){
-    if(eating) return; eating=true; au(); if(petting) stopPet(); lastAct=performance.now();
-    carrots++; saveC(); refresh();
+    if(eating||sleeping) return; eating=true; au(); if(petting) stopPet(); lastAct=performance.now();
+    const overfed= hunger<=0;
+    carrots++; hunger=clamp(hunger-32,0,100); sleepy=clamp(sleepy+(overfed?55:8),0,100); saveC(); refresh();
     op(carrot,1); if(carrotBody&&carrotBody.style) carrotBody.style.transform='';
     A(carrot,[{transform:'translate(150px,130px) rotate(40deg) scale(.5)'},{transform:'translate(0px,0px) rotate(-6deg) scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
-    eyes('open'); SND.pipi(); say('Морквинка!!! 🥰',1200);
+    eyes('open'); SND.pipi(); say(overfed?'Ой, вона вже наїлась, а я все одно їм))':'Морквинка!!! 🥰',1200);
     let k=0;
     const chew=()=>{
-      if(k>=5){ op(carrot,0); mouth(false); eating=false; eyes('happy',1000); hop(); SND.yum(); setTimeout(SND.trill,300); const q=svgXY(150,150); hearts(q[0],q[1],18,1); say(pick(T.eat),2200); return; }
+      if(k>=5){
+        op(carrot,0); mouth(false); eating=false;
+        if(overfed){
+          eyes('open'); say('Ой-ой, переїла)) тепер точно спатки 😴',1600);
+          setTimeout(()=>goToSleep('full'),750);
+        } else {
+          eyes('happy',1000); hop(); SND.yum(); setTimeout(SND.trill,300); const q=svgXY(150,150); hearts(q[0],q[1],18,1); say(pick(T.eat),2200);
+        }
+        renderStats();
+        return;
+      }
       k++; mouth(true); setTimeout(()=>mouth(false),120); SND.crunch(); haptic();
       A(head,[{transform:'translateY(0)'},{transform:'translateY(3px) scale(1.01,.99)'},{transform:'translateY(0)'}],{duration:220});
       blush.forEach(b=>A(b,[{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:220}));
@@ -2183,6 +2267,7 @@ function makeBunny(){
     setTimeout(chew,640);
   }
   function hug(){
+    if(sleeping){ say('Zzz... дай доспати)) 😴',1200); return; }
     au(); if(petting) stopPet(); lastAct=performance.now(); haptic();
     A(all,[{transform:'scale(1,1)'},{transform:'scale(1.1,1.1)',offset:.2},{transform:'scale(.9,1.05)',offset:.45},{transform:'scale(1.04,.97)',offset:.7},{transform:'scale(1,1)'}],{duration:900,easing:'ease-out'});
     A(earL,[{transform:'rotate(0)'},{transform:'rotate(18deg)'},{transform:'rotate(0)'}],{duration:900});
@@ -2192,7 +2277,57 @@ function makeBunny(){
     const ph=phaseNow(); say(ph==='period'?'Грію тебе, як грілочка 🥰':pick(T.hug),2200);
     pokes++; saveC(); refresh(); milestone();
   }
+
+  /* ---------- сон (вночі й від переїдання) ---------- */
+  let sleeping=false, sleepTimer=null, zzzTimer=null;
+  const NIGHT_WAKE=['Ти прокинулась через мене? 🥰 Я тут','Скучила? Я теж, {n} 🥰','Я тут, не сумуй вночі 🥰','Обійми мене, і я знову тихенько засну))'];
+  function updateActionsUI(){
+    if(actionsRow&&actionsRow.style) actionsRow.style.display= sleeping?'none':'';
+    if(wakeBtn&&wakeBtn.style) wakeBtn.style.display= sleeping?'block':'none';
+  }
+  function zzzLoop(){
+    if(!sleeping) return;
+    say(pick(['Zzz... 😴','...zzz 💤','Хрр... 😴']),2500);
+    const q=svgXY(196,88); zFloat(q[0],q[1]);
+    zzzTimer=setTimeout(zzzLoop,2700);
+  }
+  function goToSleep(reason){
+    if(sleeping) return; sleeping=true; sleepReason=reason||'full'; eating=false;
+    clearTimeout(nightRelapseTimer);
+    if(petting) stopPet();
+    mouth(false); eyes('sleep'); blushTo(0);
+    sleepy=100; saveC(); renderStats();
+    if(svg&&svg.classList) svg.classList.add('sleeping');
+    A(all,[{transform:'rotate(0) translateY(0)'},{transform:'rotate(-2deg) translateY(4px)'}],{duration:500,fill:'forwards',easing:'ease-out'});
+    A(earL,[{transform:'rotate(0)'},{transform:'rotate(10deg)'}],{duration:500,fill:'forwards',easing:'ease-out'});
+    A(earR,[{transform:'rotate(0)'},{transform:'rotate(-10deg)'}],{duration:500,fill:'forwards',easing:'ease-out'});
+    SND.puff();
+    if(sleepReason==='night') say('Вже пізно... засинаю 😴',1800);
+    zzzLoop(); updateActionsUI();
+    clearTimeout(sleepTimer);
+    if(sleepReason!=='night') sleepTimer=setTimeout(()=>wakeUp(),14000);
+  }
+  function wakeUp(manual){
+    if(!sleeping) return;
+    const wasNight= sleepReason==='night';
+    sleeping=false; clearTimeout(zzzTimer); clearTimeout(sleepTimer); sleepReason=null;
+    if(svg&&svg.classList) svg.classList.remove('sleeping');
+    hunger=clamp(hunger-15,0,100); sleepy= wasNight?clamp(sleepy-45,0,100):0; saveC(); renderStats();
+    A(all,[{transform:'rotate(-2deg) translateY(4px)'},{transform:'rotate(2deg) translateY(-2px)',offset:.5},{transform:'rotate(0) translateY(0)'}],{duration:500,easing:'ease-out'});
+    A(earL,[{transform:'rotate(10deg)'},{transform:'rotate(0)'}],{duration:400,easing:'ease-out'});
+    A(earR,[{transform:'rotate(-10deg)'},{transform:'rotate(0)'}],{duration:400,easing:'ease-out'});
+    eyes('open'); updateActionsUI(); lastAct=performance.now();
+    if(manual){
+      haptic(); SND.pipi();
+      const q=svgXY(150,150); hearts(q[0],q[1],10,.8);
+      say(wasNight?pick(NIGHT_WAKE):'Ой, прокинулась 😊',2200);
+      if(wasNight){ clearTimeout(nightRelapseTimer); nightRelapseTimer=setTimeout(()=>{ if(isNightNow()&&!sleeping) goToSleep('night'); },16000); }
+    } else {
+      SND.pipi(); say('Ой, я заснула))) Привіт! 🥰',2000);
+    }
+  }
   const fb=G('bFeedBtn'), hb=G('bHugBtn');
+  if(wakeBtn) wakeBtn.addEventListener('click',e=>{ e.stopPropagation(); wakeUp(true); });
   if(fb) fb.addEventListener('click',e=>{ e.stopPropagation(); feed(); });
   if(hb) hb.addEventListener('click',e=>{ e.stopPropagation(); hug(); });
 
@@ -2215,13 +2350,297 @@ function makeBunny(){
   if('IntersectionObserver' in window){ try{ new IntersectionObserver(es=>es.forEach(en=>{ vis=en.isIntersecting; }),{threshold:.3}).observe(svg); }catch(_){} }
   const alive=()=>vis && svg.isConnected!==false && TAB==='today' && !document.hidden;
   function blink(){ if(alive() && eyeMode==='open' && !petting){ [openL,openR].forEach(x=>A(x,[{transform:'scaleY(1)'},{transform:'scaleY(.08)',offset:.45},{transform:'scaleY(1)'}],{duration:180})); if(Math.random()<.2) setTimeout(blink,260); } setTimeout(blink,rnd(2200,5200)); }
-  function twitch(){ if(alive() && !petting && !eating) A(nose,[{transform:'scale(1)'},{transform:'scale(1.08,.92) translateY(-1px)'},{transform:'scale(1)'},{transform:'scale(1.06,.94)'},{transform:'scale(1)'}],{duration:420}); setTimeout(twitch,rnd(1400,3200)); }
-  function earIdle(){ if(alive() && !petting && !eating && !dizzy){ const L=Math.random()<.5; A(L?earL:earR,[{transform:'rotate(0)'},{transform:'rotate('+(L?-9:9)+'deg)'},{transform:'rotate('+(L?3:-3)+'deg)'},{transform:'rotate(0)'}],{duration:520,easing:'ease-out'}); } setTimeout(earIdle,rnd(3500,8000)); }
-  function idleTalk(){ if(alive() && !petting && !eating && performance.now()-lastAct>15000){ const ph=PH[phaseNow()]; say(pick(ph&&Math.random()<.5?ph:T.idle),2600); lastAct=performance.now(); } setTimeout(idleTalk,5000); }
+  function twitch(){ if(alive() && !petting && !eating && !sleeping) A(nose,[{transform:'scale(1)'},{transform:'scale(1.08,.92) translateY(-1px)'},{transform:'scale(1)'},{transform:'scale(1.06,.94)'},{transform:'scale(1)'}],{duration:420}); setTimeout(twitch,rnd(1400,3200)); }
+  function earIdle(){ if(alive() && !petting && !eating && !dizzy && !sleeping){ const L=Math.random()<.5; A(L?earL:earR,[{transform:'rotate(0)'},{transform:'rotate('+(L?-9:9)+'deg)'},{transform:'rotate('+(L?3:-3)+'deg)'},{transform:'rotate(0)'}],{duration:520,easing:'ease-out'}); } setTimeout(earIdle,rnd(3500,8000)); }
+  function idleTalk(){ if(alive() && !petting && !eating && !sleeping && performance.now()-lastAct>15000){ const ph=PH[phaseNow()]; say(pick(ph&&Math.random()<.5?ph:T.idle),2600); lastAct=performance.now(); } setTimeout(idleTalk,5000); }
   if(!REDUCED_M){ setTimeout(blink,1800); setTimeout(twitch,1200); setTimeout(earIdle,3000); }
   setTimeout(idleTalk,9000);
+  setInterval(()=>{ if(alive()) tickStats(); },60000);
   refresh();
   window.__bunnyF={poke,feed,hug,startPet,stopPet,count:()=>pokes,bubble:()=>bubble&&bubble.textContent};
+  return {el,refresh};
+}
+
+/* ===================== МИШКА І СИРОК ===================== */
+const MOUSE_SVG="<svg id=\"mouseSvg\" viewBox=\"0 0 120 84\" aria-hidden=\"true\">\n  <defs>\n    <radialGradient id=\"mFur\" cx=\"38%\" cy=\"28%\" r=\"78%\"><stop offset=\"0\" stop-color=\"#ead6c2\"/><stop offset=\".55\" stop-color=\"#d1b193\"/><stop offset=\"1\" stop-color=\"#b5916f\"/></radialGradient>\n    <radialGradient id=\"mFurH\" cx=\"38%\" cy=\"28%\" r=\"78%\"><stop offset=\"0\" stop-color=\"#f1e2d1\"/><stop offset=\".55\" stop-color=\"#dcbe9e\"/><stop offset=\"1\" stop-color=\"#c09d7a\"/></radialGradient>\n    <radialGradient id=\"mEarIn\" cx=\"50%\" cy=\"45%\" r=\"65%\"><stop offset=\"0\" stop-color=\"#ffd7e1\"/><stop offset=\"1\" stop-color=\"#f497ae\"/></radialGradient>\n    <linearGradient id=\"mNoseG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff96ac\"/><stop offset=\"1\" stop-color=\"#f1577d\"/></linearGradient>\n    <linearGradient id=\"mTailG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#c49876\"/><stop offset=\"1\" stop-color=\"#e7cbae\"/></linearGradient>\n  </defs>\n  <ellipse id=\"mShadow\" cx=\"62\" cy=\"78\" rx=\"34\" ry=\"5\" fill=\"#2a1a12\" opacity=\".14\"/>\n  <path id=\"mTail\" d=\"M94 55 Q117 49 115 29 Q113 43 97 48 Q107 45 109 33\" fill=\"none\" stroke=\"url(#mTailG)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <ellipse id=\"mBody\" cx=\"64\" cy=\"49\" rx=\"33\" ry=\"24\" fill=\"url(#mFur)\"/>\n  <ellipse cx=\"56\" cy=\"32\" rx=\"16\" ry=\"8\" fill=\"#fff\" opacity=\".16\"/>\n  <ellipse cx=\"60\" cy=\"59\" rx=\"19\" ry=\"13\" fill=\"url(#mFurH)\"/>\n  <g id=\"mFeet\">\n    <ellipse cx=\"45\" cy=\"71\" rx=\"8\" ry=\"5\" fill=\"#c49876\"/>\n    <ellipse cx=\"45\" cy=\"71.6\" rx=\"4.6\" ry=\"1.4\" fill=\"#a97c5c\" opacity=\".55\"/>\n    <ellipse cx=\"69\" cy=\"72\" rx=\"8\" ry=\"5\" fill=\"#c49876\"/>\n    <ellipse cx=\"69\" cy=\"72.6\" rx=\"4.6\" ry=\"1.4\" fill=\"#a97c5c\" opacity=\".55\"/>\n  </g>\n  <ellipse id=\"mEarB\" cx=\"34\" cy=\"17\" rx=\"11.5\" ry=\"11.5\" fill=\"url(#mFur)\"/>\n  <ellipse cx=\"34\" cy=\"17\" rx=\"6.4\" ry=\"6.4\" fill=\"url(#mEarIn)\"/>\n  <ellipse id=\"mEarF\" cx=\"18\" cy=\"19\" rx=\"12.5\" ry=\"12.5\" fill=\"url(#mFur)\"/>\n  <ellipse cx=\"18\" cy=\"19\" rx=\"7\" ry=\"7\" fill=\"url(#mEarIn)\"/>\n  <ellipse cx=\"15.3\" cy=\"15.8\" rx=\"2.3\" ry=\"1.5\" fill=\"#fff\" opacity=\".55\"/>\n  <ellipse id=\"mHeadB\" cx=\"27\" cy=\"43\" rx=\"20\" ry=\"17\" fill=\"url(#mFur)\"/>\n  <ellipse cx=\"21\" cy=\"35\" rx=\"8.5\" ry=\"5\" fill=\"#fff\" opacity=\".2\"/>\n  <ellipse id=\"mCheekL\" cx=\"14\" cy=\"48\" rx=\"5.2\" ry=\"3.5\" fill=\"#ff9fb2\" opacity=\".4\"/>\n  <ellipse id=\"mCheekR\" cx=\"31\" cy=\"49\" rx=\"4.8\" ry=\"3.2\" fill=\"#ff9fb2\" opacity=\".35\"/>\n  <g id=\"mWhisk\" stroke=\"#fff\" stroke-width=\"1\" stroke-linecap=\"round\" fill=\"none\" opacity=\".8\">\n    <path d=\"M9 43 Q0 41 -4 42\"/><path d=\"M8.6 46.5 Q-1 47 -5 48.5\"/><path d=\"M9.5 49.8 Q1 52.5 -3 55\"/>\n    <path d=\"M19 42.5 Q29 40.5 34 41.5\"/><path d=\"M19 46 Q30 46.5 35 48\"/>\n  </g>\n  <g id=\"mEyes\"><circle cx=\"13.5\" cy=\"40.5\" r=\"3\" fill=\"#2a1d1a\"/><circle cx=\"26\" cy=\"40.5\" r=\"3\" fill=\"#2a1d1a\"/><circle cx=\"12.3\" cy=\"39\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"24.8\" cy=\"39\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"14.7\" cy=\"41.8\" r=\".55\" fill=\"#fff\" opacity=\".7\"/><circle cx=\"27.2\" cy=\"41.8\" r=\".55\" fill=\"#fff\" opacity=\".7\"/></g>\n  <g id=\"mEyesClosed\" opacity=\"0\"><path d=\"M10 40.5 q3.5 3 7 0 M23 40.5 q3.5 3 7 0\" stroke=\"#2a1d1a\" stroke-width=\"1.7\" stroke-linecap=\"round\" fill=\"none\"/></g>\n  <path id=\"mNose\" d=\"M4.5 45.3 Q2.6 43 5.3 42.2 Q7 42.6 7.2 44 Q7.4 42.6 9.1 42.2 Q11.8 43 9.9 45.3 Q7.2 48.1 4.5 45.3Z\" fill=\"url(#mNoseG)\"/>\n  <path d=\"M7.2 45.4 L7.2 47.6 M7.2 47.6 Q5.4 48.7 4.3 48.1 M7.2 47.6 Q9 48.7 10.1 48.1\" stroke=\"#7a4636\" stroke-width=\".9\" stroke-linecap=\"round\" fill=\"none\" opacity=\".55\"/>\n</svg>";
+const CHEESE_SVG="<svg id=\"mCheeseSvg\" viewBox=\"0 0 70 60\" aria-hidden=\"true\">\n  <path d=\"M4 54 L34 6 L66 54 Z\" fill=\"#ffc24b\" stroke=\"#e8a52e\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n  <circle cx=\"30\" cy=\"40\" r=\"4.5\" fill=\"#f3b23a\"/><circle cx=\"44\" cy=\"44\" r=\"3.5\" fill=\"#f3b23a\"/><circle cx=\"36\" cy=\"26\" r=\"3\" fill=\"#f3b23a\"/>\n</svg>";
+let MOUSEW=null;
+function mountMouse(){
+  const slot=$('#mouseSlot'); if(!slot||!slot.parentNode) return;
+  if(!MOUSEW) MOUSEW=makeMouse(); if(!MOUSEW) return;
+  slot.parentNode.replaceChild(MOUSEW.el,slot); MOUSEW.refresh();
+}
+function makeMouse(){
+  const wrap=document.createElement('div');
+  wrap.innerHTML='<div class="card mouse" id="mouseCard"><h3>Мишка і сирок</h3><p class="muted">Бери сирок пальцем і кидай куди завгодно — мишка вилізе з краю екрана, прибіжить і з’їсть його))</p>'
+    +'<div class="mstage" id="mStage"><div class="mhole"></div><div class="mfloor"></div>'
+    +'<div class="mcheeseIdle" id="mCheeseIdle">'+CHEESE_SVG+'</div>'
+    +'<div class="mmouse" id="mMouse">'+MOUSE_SVG+'<div class="mbub" id="mBub"></div></div></div>'
+    +'<button class="btn ghost" id="mDropBtn" type="button">🧀 Кинути сирок</button><p class="mcount" id="mCount"></p></div>';
+  const el=wrap.firstElementChild||wrap.firstChild; if(!el||!el.querySelector) return null;
+  const G=id=>el.querySelector('#'+id);
+  const stage=G('mStage'), mouseEl=G('mMouse'), idle=G('mCheeseIdle'), bub=G('mBub'), btn=G('mDropBtn'), countEl=G('mCount');
+  if(!stage||!mouseEl||!idle) return null;
+  const eyes=G('mEyesClosed'), eyesOpen=G('mEyes'), tail=G('mTail');
+  const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[(Math.random()*a.length)|0];
+  const A=(e,kf,opt)=>{ try{ return e&&e.animate?e.animate(kf,opt):null; }catch(_){ return null; } };
+
+  let eaten=0;
+  try{ eaten=+localStorage.getItem('fialka_mouse')||0; }catch(_){}
+  const saveC=()=>{ try{ localStorage.setItem('fialka_mouse',eaten); }catch(_){} };
+  function refresh(){ if(countEl) countEl.innerHTML= eaten? 'Сирків з’їдено: <b>'+eaten+'</b>' : 'Мишка сидить у нірці й чекає на сирок))'; }
+
+  /* ---------- звуки ---------- */
+  let AC=null, OUT=null;
+  function au(){
+    try{
+      if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AC=new C();
+        OUT=AC.createGain(); OUT.gain.value=.75; OUT.connect(AC.destination); }
+      if(AC.state==='suspended' && AC.resume){ const pr=AC.resume(); if(pr&&pr.catch) pr.catch(()=>{}); }
+      return AC;
+    }catch(_){ return null; }
+  }
+  function tone(f0,f1,dur,vol,type,delay){
+    const ac=au(); if(!ac) return;
+    const t0=ac.currentTime+(delay||0), o=ac.createOscillator(), g=ac.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(f0,t0); if(f1!==f0) o.frequency.exponentialRampToValueAtTime(f1,t0+dur);
+    g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(vol,t0+.006); g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+    o.connect(g); g.connect(OUT); o.start(t0); o.stop(t0+dur+.03);
+  }
+  let NB=null;
+  function noise(dur,vol,freq,q,delay){
+    const ac=au(); if(!ac) return;
+    if(!NB){ const n=(ac.sampleRate*.3)|0; NB=ac.createBuffer(1,n,ac.sampleRate); const d=NB.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; }
+    const t0=ac.currentTime+(delay||0), s=ac.createBufferSource(), f=ac.createBiquadFilter(), g=ac.createGain();
+    s.buffer=NB; f.type='bandpass'; f.frequency.value=freq||2200; f.Q.value=q||2;
+    g.gain.setValueAtTime(vol,t0); g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+    s.connect(f); f.connect(g); g.connect(OUT); s.start(t0); s.stop(t0+dur+.02);
+  }
+  const SND={
+    squeak(n,hi){ const k=rnd(.9,1.15); for(let i=0;i<(n||1);i++) tone((hi?1900:1500)*k,(hi?2700:2200)*k,.07,.26,'sine',i*.1); },
+    squeak2(){ tone(1600,2400,.06,.22,'sine'); tone(1700,2500,.06,.22,'sine',.09); },
+    nibble(){ noise(.035,.35,2600,2.4); },
+    patter(n){ for(let i=0;i<(n||4);i++) noise(.025,.14,900+Math.random()*500,1.2,i*.075); },
+    plop(){ tone(260,120,.12,.3,'sine'); noise(.05,.2,500,.8,.02); },
+    thanks(){ tone(1300,1900,.07,.24,'sine'); tone(1500,2100,.07,.24,'sine',.1); tone(1750,2500,.09,.22,'sine',.2); }
+  };
+
+  /* ---------- репліки ---------- */
+  const T=['Пі-пі! Дякую)) ❤️','Смачнючий сирок 🥰','Пі-пі-пі!))','Моя улюблена їжа 😊','Ще сирочок? 🥰','Дякую, {n} ❤️','Найкращий сирок у світі))'];
+  let bubT=null;
+  function say(txt,ms){
+    if(!bub) return;
+    bub.textContent=String(txt).replace('{n}',DB.settings&&DB.settings.name||'тебе');
+    try{
+      bub.style.marginLeft='0px'; bub.classList.remove('below');
+      const r=mouseEl.getBoundingClientRect();
+      if(mouseEl.classList.contains('roam') && r.top<88) bub.classList.add('below');
+      const half=bub.offsetWidth/2, mid=r.left+r.width/2, L=mid-half, R=mid+half, vw=window.innerWidth;
+      let sh=0; if(L<8) sh=8-L; else if(R>vw-8) sh=vw-8-R;
+      bub.style.marginLeft=sh+'px';
+    }catch(_){}
+    if(bub.classList){ bub.classList.remove('on'); void bub.offsetWidth; bub.classList.add('on'); }
+    clearTimeout(bubT); bubT=setTimeout(()=>{ if(bub.classList) bub.classList.remove('on'); },ms||1600);
+  }
+
+  /* ---------- рух ---------- */
+  let running=false, dragging=false, diveAn=null;
+  const holeLeft=11, MW=74, MH=52;
+  const W=()=>window.innerWidth, H=()=>window.innerHeight;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+  // шар на весь екран (створюється один раз)
+  let layer=document.getElementById('mLayer');
+  if(!layer){ layer=document.createElement('div'); layer.id='mLayer'; document.body.appendChild(layer); }
+  const fly=document.createElement('div'); fly.className='mcheeseFly'; fly.innerHTML='<div class="mcIn">'+CHEESE_SVG+'</div>'; layer.appendChild(fly);
+  const flyIn=fly.firstChild;
+  const roam=document.createElement('div'); roam.className='mroam'; layer.appendChild(roam);
+
+  function bounds(){
+    let bot=H()-100;
+    try{ const t=document.querySelector('.tabs'); if(t){ const r=t.getBoundingClientRect(); if(r.height>0) bot=r.top-26; } }catch(_){}
+    return {x0:28,x1:Math.max(60,W()-28),y0:64,y1:Math.max(140,bot)};
+  }
+  function tween(dur,fn,ease){
+    const e=ease||(t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2);
+    return new Promise(res=>{
+      const t0=performance.now();
+      (function step(now){ const p=Math.min(1,Math.max(0,(now-t0)/dur)); fn(e(p),p); if(p<1) requestAnimationFrame(step); else res(); })(t0);
+    });
+  }
+  const easeOut=t=>1-Math.pow(1-t,3);
+
+  /* --- сирок --- */
+  let cx=0, cy=0, crot=0, cs=1;
+  function drawCheese(){ fly.style.transform='translate3d('+cx+'px,'+cy+'px,0) rotate('+crot+'deg) scale('+cs+')'; }
+
+  /* --- мишка --- */
+  const setFlip=f=>mouseEl.classList.toggle('flip',!!f);      // true = дивиться ВПРАВО
+  function place(x,y){ roam.style.transform='translate3d('+x+'px,'+y+'px,0)'; }
+  function moveMouse(x0,y0,x1,y1,dur,bob,ease){
+    return tween(dur,(e,p)=>{ const b=bob?-Math.abs(Math.sin(p*dur/95))*4:0; place(x0+(x1-x0)*e,y0+(y1-y0)*e+b); },ease);
+  }
+  function setBtn(on){ if(!btn) return; btn.disabled=!on; btn.style.opacity=on?'':.55; }
+  function diveMouse(){
+    if(mouseEl.parentNode!==stage) return Promise.resolve();
+    return new Promise(res=>{
+      diveAn=A(mouseEl,[{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(16px) scale(.35)',opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'});
+      if(diveAn) diveAn.onfinish=()=>res(); else { mouseEl.style.opacity=0; setTimeout(res,260); }
+    });
+  }
+  function goRoam(){
+    if(diveAn){ try{ diveAn.cancel(); }catch(_){} diveAn=null; }
+    mouseEl.style.opacity=''; mouseEl.style.left=''; mouseEl.classList.add('roam'); roam.appendChild(mouseEl);
+  }
+  function goHome(){
+    mouseEl.classList.remove('roam'); mouseEl.style.left=holeLeft+'%'; setFlip(true); stage.appendChild(mouseEl);
+    A(mouseEl,[{transform:'translateY(16px) scale(.35)',opacity:0},{transform:'translateY(0) scale(1)',opacity:1}],{duration:340,easing:'cubic-bezier(.34,1.56,.64,1)'});
+  }
+
+  /* --- кидок: фізика (тертя + відскок від країв екрана) --- */
+  async function throwIt(vx,vy){
+    running=true; setBtn(false);
+    const dive=diveMouse();
+    const b=bounds(); let rv=clamp(vx*.28,-.6,.6);
+    await new Promise(res=>{
+      let last=performance.now(); const t0=last;
+      (function step(now){
+        const dt=Math.min(32,Math.max(1,now-last)); last=now;
+        const k=Math.exp(-.0042*dt); vx*=k; vy*=k; rv*=k;
+        cx+=vx*dt; cy+=vy*dt; crot+=rv*dt;
+        if(cx<b.x0){ cx=b.x0; vx=Math.abs(vx)*.55; rv=-rv*.6; }
+        else if(cx>b.x1){ cx=b.x1; vx=-Math.abs(vx)*.55; rv=-rv*.6; }
+        if(cy<b.y0){ cy=b.y0; vy=Math.abs(vy)*.55; }
+        else if(cy>b.y1){ cy=b.y1; vy=-Math.abs(vy)*.55; }
+        const sp=Math.hypot(vx,vy);
+        cs=1+.3*clamp(sp/1.1,0,1);            // «злетів вгору» → опускається
+        drawCheese();
+        if(sp<.025 || now-t0>3500) res(); else requestAnimationFrame(step);
+      })(last);
+    });
+    cs=1; drawCheese();
+    A(flyIn,[{transform:'scale(1.25,.72)'},{transform:'scale(.96,1.07)',offset:.55},{transform:'scale(1,1)'}],{duration:300,easing:'ease-out'});
+    SND.plop();
+    await dive; await wait(260);
+    await sequence(cx,cy);
+  }
+  function autoThrow(tx,ty){
+    if(running||dragging) return;
+    au(); haptic();
+    const r=idle.getBoundingClientRect(); cx=r.left+r.width/2; cy=r.top+r.height/2; crot=0; cs=1.3;
+    const b=bounds();
+    if(tx==null){ tx=rnd(b.x0+10,b.x1-10); ty=rnd(b.y0+10,b.y1-10); }
+    let dx=tx-cx, dy=ty-cy, d=Math.hypot(dx,dy)||1;
+    if(d<130){ dx=(Math.random()<.5?-1:1)*130; dy=rnd(-40,40); d=Math.hypot(dx,dy); }
+    const sp=d*.0042;                         // дальність = швидкість / тертя
+    drawCheese(); fly.style.opacity=1; idle.style.opacity=0; idle.classList.add('held');
+    throwIt(dx/d*sp,dy/d*sp);
+  }
+
+  /* --- перетягування пальцем / мишею --- */
+  function startDrag(e){
+    if(running||dragging) return;
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    e.preventDefault(); e.stopPropagation(); au(); haptic();
+    const r=idle.getBoundingClientRect(), sx=r.left+r.width/2, sy=r.top+r.height/2;
+    const ox=e.clientX-sx, oy=e.clientY-sy, id=e.pointerId;
+    let S=[{t:performance.now(),x:sx,y:sy}];
+    dragging=true; cx=sx; cy=sy; crot=0; cs=1; drawCheese();
+    fly.style.opacity=1; idle.style.opacity=0; idle.classList.add('held');
+    tween(140,(t)=>{ if(dragging){ cs=1+.3*t; drawCheese(); } },easeOut);
+    try{ idle.setPointerCapture(id); }catch(_){}
+    const mv=ev=>{
+      if(ev.pointerId!==id) return;
+      ev.preventDefault();
+      const now=performance.now(), b=bounds();
+      const nx=clamp(ev.clientX-ox,12,W()-12), ny=clamp(ev.clientY-oy,12,b.y1+30);
+      const l=S[S.length-1], dt=Math.max(1,now-l.t);
+      crot+=(clamp((nx-l.x)/dt*12,-28,28)-crot)*.25;
+      cx=nx; cy=ny; drawCheese();
+      S.push({t:now,x:nx,y:ny}); while(S.length>2 && now-S[0].t>100) S.shift();
+    };
+    const up=ev=>{
+      if(ev.pointerId!==id) return;
+      idle.removeEventListener('pointermove',mv); idle.removeEventListener('pointerup',up); idle.removeEventListener('pointercancel',up); idle.removeEventListener('lostpointercapture',up);
+      try{ idle.releasePointerCapture(id); }catch(_){}
+      const now=performance.now(), f=S[0], l=S[S.length-1];
+      let vx=0, vy=0;
+      if(S.length>=2 && now-l.t<90){ const dt=Math.max(16,l.t-f.t); vx=(l.x-f.x)/dt; vy=(l.y-f.y)/dt; }
+      let sp=Math.hypot(vx,vy);
+      if(sp>3.2){ vx*=3.2/sp; vy*=3.2/sp; sp=3.2; }
+      if(sp<.15){ vx=0; vy=0; }
+      dragging=false; throwIt(vx,vy);
+    };
+    idle.addEventListener('pointermove',mv); idle.addEventListener('pointerup',up); idle.addEventListener('pointercancel',up); idle.addEventListener('lostpointercapture',up);
+  }
+
+  /* --- мишка вилазить з боку екрана, біжить до сирка, їсть, тікає за край --- */
+  async function sequence(chx,chy){
+    try{
+      const w=W(), h=H();
+      goRoam();
+      // з якого боку вибігати (так, щоб мишка не опинилась за краєм екрана біля сирка)
+      let side;
+      if(chx<110) side='R'; else if(chx>w-110) side='L';
+      else { const near=chx<w/2?'L':'R'; side=Math.random()<.75?near:(near==='L'?'R':'L'); }
+      const faceR=side==='L';
+      setFlip(faceR);
+      const tx=faceR? chx-86 : chx+12;                   // носик біля сирка
+      const ty=clamp(chy-24,8,h-MH-8);
+      const ey=clamp(chy-24+rnd(-50,50),8,h-MH-8);
+      const sx=faceR? -MW-8 : w+8;                        // за краєм екрана
+      const px=faceR? -MW*.5 : w-MW*.5;                   // виглядає наполовину
+      place(sx,ey);
+      // 1) визирає з-за краю
+      await moveMouse(sx,ey,px,ey,420,false,easeOut);
+      SND.squeak(1); A(mouseEl,[{transform:'rotate(0)'},{transform:'rotate(-5deg)'},{transform:'rotate(0)'}],{duration:260});
+      await wait(430);
+      // 2) біжить до сирка
+      const dist=Math.hypot(tx-px,ty-ey), dur=clamp(dist/.42,500,1700);
+      SND.patter(Math.max(3,Math.round(dur/130)));
+      await moveMouse(px,ey,tx,ty,dur,true);
+      // 3) їсть (сирок меншає з кожним укусом)
+      const n=5; flyIn.style.transition='transform .16s';
+      for(let i=1;i<=n;i++){
+        A(mouseEl,[{transform:'scaleY(1)'},{transform:'scaleY(.82)'},{transform:'scaleY(1)'}],{duration:180});
+        if(tail) A(tail,[{transform:'rotate(0)'},{transform:'rotate(14deg)'},{transform:'rotate(0)'}],{duration:180});
+        SND.nibble(); flyIn.style.transform='scale('+(1-i*.17).toFixed(2)+')';
+        await wait(190);
+      }
+      await wait(100);
+      fly.style.opacity=0; flyIn.style.transition=''; flyIn.style.transform='';
+      if(eyesOpen&&eyes){ eyesOpen.style.opacity=0; eyes.style.opacity=1; }
+      SND.thanks(); say(pick(T),1900); eaten++; saveC(); refresh();
+      try{ const r=mouseEl.getBoundingClientRect(); bloom(r.left+r.width/2,r.top,8); }catch(_){}
+      await wait(1000);
+      // 4) тікає за найближчий край екрана
+      const exitL=(tx+MW/2)<w/2;
+      setFlip(!exitL);
+      if(eyesOpen&&eyes){ eyesOpen.style.opacity=''; eyes.style.opacity=''; }
+      const ex=exitL? -MW-12 : w+12, ey2=clamp(ty+rnd(-25,25),8,h-MH-8);
+      SND.patter(5);
+      await moveMouse(tx,ty,ex,ey2,clamp(Math.abs(ex-tx)/.5,500,1800),true);
+    }catch(err){ console.warn(err); }
+    finally{
+      fly.style.opacity=0; flyIn.style.transition=''; flyIn.style.transform='';
+      if(eyesOpen&&eyes){ eyesOpen.style.opacity=''; eyes.style.opacity=''; }
+      goHome();
+      idle.style.opacity=''; idle.classList.remove('held');
+      A(idle,[{transform:'scale(0)'},{transform:'scale(1.15)',offset:.6},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});
+      running=false; setBtn(true);
+    }
+  }
+
+  idle.addEventListener('pointerdown',startDrag);
+  idle.addEventListener('contextmenu',e=>e.preventDefault());
+  idle.addEventListener('dragstart',e=>e.preventDefault());
+  if(btn) btn.addEventListener('click',e=>{ e.stopPropagation(); autoThrow(); });
+  mouseEl.addEventListener('pointerdown',e=>{ e.stopPropagation(); au(); if(running||dragging) return; haptic(); SND.squeak2(); say(pick(T),1400); A(mouseEl,[{transform:'scale(1,1)'},{transform:'scale(1.12,.86)'},{transform:'scale(1,1)'}],{duration:260}); const r=mouseEl.getBoundingClientRect(); try{ bloom(r.left+r.width/2,r.top,4); }catch(_){} });
+
+  mouseEl.style.left=holeLeft+'%'; setFlip(true);
+  refresh();
+  window.__mouseF={drop:(x,y)=>autoThrow(x,y),running:()=>running,eaten:()=>eaten,poke:()=>mouseEl.dispatchEvent(new Event('pointerdown'))};
   return {el,refresh};
 }
 
