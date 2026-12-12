@@ -484,6 +484,8 @@ h2.t{font-size:clamp(34px,9.4vw,42px)}
 .ring .halo{fill:none;stroke:var(--line);stroke-width:1}
 .seg{stroke-width:18;transition:stroke .3s}
 .seg.p{stroke:url(#rgP)}.seg.o{stroke:url(#rgO)}.seg.pp{stroke:url(#rgPP)}
+.seg.tn{stroke-opacity:.8}.seg.tn.past{stroke-opacity:.42}
+[data-theme=dark] .seg.tn{stroke-opacity:.65}[data-theme=dark] .seg.tn.past{stroke-opacity:.34}
 .mk{fill:var(--card-solid);stroke:var(--ink);stroke-width:3.5}
 .mk-glow{fill:var(--rose);opacity:.18;transform-box:fill-box;transform-origin:center;animation:pulse 2.6s var(--ease) infinite}
 @keyframes pulse{0%{transform:scale(.7);opacity:.35}70%{transform:scale(1.9);opacity:0}100%{opacity:0}}
@@ -690,14 +692,14 @@ const dn=n=>n+' '+plural(n,DN);
 
 /* ===================== ДОВІДНИКИ ===================== */
 const FLOW=[[0,'Немає'],[1,'Мажучі'],[2,'Слабкі'],[3,'Помірні'],[4,'Сильні']];
-const MOOD=[['happy','😊','Щаслива'],['calm','😌','Спокійна'],['energy','✨','Енергійна'],['love','🥰','Закохана'],['sens','🥺','Чутлива'],['sad','😢','Сумна'],['irrit','😤','Дратівлива'],['anx','😟','Тривожна'],['sleepy','😴','Сонна'],['hurt','😔','Ображена'],['unloved','💔','Мене не люблять']];
+const MOOD=[['happy','😊','Щаслива'],['calm','😌','Спокійна'],['energy','✨','Енергійна'],['love','🥰','Закохана'],['sens','🥺','Чутлива'],['sad','😢','Сумна'],['irrit','😤','Дратівлива'],['anx','😟','Тривожна'],['sleepy','😴','Сонна'],['tired','🥱','Втомлена'],['drained','😩','Знесилена'],['hurt','😔','Ображена'],['unloved','💔','Мене не люблять']];
 const SYM=[['cramps','Спазми'],['head','Головний біль'],['bloat','Здуття'],['acne','Висипання'],['breast','Чутливі груди'],['back','Біль у спині'],['tired','Втома'],['nausea','Нудота'],['sweet','Тяга до солодкого'],['appetite','Сильний апетит'],['insom','Безсоння'],['dizzy','Запаморочення'],['gut','Травлення'],['chills','Озноб'],['ok','Все добре']];
 const DIS=[['dry','Сухо'],['sticky','Липкі'],['creamy','Кремові'],['watery','Водянисті'],['egg','Як яєчний білок'],['unusual','Незвичні']];
 const SEX=[['none','Не було'],['prot','Захищений'],['unprot','Незахищений']];
 const lbl=(arr,v)=>{ const x=arr.find(a=>a[0]===v); return x?x[x.length-1]:v; };
-const PHASE={none:'Цикл ще не відмічено',period:'Менструація',late:'Затримка',ovulation:'Овуляція (орієнтовно)',fertile:'Фертильне вікно',pms:'ПМС',follicular:'Фолікулярна фаза',luteal:'Лютеїнова фаза'};
+const PHASE={none:'Цикл ще не відмічено',period:'Менструація',late:'Затримка',ovulation:'Овуляція',fertile:'Фертильне вікно',pms:'ПМС',follicular:'Фолікулярна фаза',luteal:'Лютеїнова фаза'};
 const PH_NAME={period:'Менструація',follicular:'Фолікулярна фаза',ovulation:'Овуляція',luteal:'Лютеїнова фаза',pms:'ПМС'};
-const PH_LOW={period:'менструація',follicular:'фолікулярна фаза',ovulation:'овуляція (орієнтовно)',luteal:'лютеїнова фаза',pms:'ПМС',late:'затримка'};
+const PH_LOW={period:'менструація',follicular:'фолікулярна фаза',ovulation:'овуляція',luteal:'лютеїнова фаза',pms:'ПМС',late:'затримка'};
 const PH_INFO={
   period:'Перший день кровотечі — це перший день циклу. Гормони на найнижчому рівні, слизова матки оновлюється. Може бути втома і спазми, хочеться тепла, спокою і смачненького.',
   follicular:'Дні після місячних і до овуляції. Росте естроген, у яєчнику дозріває яйцеклітина. Зазвичай більше енергії, кращий настрій і шкіра — гарний час для активних справ.',
@@ -874,7 +876,9 @@ function ringSVG(E){
     let cls='';
     if(E.last){ const d=addD(E.last.start,i), k=key(d), c=E.cal;
       cls= c.period.has(k)?'p': c.pred.has(k)?'pp': c.spot.has(k)?'s': (DB.settings.showFertile&&c.ov.has(k))?'o': (DB.settings.showFertile&&c.fert.has(k))?'f': (d<E.t?'past':''); }
-    s+='<path class="seg '+cls+'" style="--i:'+i+'" d="'+arc(C,R,a0,a1)+'"/>';
+    let tn='';
+    if(E.last && (cls===''||cls==='past')){ let ph=E.phaseAt?E.phaseAt(addD(E.last.start,i)):null; if(ph==='late') ph=null; cls=(cls?cls+' ':'')+'tn'; tn=';stroke:'+(ph?'var(--ph-'+ph+')':'var(--vio2)'); }
+    s+='<path class="seg '+cls+'" style="--i:'+i+tn+'" d="'+arc(C,R,a0,a1)+'"/>';
     if(E.phaseRanges && DB.settings.showPhases){ const ph=E.phaseAt(addD(E.last.start,i)); if(ph && ph!=='late') s+='<path class="phs phc-'+ph+'" style="--i:'+i+'" d="'+arc(C,103,a0,a1)+'"/>'; }
   }
   if(E.cycleDay){ const a=(-90+(E.cycleDay-.5)*360/L)*Math.PI/180, x=C+R*Math.cos(a), y=C+R*Math.sin(a);
@@ -971,7 +975,7 @@ function phaseCard(E){
   R.forEach(r=>{
     const now= E.late===0 && t>=r.from && t<=r.to;
     const st= now?'зараз': t<r.from?'через '+dn(diff(t,r.from)) : 'минула';
-    rows+='<details class="ph'+(now?' now':'')+'"'+(now?' open':'')+'><summary><i class="sw2 phc-'+r.id+'"></i><span class="nm">'+PH_NAME[r.id]+(r.id==='ovulation'?' <small>орієнтовно</small>':'')+'</span><span class="dt">'+fmtRS(r.from,r.to)+'</span><span class="st">'+st+'</span></summary><p>'+PH_INFO[r.id]+'</p></details>';
+    rows+='<details class="ph'+(now?' now':'')+'"'+(now?' open':'')+'><summary><i class="sw2 phc-'+r.id+'"></i><span class="nm">'+PH_NAME[r.id]+'</span><span class="dt">'+fmtRS(r.from,r.to)+'</span><span class="st">'+st+'</span></summary><p>'+PH_INFO[r.id]+'</p></details>';
   });
   let o='<div class="card"><h3>Фази циклу <span class="muted" style="font-weight:500;margin-left:auto">'+(E.late>0?'затримка '+dn(E.late):'день '+E.cycleDay+' з '+total)+'</span></h3>';
   o+='<div class="phwrap"><div class="phbar">'+bar+'</div>'+(E.late>0?'':'<span class="phnow" style="left:'+pos.toFixed(1)+'%"></span>')+'</div>';
@@ -1078,7 +1082,7 @@ function updateHorm(){
   if(M.start){ const dd=addD(M.start,d-1); dt=fmt(dd)+(d===M.today?(M.late>0?' · затримка '+dn(M.late):' · сьогодні'):''); }
   else dt='приклад циклу на '+dn(M.T);
   set('hDate',dt);
-  const pill=document.getElementById('hPill'); if(pill){ pill.textContent=PH_NAME[ph]+(ph==='ovulation'?' (орієнт.)':''); pill.className='hpill hp-'+ph; }
+  const pill=document.getElementById('hPill'); if(pill){ pill.textContent=PH_NAME[ph]; pill.className='hpill hp-'+ph; }
   set('hTxt',H_TXT[hormTextKey(M,d)]);
   card.querySelectorAll('[data-tr]').forEach(el=>{ el.textContent=hormTrend(M,el.getAttribute('data-tr'),d); });
   const g=document.getElementById('hmk'); if(g) g.setAttribute('transform','translate('+(HPL+(d-0.5)/M.T*HCW).toFixed(1)+',0)');
@@ -1620,7 +1624,7 @@ function openPartnerDay(k){
   let o='<div class="sh-head"><div><p class="eyebrow">'+ey+'</p><h3>'+fmtW(d)+'</h3></div><button class="x" data-act="close" aria-label="Закрити">'+ic('close')+'</button></div>';
   const tg=[];
   if(x.flow>=1) tg.push('Місячні: '+FLOW[x.flow][1].toLowerCase()); else if(c.pred.has(k)) tg.push('Прогноз місячних');
-  if(sf && c.ov.has(k)) tg.push('Овуляція (орієнтовно)'); else if(sf && c.fert.has(k)) tg.push('Фертильний день');
+  if(sf && c.ov.has(k)) tg.push('Овуляція'); else if(sf && c.fert.has(k)) tg.push('Фертильний день');
   if(x.pend) tg.push('Останній день місячних');
   (x.mood||[]).forEach(m=>{ const z=MOOD.find(q=>q[0]===m); if(z) tg.push(z[1]+' '+z[2]); }); (x.sym||[]).forEach(s=>tg.push(lbl(SYM,s)));
   if(x.water) tg.push('Вода: '+x.water+' з '+(DB.settings.waterGoal||8)+' склянок');
