@@ -1384,9 +1384,18 @@ function deletePeriod(orig){
 
 /* ===================== СПІЛЬНИЙ ДОСТУП: ПАРТНЕР БАЧИТЬ ЦИКЛ НАЖИВО =====================
    Дані шифруються прямо на її телефоні (AES-GCM, ключ виводиться із секретного коду)
-   і передаються через безкоштовний сервер повідомлень ntfy.sh. Сервер бачить лише
-   зашифрований текст і зберігає його до 12 годин. Нотатки ніколи не передаються. */
-const RELAY='https://ntfy.sh/';
+   і передаються через безкоштовне сховище MantleDB (mantledb.sh). Сервер бачить лише
+   зашифрований текст. Нотатки ніколи не передаються. */
+const RELAY='https://mantledb.sh/v2/';
+async function relayGet(code){
+  const {topic}=await shareKeys(code);
+  const r=await fetch(RELAY+topic+'/snap',{cache:'no-store'});
+  if(r && r.status===404) return null;
+  if(!r||!r.ok) throw new Error('http '+(r&&r.status));
+  let j=null; try{ j=await r.json(); }catch(e){ return null; }
+  if(!j || typeof j.m!=='string') return null;
+  return {id:String(j.at||0)+':'+j.m.slice(-10), message:j.m};
+}
 const PKEY='fialka_partner';
 const CODE_ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const PLIVE={es:null,ok:false,lastId:null,poll:null};
@@ -1444,9 +1453,9 @@ let pubT=null, pubBusy=false, pubAgain=false;
 function schedulePublish(ms){ clearTimeout(pubT); pubT=setTimeout(()=>{ publishNow().catch(()=>{}); }, ms==null?2500:ms); }
 async function postRelay(code,obj){
   let body=await sealSnap(code,obj);
-  if(body.length>4000 && obj.d){ obj.d={}; body=await sealSnap(code,obj); }
+  if(body.length>60000 && obj.d){ obj.d={}; body=await sealSnap(code,obj); }
   const {topic}=await shareKeys(code);
-  const r=await fetch(RELAY+topic,{method:'POST',body,cache:'no-store'});
+  const r=await fetch(RELAY+topic+'/snap',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({m:body,at:Date.now()}),cache:'no-store'});
   if(!r||!r.ok) throw new Error('http '+(r&&r.status));
   return true;
 }
@@ -1455,12 +1464,15 @@ async function publishNow(){
   const sh=DB.settings.share; if(!sh||!sh.on||!sh.code) return;
   if(pubBusy){ pubAgain=true; return; }
   pubBusy=true;
-  try{ await postRelay(sh.code,buildSnap()); sh.at=Date.now(); sh.err=0; }
-  catch(e){ sh.err=Date.now(); }
+  try{ await postRelay(sh.code,buildSnap()); sh.at=Date.now(); sh.err=0; clearTimeout(pubRetryT); pubRetryT=null; }
+  catch(e){ sh.err=Date.now(); const rl=/429/.test(String(e&&e.message)); scheduleRetry(rl?300000:60000); }
   finally{ pubBusy=false; rawSave(); updateShareStatus(); if(pubAgain){ pubAgain=false; schedulePublish(800); } }
 }
+let pubRetryT=null;
+function scheduleRetry(ms){ clearTimeout(pubRetryT); pubRetryT=setTimeout(()=>{ pubRetryT=null; const sh=DB.settings.share; if(PARTNER||!sh||!sh.on||!sh.err) return; publishNow().catch(()=>{}); },ms||60000); }
+window.addEventListener('online',()=>{ const sh=DB.settings&&DB.settings.share; if(!PARTNER&&sh&&sh.on&&sh.err) publishNow().catch(()=>{}); });
 function maybeRefreshShare(){ const sh=DB.settings.share; if(PARTNER||!sh||!sh.on) return; if(!sh.at || sh.err || Date.now()-sh.at>3*3600e3) publishNow().catch(()=>{}); }
-function shareStatus(){ const sh=DB.settings.share||{}; if(sh.err && sh.err>(sh.at||0)) return 'Немає зв’язку — надішлю, щойно з’явиться інтернет'; if(!sh.at) return 'Синхронізую…'; return 'Синхронізовано '+ago(sh.at); }
+function shareStatus(){ const sh=DB.settings.share||{}; if(sh.err && sh.err>(sh.at||0)) return 'Немає зв’язку — пробую ще раз щохвилини'; if(!sh.at) return 'Синхронізую…'; return 'Синхронізовано '+ago(sh.at); }
 function updateShareStatus(){ try{ const el=$('#shareSt'); if(el && el.textContent!==undefined) el.textContent=shareStatus(); }catch(e){} }
 function shareSection(){
   const S=DB.settings, sh=S.share||{}, nm=esc(S.partner);
@@ -1496,14 +1508,11 @@ function enterPartner(){ if(!PARTNER){ MYDB=DB; } PARTNER=true; DB=mirrorDB(PST&
 function leavePartner(){ stopLive(); try{ localStorage.removeItem(PKEY); }catch(e){} PST=null; PARTNER=false; try{ document.body.classList.remove('partner'); }catch(e){} DB=MYDB||load(); MYDB=null; }
 async function fetchLatest(){
   if(!PARTNER||!PST) return false;
-  const {topic}=await shareKeys(PST.code);
-  const r=await fetch(RELAY+topic+'/json?poll=1&since='+(PLIVE.lastId||'latest'),{cache:'no-store'});
-  if(!r||!r.ok) throw new Error('http');
-  const lines=(await r.text()).split('\n').filter(Boolean);
-  let got=null;
-  for(const ln of lines){ try{ const m=JSON.parse(ln); if(m.event==='message'&&m.message) got=m; }catch(e){} }
-  if(got) await applyMsg(got);
-  return !!got;
+  let m;
+  try{ m=await relayGet(PST.code); }catch(e){ PLIVE.ok=false; updateLive(); throw e; }
+  PLIVE.ok=true; updateLive();
+  if(!m || m.id===PLIVE.lastId) return false;
+  return await applyMsg(m);
 }
 async function applyMsg(m){
   if(!PARTNER||!PST) return false;
@@ -1526,16 +1535,7 @@ async function applyMsg(m){
 function MOODS_OF(k){ const x=DB.days[k]||{}; return [x.mood||[],x.sym||[],x.flow]; }
 function startLive(){
   stopLive(); if(!PARTNER||!PST) return;
-  shareKeys(PST.code).then(({topic})=>{
-    if(!PARTNER||typeof EventSource==='undefined') return;
-    try{
-      const es=new EventSource(RELAY+topic+'/sse'); PLIVE.es=es;
-      es.onopen=()=>{ PLIVE.ok=true; updateLive(); };
-      es.onerror=()=>{ PLIVE.ok=false; updateLive(); };
-      es.onmessage=ev=>{ try{ const m=JSON.parse(ev.data); if(m && m.event==='message') applyMsg(m); }catch(e){} };
-    }catch(e){}
-  }).catch(()=>{});
-  PLIVE.poll=setInterval(()=>{ if(!document.hidden && PARTNER) fetchLatest().catch(()=>{}); },90000);
+  PLIVE.poll=setInterval(()=>{ if(!document.hidden && PARTNER) fetchLatest().catch(()=>{}); },30000);
 }
 function stopLive(){ try{ if(PLIVE.es) PLIVE.es.close(); }catch(e){} PLIVE.es=null; PLIVE.ok=false; clearInterval(PLIVE.poll); PLIVE.poll=null; }
 function liveHTML(){ const at=PST&&PST.snap&&PST.snap.at; return '<span class="ldot'+(PLIVE.ok?' on':'')+'"></span><span>'+(PLIVE.ok?'Наживо':'Офлайн')+' · '+esc(DB.settings.name)+(at?' · оновлено '+ago(at):'')+'</span>'; }
@@ -1548,11 +1548,10 @@ async function joinWithCode(raw,force){
   const st={code,snap:null,at:0,theme:(MYDB||DB).settings.theme||'auto',joined:Date.now()};
   let found=null, bad=false, lastId=null;
   try{
-    const {topic}=await shareKeys(code);
-    const r=await fetch(RELAY+topic+'/json?poll=1&since=latest',{cache:'no-store'});
-    if(!r||!r.ok) throw new Error('http');
-    const msgs=(await r.text()).split('\n').filter(Boolean).map(l=>{ try{ return JSON.parse(l); }catch(e){ return null; } }).filter(m=>m&&m.event==='message');
-    for(let i=msgs.length-1;i>=0;i--){ try{ const s=await openSnap(code,msgs[i].message); if(s.k==='stop') return {err:'Цей код уже вимкнено — попроси новий'}; found=s; lastId=msgs[i].id; break; }catch(e){ bad=true; } }
+    const m=await relayGet(code);
+    if(m){ let s=null; try{ s=await openSnap(code,m.message); }catch(e){ bad=true; }
+      if(s && s.k==='stop') return {err:'Цей код уже вимкнено — попроси новий'};
+      if(s){ found=s; lastId=m.id; } }
   }catch(e){ return {err:'Немає зв’язку з інтернетом — спробуй ще раз'}; }
   if(!found && bad) return {err:'Код не підходить'};
   if(!found && !force) return {wait:true};
